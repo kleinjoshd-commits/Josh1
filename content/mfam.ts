@@ -14,9 +14,9 @@ export const mfamDefinition =
 export const mfamDesignedForLine =
   "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.";
 
-/** The only machine described as running today. Shared by home, MFAM, status, FAQs, schema, and llms.txt. */
+/** The only machine described as running today. Does not repeat "It works on a drone today." */
 export const mfamDroneLine =
-  "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.";
+  "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.";
 
 /** Exact visible membership sentence. The words are the link. No logo or badge. */
 export const nvidiaInceptionSentence = "MPE is an NVIDIA Inception member.";
@@ -42,9 +42,12 @@ export const machinesNoAccountNumbers =
 export const patentCitation =
   "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.";
 
+/** First half of the shared machines paragraph. It does not include the designed-for line. */
+export const mfamLimitsLine =
+  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account.";
+
 /** Shared machines paragraph. The designed-for sentence is inside it, so a page that prints this line should not print mfamDesignedForLine again. */
-export const mfamVisibleLine =
-  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.";
+export const mfamVisibleLine = `${mfamLimitsLine} ${mfamDesignedForLine} ${mfamStatusLine}`;
 
 /** Verbatim bio for /company. The company is behind MFAM. */
 export const cliffBio =

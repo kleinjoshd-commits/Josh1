@@ -14,8 +14,8 @@ import {
   mfamJetsonNextLine,
   mfamLead,
   mfamQrLead,
+  mfamLimitsLine,
   mfamStatusLine,
-  mfamVisibleLine,
   patentCitation,
 } from "@/content/mfam";
 import { mfamEntity } from "@/content/schema";
@@ -50,7 +50,7 @@ export default function MfamPage() {
           <p className="ebSub">{mfamDefinition}</p>
           <p className="ebSub">{patentCitation}</p>
           <p className="ebSub">{mfamLead}</p>
-          <p className="ebSub">{mfamVisibleLine}</p>
+          <p className="ebSub">{mfamLimitsLine}</p>
         </div>
       </section>
 

@@ -104,7 +104,11 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account.",
+  ],
+  [
+    "/machines/mfam",
+    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
   ],
   [
     "/machines/mfam",
@@ -116,7 +120,7 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam",
-    "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.",
+    "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.",
   ],
   [
     "/machines/mfam",
@@ -128,7 +132,11 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam/status",
-    "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.",
+    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
+  ],
+  [
+    "/machines/mfam/status",
+    "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.",
   ],
   [
     "/",
@@ -617,7 +625,32 @@ function checkPage(urlPath, html) {
   if (MEMBERSHIP_LINK_PATHS.has(urlPath) && !hasMembershipLink(html)) {
     fail(`${urlPath} missing text link "${MEMBERSHIP_SENTENCE}" to ${MEMBERSHIP_URL}`);
   }
+  assertDroneTodayOnce(urlPath, html);
   return { title, description };
+}
+
+const DRONE_TODAY = "It works on a drone today";
+
+function phraseCount(text) {
+  return text.split(DRONE_TODAY).length - 1;
+}
+
+/** Visible body only. JSON-LD and other scripts are excluded. A FAQ answer is its own block, so it does not count toward the page limit. */
+function assertDroneTodayOnce(urlPath, html) {
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i);
+  let body = bodyMatch ? bodyMatch[1] : html;
+  body = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  const faq = body.match(/<section\b[^>]*\bhpFaq\b[^>]*>[\s\S]*?<\/section>/i);
+  if (faq) {
+    const answers = [...faq[0].matchAll(/<p>([\s\S]*?)<\/p>/gi)].map((match) => decodeAttr(match[1]));
+    for (const answer of answers) {
+      const count = phraseCount(answer);
+      if (count > 1) fail(`${urlPath} FAQ block says "${DRONE_TODAY}" ${count} times`);
+    }
+    body = body.replace(faq[0], "");
+  }
+  const count = phraseCount(decodeAttr(body));
+  if (count > 1) fail(`${urlPath} says "${DRONE_TODAY}" ${count} times outside JSON-LD and the FAQ`);
 }
 
 function hasMembershipLink(html) {
@@ -786,8 +819,7 @@ try {
   if (!llms.body.includes("MPE is not a bank.")) fail("llms.txt missing the bank line");
   const llmsRequired = [
     "MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/",
-    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
-    "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.",
+    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.",
     "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
     "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
     "Machines never receive account or routing numbers.",
@@ -796,6 +828,11 @@ try {
   ];
   for (const line of llmsRequired) {
     if (!llms.body.includes(line)) fail(`llms.txt missing ${line}`);
+  }
+  const llmsDroneToday = phraseCount(llms.body);
+  if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);
+  if (llms.body.includes("MFAM is designed to let ships, satellites and trucks pay within the owner's rules.")) {
+    fail("llms.txt still repeats the designed-for line as a second sentence");
   }
   for (const urlPath of PATHS.filter((path) => path.startsWith("/answers"))) {
     if (!llms.body.includes(`${ORIGIN}${urlPath}`)) fail(`llms.txt missing ${urlPath}`);
