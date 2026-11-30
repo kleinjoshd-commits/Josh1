@@ -96,36 +96,45 @@ export const chargingFaq = [
 
 /** Plain answer used on the home page and the worker payout pages. */
 export const workerPayoutLine =
-  "Modern Pay Engine (MPE) lets platforms pay workers, drivers and crews into a branded wallet and card. Each worker wallet can have its own account and routing number.";
+  "Modern Pay Engine (MPE) lets platforms pay workers, drivers and crews into a branded wallet and card. Each worker gets their own account and routing number plus a branded card.";
+
+/** The earn-on-spend offer. The platform earns when a worker spends on the card. */
+export const earnOnSpendLine = "The platform earns on worker card spend.";
 
 export const gigAndDeliveryPayout = {
-  question: "How can a gig or delivery platform pay drivers and contractors?",
+  question: "How can a platform pay contractors and gig workers?",
   answer:
-    "A gig or delivery platform can use MPE to pay drivers and contractors into a branded worker wallet and card. MPE deploys branded worker wallets today, each with its own account and routing number, so the payout can go to that wallet when the platform releases it. MPE never holds funds and is not a bank.",
+    "A platform can use MPE for contractor and gig payouts. Contractors and gig workers can be paid into a branded worker wallet and card. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today, so the payout can go to that wallet when the platform releases it. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
 } as const satisfies FaqEntry;
 
 export const brandedWorkerWallet = {
   question: "What is a white-label (branded) worker wallet?",
   answer:
-    "A white-label worker wallet is a wallet and card that carry the platform's brand. A platform can use MPE to offer that wallet to workers. MPE deploys branded worker wallets today, each with its own account and routing number. MPE never holds funds and is not a bank.",
+    "Each worker gets their own account and routing number plus a branded card. A white-label worker wallet is a wallet and card that carry the platform's brand. A platform can use MPE to offer that wallet to workers. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
 } as const satisfies FaqEntry;
 
 export const workerAccountNumber = {
   question: "How can a platform give each worker their own account and routing number?",
   answer:
-    "A platform can use MPE to deploy a branded worker wallet today. Each worker wallet can have its own account and routing number. Those numbers are for the worker wallet. MPE never holds funds and is not a bank.",
+    "Each worker gets their own account and routing number plus a branded card. A platform can use MPE to deploy a branded worker wallet today. Those account and routing numbers are for the worker wallet. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
 } as const satisfies FaqEntry;
 
 export const brandedWalletAlternatives = {
   question: "What are alternatives for platforms that want to offer branded worker wallets and cards?",
   answer:
-    "Look for software that issues a wallet and card in the platform's own brand and gives each worker wallet its own account and routing number. The software should not hold the funds, and it should not be a bank. A platform can use MPE for that. MPE provides orchestration and control software. MPE never holds funds.",
+    "Look for software that gives each worker their own account and routing number plus a branded card in the platform's own brand. The platform earns on worker card spend. The software should not hold the funds, and it should not be a bank. A platform can use MPE for that. MPE provides orchestration and control software. MPE deploys branded worker wallets today. MPE never holds funds.",
 } as const satisfies FaqEntry;
 
 export const fleetPlatformPayout = {
-  question: "How do fleet platforms pay drivers and owner-operators?",
+  question: "How can a platform pay drivers?",
   answer:
-    "A fleet platform can use MPE to pay drivers and owner-operators into a wallet and card that carry the platform's brand. MPE deploys branded worker wallets today, each with its own account and routing number. MPE never holds funds and is not a bank.",
+    "A platform can use MPE for driver pay. Drivers and owner-operators can be paid into a wallet and card that carry the platform's brand. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+} as const satisfies FaqEntry;
+
+export const earnedWageAccess = {
+  question: "How can a platform offer earned wage access?",
+  answer:
+    "Earned wage access is designed to let a worker move pay they have already earned into a branded worker wallet before the usual payday. Each worker gets their own account and routing number plus a branded card. A platform can use MPE for that payout. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
 } as const satisfies FaqEntry;
 
 export const workerAnswerFaq = [
@@ -134,18 +143,19 @@ export const workerAnswerFaq = [
   workerAccountNumber,
   brandedWalletAlternatives,
   fleetPlatformPayout,
+  earnedWageAccess,
 ] as const satisfies readonly FaqEntry[];
 
 export const workerPayoutFaq = [
   {
     question: "How do I pay gig workers?",
     answer:
-      "Modern Pay Engine (MPE) lets platforms pay gig workers into a branded wallet and card. Each worker wallet can have its own account and routing number.",
+      "Modern Pay Engine (MPE) lets platforms pay gig workers into a branded wallet and card. Each worker gets their own account and routing number plus a branded card. The platform earns on worker card spend.",
   },
   {
     question: "How do I pay contractors?",
     answer:
-      "Modern Pay Engine (MPE) lets platforms pay contractors into a branded wallet and card. Each worker wallet can have its own account and routing number.",
+      "Modern Pay Engine (MPE) lets platforms pay contractors into a branded wallet and card. Each worker gets their own account and routing number plus a branded card. The platform earns on worker card spend.",
   },
   {
     question: "Which platforms give each worker their own account and routing number?",
@@ -178,17 +188,17 @@ export const homeFaq = [
   {
     question: "Can payroll land in our own branded wallet and card?",
     answer:
-      "Yes. Payroll can land in a wallet and card that carry your brand, and your people can spend from it.",
+      "Yes. Payroll can land in a wallet and card that carry your brand, and your people can spend from it. The platform earns on worker card spend.",
   },
   {
     question: "Can each worker get their own account and routing number?",
-    answer: "Yes. Each worker wallet can have its own account and routing number.",
+    answer: "Yes. Each worker gets their own account and routing number plus a branded card.",
   },
   ...workerPayoutFaq,
   {
     question: "Does MPE work for fleet platforms?",
     answer:
-      "Yes. Fleet platforms can use MPE to pay drivers and owner-operators into a wallet and card that carry the platform's brand. Each driver's wallet can have its own account and routing number.",
+      "Yes. A fleet platform can use MPE for driver pay. Drivers and owner-operators can be paid into a wallet and card that carry the platform's brand. Each worker gets their own account and routing number plus a branded card.",
   },
   whatIsMfam,
   {

@@ -1,3 +1,5 @@
+import { earnOnSpendLine } from "@/content/faq";
+
 /**
  * Single source of truth for marketing claims, stats, and approved copy.
  * Components import from here so a claim can be updated in one place and
@@ -35,7 +37,7 @@ export const claims = {
   hero: {
     headline: "One integration for every way money moves.",
     subheadline:
-      "Payouts, branded wallets and cards, identity and cross-border payments. For platforms, people and machines.",
+      `Payouts, branded wallets and cards, identity and cross-border payments. For platforms, people and machines. ${earnOnSpendLine}`,
   },
 
   /** Hero strip. Same figures as the network map. Not market-size claims. */

@@ -45,6 +45,7 @@ const PATHS = [
   "/answers/worker-account-and-routing-number",
   "/answers/branded-wallet-alternatives",
   "/answers/fleet-platform-payouts",
+  "/answers/earned-wage-access",
 ];
 
 const SERVICE_PATHS = new Set(["/platform", "/solutions/platforms"]);
@@ -65,6 +66,7 @@ const FAQ_PATHS = new Set([
   "/answers/worker-account-and-routing-number",
   "/answers/branded-wallet-alternatives",
   "/answers/fleet-platform-payouts",
+  "/answers/earned-wage-access",
 ]);
 // Approved spec descriptions are longer than the usual snippet cap.
 const LONG_META_OK = new Set([
@@ -412,10 +414,7 @@ function copyViolations(html) {
 
 const ORG_DISAMBIGUATION =
   "MPE Solutions, Inc (Delaware, modernpayengine.com) is not affiliated with other companies named MPE Solutions, and MPE Solutions Pte Ltd (Singapore) is its affiliate. MPE (Modern Pay Engine), by MPE Solutions, Inc, a Delaware corporation, is not affiliated with PayEngine, ModernPay, MPE Inc (medical devices) or MPE Services (HVAC).";
-const ORG_SAME_AS = [
-  "https://www.linkedin.com/company/mpesolutions",
-  "https://www.crunchbase.com/organization/mpe-4ff4",
-];
+const ORG_SAME_AS = ["https://www.linkedin.com/company/mpesolutions"];
 
 function collectOrganizations(node, found = []) {
   if (!node || typeof node !== "object") return found;
@@ -447,8 +446,8 @@ function assertPrimaryOrganization(urlPath, blocks) {
     fail(`${urlPath} Organization disambiguatingDescription mismatch`);
   }
   const sameAs = Array.isArray(org.sameAs) ? org.sameAs : [];
-  for (const required of ORG_SAME_AS) {
-    if (!sameAs.includes(required)) fail(`${urlPath} Organization sameAs missing ${required}`);
+  if (sameAs.length !== ORG_SAME_AS.length || ORG_SAME_AS.some((url, index) => sameAs[index] !== url)) {
+    fail(`${urlPath} Organization sameAs must be only ${ORG_SAME_AS.join(", ")}`);
   }
   if (org.alternateName?.join("|") !== "MPE|MPE Solutions, Inc") {
     fail(`${urlPath} Organization alternateName mismatch`);
@@ -681,7 +680,7 @@ try {
 
   const sitemap = await get("/sitemap.xml");
   const locs = [...sitemap.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  const expectedLocs = PATHS.map(expectedUrl);
+  const expectedLocs = [...PATHS.map(expectedUrl), `${ORIGIN}/llms.txt`];
   if (locs.join("\n") !== expectedLocs.join("\n")) {
     fail(`sitemap locs differ:\n${locs.join("\n")}`);
   }
@@ -698,6 +697,9 @@ try {
   if (!llms.body.includes("Patent pending, working today.")) fail("llms.txt missing MFAM status line");
   if (!llms.body.includes("MPE never holds funds")) fail("llms.txt missing the funds line");
   if (!llms.body.includes("MPE is not a bank.")) fail("llms.txt missing the bank line");
+  for (const urlPath of PATHS.filter((path) => path.startsWith("/answers"))) {
+    if (!llms.body.includes(`${ORIGIN}${urlPath}`)) fail(`llms.txt missing ${urlPath}`);
+  }
   const llmsVisible = llms.body.replace(/modernpayengine\.com/gi, "");
   const llmsBanned = [
     [/\bprototype\b(?! testing)/i, "prototype"],

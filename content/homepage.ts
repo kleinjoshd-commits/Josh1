@@ -2,6 +2,7 @@
  * Homepage copy. Short on purpose.
  */
 
+import { earnOnSpendLine } from "@/content/faq";
 import { mfamByMpe, mfamDroneLine, mfamStatusLine } from "@/content/mfam";
 
 export const homepageCopy = {
@@ -28,12 +29,12 @@ export const homepageCopy = {
       {
         icon: "wallet",
         title: "Wallets",
-        body: "Your branded wallet and card for the people you pay. MPE never holds the balances.",
+        body: `Your branded wallet and card for the people you pay. ${earnOnSpendLine} MPE never holds the balances.`,
       },
       {
         icon: "card",
         title: "Cards",
-        body: "Your branded card, with spend controls. You can earn a share of card spend.",
+        body: `Your branded card, with spend controls. ${earnOnSpendLine}`,
       },
       {
         icon: "identity",

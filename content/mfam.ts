@@ -6,6 +6,14 @@ export const mfamByMpe =
 /** Status line for MFAM. Use this wording wherever status is stated. */
 export const mfamStatusLine = "Patent pending, working today.";
 
+/** Opening definition on /machines/mfam. */
+export const mfamDefinition =
+  "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account.";
+
+/** Machines MFAM is designed for, and the one that works today. */
+export const mfamDesignedForLine =
+  "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.";
+
 /** The only machine described as running today. */
 export const mfamDroneLine =
   "MFAM has flown on a drone in prototype testing, and the drone pays a charging pad.";

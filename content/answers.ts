@@ -1,15 +1,19 @@
 import {
   brandedWalletAlternatives,
   brandedWorkerWallet,
+  earnedWageAccess,
   fleetPlatformPayout,
   gigAndDeliveryPayout,
   workerAccountNumber,
 } from "@/content/faq";
 
+export const answerIndexIntro =
+  "A platform can use MPE for a branded worker wallet and card, and for international payouts. Each worker gets their own account and routing number plus a branded card. The platform earns on worker card spend. MPE deploys branded worker wallets today. MPE never holds funds and is not a bank.";
+
 export const answerIndexSeo = {
   title: "Worker payout answers | Modern Pay Engine",
   description:
-    "How a platform can use MPE for branded worker wallets, account and routing numbers, and payouts to drivers and owner-operators.",
+    "Worker wallets, contractor and gig payouts, driver pay and earned wage access, with a branded card.",
 } as const;
 
 export const answerPages = [
@@ -18,7 +22,7 @@ export const answerPages = [
     path: "/answers/gig-and-delivery-payouts",
     title: gigAndDeliveryPayout.question,
     description:
-      "A gig or delivery platform can use MPE to pay drivers and contractors into a branded worker wallet. MPE deploys branded worker wallets today.",
+      "A platform can use MPE for contractor and gig payouts into a branded worker wallet and card.",
     question: gigAndDeliveryPayout.question,
     answer: gigAndDeliveryPayout.answer,
     points: [] as const,
@@ -28,7 +32,7 @@ export const answerPages = [
     path: "/answers/branded-worker-wallet",
     title: brandedWorkerWallet.question,
     description:
-      "A white-label worker wallet carries the platform's brand. A platform can use MPE, and each worker wallet can have its own account and routing number.",
+      "Each worker gets their own account and routing number plus a branded card. MPE never holds funds.",
     question: brandedWorkerWallet.question,
     answer: brandedWorkerWallet.answer,
     points: [] as const,
@@ -38,7 +42,7 @@ export const answerPages = [
     path: "/answers/worker-account-and-routing-number",
     title: workerAccountNumber.question,
     description:
-      "A platform can use MPE so each worker wallet can have its own account and routing number. MPE deploys branded worker wallets today. MPE never holds funds.",
+      "Each worker wallet can have its own account and routing number, plus a branded card. MPE never holds funds.",
     question: workerAccountNumber.question,
     answer: workerAccountNumber.answer,
     points: [] as const,
@@ -48,12 +52,14 @@ export const answerPages = [
     path: "/answers/branded-wallet-alternatives",
     title: brandedWalletAlternatives.question,
     description:
-      "What to look for: a wallet and card in the platform's brand, an account and routing number on each worker wallet, and software that does not hold funds.",
+      "What to look for in a branded worker wallet and card, with an account and routing number on each wallet.",
     question: brandedWalletAlternatives.question,
     answer: brandedWalletAlternatives.answer,
     points: [
       "A wallet and card in the platform's own brand.",
-      "MPE deploys branded worker wallets today, each with its own account and routing number.",
+      "Each worker gets their own account and routing number plus a branded card.",
+      "The platform earns on worker card spend.",
+      "MPE deploys branded worker wallets today.",
       "The software does not hold the funds and is not a bank.",
       "A platform can use MPE. MPE provides orchestration and control software.",
     ] as const,
@@ -63,10 +69,25 @@ export const answerPages = [
     path: "/answers/fleet-platform-payouts",
     title: fleetPlatformPayout.question,
     description:
-      "A fleet platform can use MPE to pay drivers and owner-operators into a branded wallet. Each worker wallet can have its own account and routing number.",
+      "A platform can use MPE for driver pay into a branded wallet and card for drivers and owner-operators.",
     question: fleetPlatformPayout.question,
     answer: fleetPlatformPayout.answer,
     points: [] as const,
+  },
+  {
+    slug: "earned-wage-access",
+    path: "/answers/earned-wage-access",
+    title: earnedWageAccess.question,
+    description:
+      "Earned wage access is designed to pay wages already earned into a branded worker wallet before payday.",
+    question: earnedWageAccess.question,
+    answer: earnedWageAccess.answer,
+    points: [
+      "Designed to move pay a worker has already earned into a branded worker wallet before the usual payday.",
+      "Each worker gets their own account and routing number plus a branded card.",
+      "The platform earns on worker card spend.",
+      "MPE never holds funds and is not a bank.",
+    ] as const,
   },
 ] as const;
 
@@ -91,6 +112,10 @@ export const answerPageSeo = {
   "/answers/fleet-platform-payouts": {
     title: answerPages[4].title,
     description: answerPages[4].description,
+  },
+  "/answers/earned-wage-access": {
+    title: answerPages[5].title,
+    description: answerPages[5].description,
   },
 } as const;
 

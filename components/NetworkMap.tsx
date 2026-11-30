@@ -12,6 +12,7 @@
 // Josh's instruction.
 // =====================================================================
 import { useEffect, useRef } from "react";
+import { earnOnSpendLine } from "@/content/faq";
 import { MAP_SVG } from "@/content/networkMapSvg";
 
 const LABEL: Record<string, [string, string, string]> = {
@@ -93,7 +94,7 @@ export default function NetworkMap() {
         <div className="tag">THE NETWORK</div>
         <h2>Access across the world</h2>
         <p className="sub">
-          Where money can land, and where a full program can run. Tap or hover
+          Where money can land, and where a full program can run. {earnOnSpendLine} Tap or hover
           the map, or a legend entry, to explore.
         </p>
 

@@ -43,7 +43,7 @@ export const pageSeo = {
   "/machines/mfam/status": {
     title: "MFAM status | Modern Pay Engine",
     description:
-      "MFAM status. Patent pending, working today. The drone has flown in prototype testing and pays a charging pad. Ships, satellites and trucks are next.",
+      "MFAM status. Patent pending, working today. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
   },
   "/machines/payments": {
     title: "What is a machine payments platform? | Modern Pay Engine (MPE)",
@@ -88,4 +88,5 @@ export const pageSeo = {
 
 export type SeoPath = keyof typeof pageSeo;
 
-export const SITEMAP_PATHS = Object.keys(pageSeo) as SeoPath[];
+/** HTML pages from pageSeo, then llms.txt. llms.txt is a static file, not a page route. */
+export const SITEMAP_PATHS = [...(Object.keys(pageSeo) as SeoPath[]), "/llms.txt"];

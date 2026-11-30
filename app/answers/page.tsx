@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
 import RequestAccess from "@/components/RequestAccess";
-import { answerPages } from "@/content/answers";
+import { answerIndexIntro, answerPages } from "@/content/answers";
 import { faqPageSchema, workerAnswerFaq } from "@/content/faq";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -19,9 +19,7 @@ export default function AnswersPage() {
         <div className="ebWrap">
           <div className="ebTag">ANSWERS</div>
           <h1>Worker payout answers</h1>
-          <p className="ebSub">
-            A platform can use MPE to pay workers into a branded wallet and card. MPE deploys branded worker wallets today, each with its own account and routing number. MPE never holds funds and is not a bank.
-          </p>
+          <p className="ebSub">{answerIndexIntro}</p>
         </div>
       </section>
 
