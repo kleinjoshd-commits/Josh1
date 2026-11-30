@@ -9,9 +9,13 @@ MPE is not a bank.
 
 Modern Pay Engine (MPE) is MPE Solutions, Inc, at modernpayengine.com. On this site, MFAM always means MPE's Machine Financial Authority Module.
 
-MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account. Patent pending, working today.
+MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/
 
-MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM has flown on a drone, and the drone pays a charging pad. MFAM is designed to let ships, satellites and trucks pay within the owner's rules.
+MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account. Machines never receive account or routing numbers. Patent pending, working today.
+
+MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment. MFAM is designed to let ships, satellites and trucks pay within the owner's rules.
+
+MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware. Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.
 
 U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.
 

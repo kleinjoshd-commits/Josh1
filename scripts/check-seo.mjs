@@ -13,7 +13,7 @@
  */
 
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,7 +110,34 @@ const VERBATIM = [
     "/machines/mfam",
     "Cliff Beek is Co-Founder and CEO of Modern Pay Engine, the company behind MFAM, the Machine Financial Authority Module. He has spent years leading space and satellite communications companies, including SpaceChain and Cloud Constellation.",
   ],
+  [
+    "/machines/mfam",
+    "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines. It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge: a machine can pay for what it uses, only within the owner's signed rules, from the owner's own account. No person has to approve each payment. The owner stays in control. Machines never receive account or routing numbers. That is how MPE approaches trustworthy AI for machine payments.",
+  ],
+  [
+    "/machines/mfam",
+    "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.",
+  ],
+  [
+    "/machines/mfam",
+    "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
+  ],
+  [
+    "/machines/mfam/status",
+    "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
+  ],
+  [
+    "/machines/mfam/status",
+    "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.",
+  ],
+  [
+    "/",
+    "One integration for every way money moves. For people today, for machines tomorrow.",
+  ],
 ];
+const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
+const MEMBERSHIP_SENTENCE = "MPE is an NVIDIA Inception member.";
+const MEMBERSHIP_URL = "https://www.nvidia.com/en-us/startups/";
 const INDEXNOW_KEY = "f6172fe5482ee6b83488836f445c9d94";
 
 // Copy-check allowlist only. Do not render this address on the site.
@@ -354,6 +381,13 @@ function copyViolations(html) {
     ["can't be copied", /can(?:'|&#0*39;|&#x0*27;|&apos;|\u2019)t be copied/i],
     ["cannot be copied", /cannot be copied/i],
     ["no software-only", /no software-only/i],
+    ["powered by", /\bpowered by\b/i],
+    ["backed by", /\bbacked by\b/i],
+    ["partnered with", /\bpartnered with\b/i],
+    ["endorsed", /\bendorsed\b/i],
+    ["borderless economy", /borderless economy/i],
+    ["NVIDIA logo or badge", /nvidia (?:logo|badge|mark)/i],
+    ["runs on NVIDIA", /\bruns on nvidia\b/i],
   ];
   for (const [name, pattern] of checks) {
     const match = pattern.exec(html);
@@ -372,6 +406,13 @@ function copyViolations(html) {
 
   const prototype = /\bprototype\b/i.exec(html);
   if (prototype) hits.push(`prototype: ${snippet(html, prototype.index)}`);
+
+  const tags = html.match(/<(?:img|source|image|use)\b[^>]*>/gi) ?? [];
+  for (const tag of tags) {
+    if (/nvidia/i.test(tag)) hits.push(`NVIDIA image asset: ${tag.slice(0, 180)}`);
+  }
+  const nvidiaFile = /nvidia[^"'\s<>]*\.(?:png|svg|jpe?g|webp|gif|ico)/i.exec(html);
+  if (nvidiaFile) hits.push(`NVIDIA image filename: ${snippet(html, nvidiaFile.index)}`);
 
   // Other company names are allowed only inside JSON-LD. Next also copies that
   // JSON into the RSC payload, so drop the disambiguation sentence itself.
@@ -456,6 +497,21 @@ function assertPrimaryOrganization(urlPath, blocks) {
     fail(`${urlPath} Organization D-U-N-S identifier mismatch`);
   }
   if (org.url !== ORIGIN) fail(`${urlPath} Organization url ${org.url}`);
+  const memberOf = org.memberOf;
+  if (
+    !memberOf ||
+    Array.isArray(memberOf) ||
+    memberOf["@type"] !== "Organization" ||
+    memberOf.name !== "NVIDIA Inception" ||
+    memberOf.url !== "https://www.nvidia.com/en-us/startups/"
+  ) {
+    fail(`${urlPath} Organization memberOf must name NVIDIA Inception and link to the startups page`);
+  } else if (memberOf.logo || memberOf.image || memberOf.sameAs) {
+    fail(`${urlPath} NVIDIA Inception memberOf must stay text only`);
+  }
+  if (JSON.stringify(org.sameAs).toLowerCase().includes("nvidia")) {
+    fail(`${urlPath} Organization sameAs must not include NVIDIA`);
+  }
   const subsidiary = orgs.filter((item) => item.name === "MPE Solutions Pte Ltd");
   if (subsidiary.length !== 1) fail(`${urlPath} missing MPE Solutions Pte Ltd organization`);
   for (const item of subsidiary) {
@@ -558,7 +614,32 @@ function checkPage(urlPath, html) {
   }
 
   for (const hit of copyViolations(html)) fail(`${urlPath} copy: ${hit}`);
+  if (MEMBERSHIP_LINK_PATHS.has(urlPath) && !hasMembershipLink(html)) {
+    fail(`${urlPath} missing text link "${MEMBERSHIP_SENTENCE}" to ${MEMBERSHIP_URL}`);
+  }
   return { title, description };
+}
+
+function hasMembershipLink(html) {
+  const anchors = html.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) ?? [];
+  return anchors.some((tag) => {
+    if (attr(tag, "href") !== MEMBERSHIP_URL) return false;
+    const text = decodeAttr(tag.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+    return text === MEMBERSHIP_SENTENCE;
+  });
+}
+
+function publicNvidiaAssets() {
+  const hits = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const full = path.join(dir, name);
+      if (/nvidia/i.test(name)) hits.push(path.relative(root, full));
+      if (statSync(full).isDirectory()) walk(full);
+    }
+  };
+  walk(path.join(root, "public"));
+  return hits;
 }
 
 function checkHeaders(label, response) {
@@ -607,6 +688,10 @@ async function waitForServer() {
 if (!existsSync(path.join(root, ".next", "BUILD_ID"))) {
   console.error("Missing production build. Run npm run build first.");
   process.exit(1);
+}
+
+for (const asset of publicNvidiaAssets()) {
+  fail(`NVIDIA asset in public/: ${asset}`);
 }
 
 const policyCode = await runHostPolicy();
@@ -699,6 +784,19 @@ try {
   if (!llms.body.includes("Patent pending, working today.")) fail("llms.txt missing MFAM status line");
   if (!llms.body.includes("MPE never holds funds")) fail("llms.txt missing the funds line");
   if (!llms.body.includes("MPE is not a bank.")) fail("llms.txt missing the bank line");
+  const llmsRequired = [
+    "MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/",
+    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
+    "MFAM has flown on a drone. It works on a drone today: a drone that pays a charging pad when it lands, and a pad that powers on only after a valid signed payment.",
+    "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
+    "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
+    "Machines never receive account or routing numbers.",
+    "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.",
+    "One integration for every way money moves. For people today, for machines tomorrow.",
+  ];
+  for (const line of llmsRequired) {
+    if (!llms.body.includes(line)) fail(`llms.txt missing ${line}`);
+  }
   for (const urlPath of PATHS.filter((path) => path.startsWith("/answers"))) {
     if (!llms.body.includes(`${ORIGIN}${urlPath}`)) fail(`llms.txt missing ${urlPath}`);
   }
@@ -715,6 +813,12 @@ try {
     [/licensed/i, "licensed"],
     [/certified/i, "certified"],
     [/mpesolutions\.ai/i, "alias host"],
+    [/\bpowered by\b/i, "powered by"],
+    [/\bbacked by\b/i, "backed by"],
+    [/\bpartnered with\b/i, "partnered with"],
+    [/\bendorsed\b/i, "endorsed"],
+    [/\bruns on nvidia\b/i, "runs on NVIDIA"],
+    [/nvidia[^"'\s<>]*\.(?:png|svg|jpe?g|webp|gif|ico)/i, "NVIDIA image"],
   ];
   for (const [pattern, name] of llmsBanned) {
     if (pattern.test(llmsVisible)) fail(`llms.txt contains ${name}`);

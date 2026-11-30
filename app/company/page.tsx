@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Nav from "@/components/Nav";
+import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
 import RequestAccess from "@/components/RequestAccess";
 import {
   cliffBio,
@@ -73,6 +74,7 @@ export default function CompanyPage() {
           <p className="ebSub">
             Orchestration for platforms, fintechs, businesses without an app, and operators of machines. {product.funds}
           </p>
+          <NvidiaInceptionLine className="ebSub" />
         </div>
       </section>
 

@@ -273,8 +273,7 @@ export const machinePaymentsFaq = [
   },
   {
     question: "Can a drone pay a charging pad when it lands?",
-    answer:
-      mfamDroneLine + " The pad powers on only after a valid signed payment.",
+    answer: mfamDroneLine,
   },
   {
     question: "Does MPE hold the money a machine spends?",

@@ -5251,6 +5251,10 @@ main.sitePage .flowSteps p { margin: 0; }
 .flowOps { margin-top: 18px; }
 main.sitePage .sectionBlock { margin-top: 36px; }
 main.sitePage .quietLink { color: #16a86c; font-weight: 650; }
+a.nvidiaInceptionLink {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
 @media (max-width: 800px) {
   main.sitePage .flowSteps { grid-template-columns: 1fr; }
 }

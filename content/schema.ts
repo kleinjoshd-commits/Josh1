@@ -1,4 +1,17 @@
-import { cliffLinkedIn, coleLinkedIn, joshLinkedIn, kokRieLinkedIn } from "@/content/mfam";
+import {
+  cliffLinkedIn,
+  coleLinkedIn,
+  joshLinkedIn,
+  kokRieLinkedIn,
+  machinesNoAccountNumbers,
+  mfamDesignedForLine,
+  mfamDroneLine,
+  mfamJetsonLine,
+  mfamJetsonNextLine,
+  mfamStatusLine,
+  nvidiaInceptionSentence,
+  patentCitation,
+} from "@/content/mfam";
 import { CANONICAL_ORIGIN, pageSeo } from "@/content/seo";
 
 const organizationId = `${CANONICAL_ORIGIN}/#org`;
@@ -14,6 +27,7 @@ const organizationId = `${CANONICAL_ORIGIN}/#org`;
  * MPE Solutions Pte Ltd (Singapore) is the affiliate. It does not reuse the parent's sameAs or disambiguatingDescription.
  * foundingLocation is Delaware, the place of incorporation. It has no street address.
  * Organization sameAs lists only https://www.linkedin.com/company/mpesolutions.
+ * memberOf names NVIDIA Inception as a program membership. It is not a sameAs, logo, or brand.
  */
 export const patentApplication = {
   "@type": "CreativeWork",
@@ -59,7 +73,7 @@ export const organizationGraph = {
       slogan:
         "One integration for every way money moves. For people today, for machines tomorrow.",
       description:
-        "One integration for every way money moves. For people today, for machines tomorrow. MPE is orchestration and control software for payouts, branded wallets and cards, identity and machine payments. MPE never holds funds.",
+        `One integration for every way money moves. For people today, for machines tomorrow. MPE is orchestration and control software for payouts, branded wallets and cards, identity and machine payments. MPE never holds funds. ${nvidiaInceptionSentence}`,
       address: {
         "@type": "PostalAddress",
         streetAddress: "14 Ridge Square NW, 3rd Floor",
@@ -119,6 +133,11 @@ export const organizationGraph = {
         },
       },
       subjectOf: patentApplication,
+      memberOf: {
+        "@type": "Organization",
+        name: "NVIDIA Inception",
+        url: "https://www.nvidia.com/en-us/startups/",
+      },
       sameAs: ["https://www.linkedin.com/company/mpesolutions"],
     },
     {
@@ -157,8 +176,19 @@ export const mfamEntity = {
   "@id": `${CANONICAL_ORIGIN}/machines#mfam`,
   name: "MFAM (Machine Financial Authority Module) by Modern Pay Engine",
   url: `${CANONICAL_ORIGIN}/machines`,
-  description:
-    "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Patent pending, working today. MFAM has flown on a drone, and the drone pays a charging pad.",
+  description: [
+    "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines.",
+    "It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge.",
+    "A machine can pay for what it uses, only within the owner's signed rules, from the owner's own account.",
+    mfamDesignedForLine,
+    mfamDroneLine,
+    "MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.",
+    mfamStatusLine,
+    patentCitation,
+    mfamJetsonLine,
+    mfamJetsonNextLine,
+    machinesNoAccountNumbers,
+  ].join(" "),
   subjectOf: patentApplication,
 } as const;
 

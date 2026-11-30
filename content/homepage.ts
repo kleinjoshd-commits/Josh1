@@ -6,7 +6,8 @@ import { earnOnSpendLine } from "@/content/faq";
 import { mfamByMpe, mfamDroneLine, mfamStatusLine } from "@/content/mfam";
 
 export const homepageCopy = {
-  heroKicker: "Financial infrastructure for a borderless economy",
+  heroKicker:
+    "One integration for every way money moves. For people today, for machines tomorrow.",
   bookCta: "Book a call",
   filmHeading: "Watch the film",
   playCta: "Play film",
