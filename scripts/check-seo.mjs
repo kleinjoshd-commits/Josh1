@@ -92,19 +92,19 @@ const VERBATIM = [
   ],
   [
     "/machines",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/ships-and-satellites",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/charging",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/mfam",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/mfam",
@@ -370,9 +370,8 @@ function copyViolations(html) {
     }
   }
 
-  const withoutPrototypeTesting = html.replace(/prototype testing/gi, "");
-  const prototype = /\bprototype\b/i.exec(withoutPrototypeTesting);
-  if (prototype) hits.push(`prototype: ${snippet(withoutPrototypeTesting, prototype.index)}`);
+  const prototype = /\bprototype\b/i.exec(html);
+  if (prototype) hits.push(`prototype: ${snippet(html, prototype.index)}`);
 
   // Other company names are allowed only inside JSON-LD. Next also copies that
   // JSON into the RSC payload, so drop the disambiguation sentence itself.
@@ -474,6 +473,9 @@ function checkPage(urlPath, html) {
   const pageTitles = titles(html);
   if (pageTitles.length !== 1) fail(`${urlPath} has ${pageTitles.length} <title> elements`);
   const title = pageTitles[0] ?? "";
+  if ((urlPath === "/answers" || urlPath.startsWith("/answers/")) && title.length > 60) {
+    fail(`${urlPath} title is ${title.length} characters (max 60)`);
+  }
 
   const descriptions = metaBy(html, "name", "description")
     .map((tag) => attr(tag, "content"))
@@ -702,7 +704,7 @@ try {
   }
   const llmsVisible = llms.body.replace(/modernpayengine\.com/gi, "");
   const llmsBanned = [
-    [/\bprototype\b(?! testing)/i, "prototype"],
+    [/\bprototype\b/i, "prototype"],
     [/payengine/i, "PayEngine"],
     [/modernpay/i, "ModernPay"],
     [/\bMPE Inc\b/i, "MPE Inc"],

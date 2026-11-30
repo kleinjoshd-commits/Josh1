@@ -1,4 +1,4 @@
-import { cliffBio, machinePaymentsLead, mfamDroneLine } from "@/content/mfam";
+import { cliffBio, machinePaymentsLead, mfamDesignedForLine, mfamDroneLine } from "@/content/mfam";
 
 export type FaqEntry = {
   question: string;
@@ -39,8 +39,7 @@ const doesMfamHoldMoney = {
 
 const whatMachines = {
   question: "What machines is MFAM designed for?",
-  answer:
-    "MFAM is designed for machines that need to pay on their own, such as ships, satellites, electric vehicles, robots and drones.",
+  answer: mfamDesignedForLine,
 } as const satisfies FaqEntry;
 
 export const whoFoundedMpe = {
@@ -126,15 +125,15 @@ export const brandedWalletAlternatives = {
 } as const satisfies FaqEntry;
 
 export const fleetPlatformPayout = {
-  question: "How can a platform pay drivers?",
+  question: "How do fleet platforms pay drivers and owner-operators?",
   answer:
-    "A platform can use MPE for driver pay. Drivers and owner-operators can be paid into a wallet and card that carry the platform's brand. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "A fleet platform can use MPE to pay the drivers and owner-operators who run under it. The fleet platform releases each payout into a wallet and card that carry the fleet platform's brand. Each worker gets their own account and routing number plus a branded card, so one driver's wallet is separate from another's. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
 } as const satisfies FaqEntry;
 
 export const earnedWageAccess = {
   question: "How can a platform offer earned wage access?",
   answer:
-    "Earned wage access is designed to let a worker move pay they have already earned into a branded worker wallet before the usual payday. Each worker gets their own account and routing number plus a branded card. A platform can use MPE for that payout. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "Earned wage access is designed to let a worker move pay they have already earned into a branded worker wallet before the usual payday. Earned wage access is not available today. Worker wallets are separate from earned wage access. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
 } as const satisfies FaqEntry;
 
 export const workerAnswerFaq = [
@@ -198,7 +197,7 @@ export const homeFaq = [
   {
     question: "Does MPE work for fleet platforms?",
     answer:
-      "Yes. A fleet platform can use MPE for driver pay. Drivers and owner-operators can be paid into a wallet and card that carry the platform's brand. Each worker gets their own account and routing number plus a branded card.",
+      "Yes. A fleet platform can use MPE to pay the drivers and owner-operators who run under it. Each worker gets their own account and routing number plus a branded card in the fleet platform's brand.",
   },
   whatIsMfam,
   {

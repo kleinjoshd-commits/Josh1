@@ -11,7 +11,6 @@ import {
   mfamLead,
   mfamStatusLine,
   mfamVisibleLine,
-  mfamDesignedForLine,
   patentCitation,
 } from "@/content/mfam";
 import { mfamEntity } from "@/content/schema";
@@ -27,7 +26,7 @@ const designedToDo = [
 ] as const;
 
 const nameParts = [
-  "Machine: MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
+  "Machine: ships, trucks, drones and satellites.",
   "Financial Authority: the right to pay, within limits the owner sets.",
   "Module: a hardware module (chip) that is designed to hold the machine's identity and signing key.",
 ] as const;
@@ -44,7 +43,6 @@ export default function MfamPage() {
           <div className="ebTag">MFAM</div>
           <h1>What is MFAM (Machine Financial Authority Module)?</h1>
           <p className="ebSub">{mfamDefinition}</p>
-          <p className="ebSub">{mfamDesignedForLine}</p>
           <p className="ebSub">{patentCitation}</p>
           <p className="ebSub">{mfamLead}</p>
           <p className="ebSub">{mfamVisibleLine}</p>
@@ -86,7 +84,6 @@ export default function MfamPage() {
 
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Where MFAM is designed to be used</h2>
-            <p className="p">{mfamDesignedForLine}</p>
             <ul className="trustList">
               <li>
                 <Link className="quietLink" href="/machines/ships-and-satellites">
@@ -120,7 +117,6 @@ export default function MfamPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Status</h2>
             <p className="p">{mfamStatusLine}</p>
-            <p className="p">{mfamDesignedForLine}</p>
             <p className="p">{mfamDroneLine}</p>
             <p className="p">{patentCitation}</p>
           </div>

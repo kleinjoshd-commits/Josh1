@@ -158,7 +158,7 @@ export const mfamEntity = {
   name: "MFAM (Machine Financial Authority Module) by Modern Pay Engine",
   url: `${CANONICAL_ORIGIN}/machines`,
   description:
-    "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Patent pending, working today. MFAM has flown on a drone in prototype testing, and the drone pays a charging pad.",
+    "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Patent pending, working today. MFAM has flown on a drone, and the drone pays a charging pad.",
   subjectOf: patentApplication,
 } as const;
 

@@ -25,10 +25,13 @@ const workingToday = [
   "Lets the owner set signed spending rules (a per-payment limit, a total limit and an offline budget) and lower them live.",
   "Checks every payment against those rules, then signs it for the machine.",
   "Stops bad payments cold: anything over the limit, from a fake charging pad, or sent to the wrong account is refused and never signed.",
-  "Keeps working offline, then replays queued payments in order when the connection returns.",
   "Records every step in a signed, tamper-evident log.",
   `${mfamDroneLine} The pad powers on only after a valid signed payment.`,
   "Runs on a small computer, with a phone as the screen.",
+] as const;
+
+const designedTo = [
+  "MFAM is designed to keep working offline, then replay queued payments in order when the connection returns.",
 ] as const;
 
 const designedFor = [
@@ -63,9 +66,17 @@ export default function MfamStatusPage() {
         <div className="container deckInner">
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">What MFAM does today</h2>
-            <p className="p">{mfamDesignedForLine}</p>
             <ul className="trustList">
               {workingToday.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle">Designed to</h2>
+            <ul className="trustList">
+              {designedTo.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
