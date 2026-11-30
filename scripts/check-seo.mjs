@@ -162,7 +162,6 @@ const VERBATIM = [
 const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
 const MEMBERSHIP_SENTENCE = "MPE is an NVIDIA Inception member.";
 const MEMBERSHIP_URL = "https://www.nvidia.com/en-us/startups/";
-const APPROVED_LICENSED = "Licensed partners execute";
 const CUSTODY_LINE =
   "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.";
 const MFAM_DEFINITION =
@@ -673,19 +672,57 @@ function checkPage(urlPath, html) {
   return { title, description };
 }
 
+function decodeEntities(text) {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+  const character = (code) => {
+    if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) return null;
+    try {
+      return String.fromCodePoint(code);
+    } catch {
+      return null;
+    }
+  };
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (entity, hex) => character(Number.parseInt(hex, 16)) ?? entity)
+    .replace(/&#([0-9]+);/g, (entity, dec) => character(Number.parseInt(dec, 10)) ?? entity)
+    .replace(/&([a-z]+);/gi, (entity, name) => named[name.toLowerCase()] ?? entity);
+}
+
+/**
+ * Drop only "Licensed partners execute every payment." when it starts a sentence.
+ * Tags are removed after that, so a following element does not glue onto the period,
+ * and a tag or entity hiding "licensed" is still visible to the scan.
+ */
 function stripApprovedLicensed(text) {
-  return text.split(APPROVED_LICENSED).join("");
+  const decoded = decodeEntities(text);
+  const withoutApproved = decoded.replace(
+    /(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g,
+    "$1",
+  );
+  return withoutApproved.replace(/<[^>]*>/g, "");
+}
+
+function licensedRemains(sample) {
+  return /licensed/i.test(stripApprovedLicensed(sample));
 }
 
 function assertLicensedAllowlist() {
-  const approved = CUSTODY_LINE;
-  if (/licensed/i.test(stripApprovedLicensed(approved))) {
-    fail("licensed allow blocked the approved partners sentence");
+  if (licensedRemains(CUSTODY_LINE)) {
+    fail("licensed allow blocked the approved line 6 text");
   }
-  for (const sample of ["MPE is licensed", "MPE is a licensed bank", "licensed to hold funds", "Licensed partners approve"]) {
-    if (!/licensed/i.test(stripApprovedLicensed(sample))) {
-      fail(`licensed allow let through: ${sample}`);
-    }
+  const blocked = [
+    "MPE is Licensed partners execute",
+    "unLicensed partners execute",
+    "self-Licensed partners execute",
+    "MPE is not Licensed partners execute",
+    "Licensed partners execute and MPE is licensed",
+    "MPE is licensed",
+    "MPE is a licensed bank",
+    "licen&#115;ed",
+    "licen<span>sed",
+  ];
+  for (const sample of blocked) {
+    if (!licensedRemains(sample)) fail(`licensed allow let through: ${sample}`);
   }
 }
 
@@ -979,7 +1016,8 @@ try {
   for (const urlPath of PATHS.filter((path) => path.startsWith("/answers"))) {
     if (!llms.body.includes(`${ORIGIN}${urlPath}`)) fail(`llms.txt missing ${urlPath}`);
   }
-  const llmsVisible = stripApprovedLicensed(llms.body.replace(/modernpayengine\.com/gi, ""));
+  const llmsVisible = llms.body.replace(/modernpayengine\.com/gi, "");
+  const llmsForLicensed = stripApprovedLicensed(llmsVisible);
   const llmsBanned = [
     [/\bprototype\b/i, "prototype"],
     [/payengine/i, "PayEngine"],
@@ -990,6 +1028,7 @@ try {
     [/\u2013/, "en dash"],
     [/highnote/i, "Highnote"],
     [/licensed/i, "licensed"],
+    [/\bregulated\b/i, "regulated"],
     [/certified/i, "certified"],
     [/mpesolutions\.ai/i, "alias host"],
     [/\bpowered by\b/i, "powered by"],
@@ -1001,7 +1040,8 @@ try {
     [/\bIsaac\b/i, "Isaac"],
   ];
   for (const [pattern, name] of llmsBanned) {
-    if (pattern.test(llmsVisible)) fail(`llms.txt contains ${name}`);
+    const subject = name === "licensed" ? llmsForLicensed : llmsVisible;
+    if (pattern.test(subject)) fail(`llms.txt contains ${name}`);
   }
   checkHeaders("llms.txt", llms);
 
