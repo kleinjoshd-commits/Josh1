@@ -4,7 +4,16 @@ import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
 import RequestAccess from "@/components/RequestAccess";
 import { faqPageSchema, mfamFaq } from "@/content/faq";
-import { entityLine, mfamDroneLine, mfamLead, mfamStatusLine, mfamVisibleLine } from "@/content/mfam";
+import {
+  entityLine,
+  mfamDefinition,
+  mfamDroneLine,
+  mfamLead,
+  mfamStatusLine,
+  mfamVisibleLine,
+  mfamDesignedForLine,
+  patentCitation,
+} from "@/content/mfam";
 import { mfamEntity } from "@/content/schema";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -18,7 +27,7 @@ const designedToDo = [
 ] as const;
 
 const nameParts = [
-  "Machine: built for machines such as ships, satellites, vehicles, robots and drones.",
+  "Machine: MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
   "Financial Authority: the right to pay, within limits the owner sets.",
   "Module: a hardware module (chip) that is designed to hold the machine's identity and signing key.",
 ] as const;
@@ -34,6 +43,9 @@ export default function MfamPage() {
         <div className="ebWrap">
           <div className="ebTag">MFAM</div>
           <h1>What is MFAM (Machine Financial Authority Module)?</h1>
+          <p className="ebSub">{mfamDefinition}</p>
+          <p className="ebSub">{mfamDesignedForLine}</p>
+          <p className="ebSub">{patentCitation}</p>
           <p className="ebSub">{mfamLead}</p>
           <p className="ebSub">{mfamVisibleLine}</p>
         </div>
@@ -74,21 +86,33 @@ export default function MfamPage() {
 
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Where MFAM is designed to be used</h2>
+            <p className="p">{mfamDesignedForLine}</p>
             <ul className="trustList">
               <li>
                 <Link className="quietLink" href="/machines/ships-and-satellites">
-                  Ships, next: port fees and services.
+                  Ships: port fees and services.
+                </Link>{" "}
+                MFAM is designed to let a ship pay within the owner&apos;s rules.
+              </li>
+              <li>
+                Trucks: MFAM is designed to let a truck pay within the owner&apos;s rules.
+              </li>
+              <li>
+                <Link className="quietLink" href="/machines/charging">
+                  Drones: a drone pays a charging pad today.
                 </Link>
               </li>
               <li>
                 <Link className="quietLink" href="/machines/ships-and-satellites">
-                  Satellites, next: services such as ground station time.
-                </Link>
+                  Satellites: services such as ground station time.
+                </Link>{" "}
+                MFAM is designed to let a satellite pay within the owner&apos;s rules.
               </li>
               <li>
                 <Link className="quietLink" href="/machines/charging">
-                  EVs, robots and drones: charging.
-                </Link>
+                  EVs and robots: charging.
+                </Link>{" "}
+                MFAM is designed to let them pay within the owner&apos;s rules.
               </li>
             </ul>
           </div>
@@ -96,7 +120,9 @@ export default function MfamPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Status</h2>
             <p className="p">{mfamStatusLine}</p>
+            <p className="p">{mfamDesignedForLine}</p>
             <p className="p">{mfamDroneLine}</p>
+            <p className="p">{patentCitation}</p>
           </div>
 
           <p className="hpDisclaimer">{entityLine}</p>

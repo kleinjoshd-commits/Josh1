@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import JsonLd from "@/components/JsonLd";
-import { mfamDroneLine, mfamStatusLine, patentCitation } from "@/content/mfam";
+import { mfamDesignedForLine, mfamDroneLine, mfamStatusLine, patentCitation } from "@/content/mfam";
+import { patentApplication } from "@/content/schema";
 import { CANONICAL_ORIGIN } from "@/content/seo";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -14,8 +15,9 @@ const statusPage = {
   "@type": "WebPage",
   url: pageUrl,
   name: "MFAM status",
-  description: `${mfamStatusLine} ${patentCitation}`,
-  dateModified: "2026-11-03",
+  description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation}`,
+  dateModified: "2026-11-30",
+  subjectOf: patentApplication,
 } as const;
 
 const workingToday = [
@@ -29,11 +31,14 @@ const workingToday = [
   "Runs on a small computer, with a phone as the screen.",
 ] as const;
 
+const designedFor = [
+  "Ships: MFAM is designed to bind the vessel's IMO identity to a secure chip on board, so the ship can sign for what it used and pay within the owner's limits.",
+  "Trucks: MFAM is designed to let a truck pay for charging and tolls on its own, within its owner's limits.",
+  "Satellites: MFAM is designed to let a satellite pay for ground station passes and data relay, within its owner's limits.",
+] as const;
+
 const whatsNext = [
   "Real settlement through our payment partners, from the owner's own funded account. MPE never holds the funds.",
-  "Satellites: designed to let a satellite pay for ground station passes and data relay, within its owner's limits.",
-  "Ships: designed to bind the vessel's IMO identity to a secure chip on board, so the ship can sign for what it used and pay within the owner's limits.",
-  "Trucks: designed to let a truck pay for charging and tolls on its own, within its owner's limits.",
 ] as const;
 
 export default function MfamStatusPage() {
@@ -47,8 +52,9 @@ export default function MfamStatusPage() {
           <div className="ebTag">MFAM</div>
           <h1>MFAM status</h1>
           <p className="ebSub">{mfamStatusLine}</p>
-          <p className="small">{patentCitation}</p>
-          <p className="ebSub">Last updated: November 3, 2026</p>
+          <p className="ebSub">{mfamDesignedForLine}</p>
+          <p className="ebSub">{patentCitation}</p>
+          <p className="ebSub">Last updated: November 30, 2026</p>
           <p className="ebSub"><strong>MFAM gives a machine its own identity and the authority to pay, within rules its owner controls.</strong></p>
         </div>
       </section>
@@ -57,8 +63,18 @@ export default function MfamStatusPage() {
         <div className="container deckInner">
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">What MFAM does today</h2>
+            <p className="p">{mfamDesignedForLine}</p>
             <ul className="trustList">
               {workingToday.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle">Designed for ships, trucks and satellites</h2>
+            <ul className="trustList">
+              {designedFor.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
