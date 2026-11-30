@@ -6,17 +6,25 @@ export const mfamByMpe =
 /** Status line for MFAM. Use this wording wherever status is stated. */
 export const mfamStatusLine = "Patent pending, working today.";
 
+/** Opening definition on /machines/mfam. */
+export const mfamDefinition =
+  "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account.";
+
+/** Machines MFAM is designed for, and the one that works today. */
+export const mfamDesignedForLine =
+  "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.";
+
 /** The only machine described as running today. */
 export const mfamDroneLine =
-  "MFAM has flown on a drone in prototype testing, and the drone pays a charging pad.";
+  "MFAM has flown on a drone, and the drone pays a charging pad.";
 
 /** Patent citation, where the application is cited. */
 export const patentCitation =
   "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.";
 
-/** Verbatim line for /machines and /machines/ships-and-satellites. */
+/** Shared machines paragraph. The designed-for sentence is inside it, so a page that prints this line should not print mfamDesignedForLine again. */
 export const mfamVisibleLine =
-  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. Patent pending, working today.";
+  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.";
 
 /** Verbatim bio for /company. The company is behind MFAM. */
 export const cliffBio =

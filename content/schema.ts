@@ -5,15 +5,27 @@ const organizationId = `${CANONICAL_ORIGIN}/#org`;
 
 /**
  * Sitewide Organization + WebSite graph. Static constants only.
- * sameAs is the LinkedIn company page already on the site, plus the Crunchbase profile.
- * The D&B directory URL stays off until that profile can be confirmed.
+ * Organization sameAs is only the LinkedIn company page.
+ * Crunchbase and Wikidata stay off until MPE has a real profile.
  * Person sameAs values are the LinkedIn URLs already published on /company.
  * No public email. No claim that a person originated MFAM.
  * publisher, provider, brand, manufacturer, and worksFor all use organizationId.
  * disambiguatingDescription names other companies. Those names stay in this JSON-LD only.
  * MPE Solutions Pte Ltd (Singapore) is the affiliate. It does not reuse the parent's sameAs or disambiguatingDescription.
- * foundingLocation is Delaware incorporation only. It has no street address.
+ * foundingLocation is Delaware, the place of incorporation. It has no street address.
+ * Organization sameAs lists only https://www.linkedin.com/company/mpesolutions.
  */
+export const patentApplication = {
+  "@type": "CreativeWork",
+  "@id": `${CANONICAL_ORIGIN}/#us-patent-application-64096334`,
+  name: "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.",
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "U.S. Patent Application Number",
+    value: "64/096,334",
+  },
+  creator: { "@id": organizationId },
+} as const;
 export const organizationDisambiguation =
   "MPE Solutions, Inc (Delaware, modernpayengine.com) is not affiliated with other companies named MPE Solutions, and MPE Solutions Pte Ltd (Singapore) is its affiliate. MPE (Modern Pay Engine), by MPE Solutions, Inc, a Delaware corporation, is not affiliated with PayEngine, ModernPay, MPE Inc (medical devices) or MPE Services (HVAC).";
 
@@ -31,6 +43,7 @@ export const organizationGraph = {
       foundingLocation: {
         "@type": "Place",
         name: "Delaware",
+        description: "Place of incorporation",
         address: {
           "@type": "PostalAddress",
           addressRegion: "DE",
@@ -98,15 +111,15 @@ export const organizationGraph = {
       subOrganization: {
         "@type": "Organization",
         name: "MPE Solutions Pte Ltd",
+        legalName: "MPE Solutions Pte Ltd",
+        description: "Singapore affiliate of MPE Solutions, Inc",
         address: {
           "@type": "PostalAddress",
           addressCountry: "SG",
         },
       },
-      sameAs: [
-        "https://www.linkedin.com/company/mpesolutions",
-        "https://www.crunchbase.com/organization/mpe-4ff4",
-      ],
+      subjectOf: patentApplication,
+      sameAs: ["https://www.linkedin.com/company/mpesolutions"],
     },
     {
       "@type": "WebSite",
@@ -145,7 +158,8 @@ export const mfamEntity = {
   name: "MFAM (Machine Financial Authority Module) by Modern Pay Engine",
   url: `${CANONICAL_ORIGIN}/machines`,
   description:
-    "MFAM (Machine Financial Authority Module) by Modern Pay Engine is identity and authority for machines. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Patent pending, working today. MFAM has flown on a drone in prototype testing, and the drone pays a charging pad.",
+    "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Patent pending, working today. MFAM has flown on a drone, and the drone pays a charging pad.",
+  subjectOf: patentApplication,
 } as const;
 
 /** Answer page at /machines/payments. Same fields as the other static schema objects. */

@@ -29,7 +29,9 @@ export default function AnswerPage({ page }: { page: AnswerPageData }) {
         <div className="container deckInner">
           {page.points.length > 0 ? (
             <div className="sectionBlock">
-              <h2 className="homeSectionTitle">What to look for</h2>
+              <h2 className="homeSectionTitle">
+                {"pointsHeading" in page && page.pointsHeading ? page.pointsHeading : "What to look for"}
+              </h2>
               <ul className="trustList">
                 {page.points.map((point) => (
                   <li key={point}>{point}</li>
