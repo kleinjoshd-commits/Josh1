@@ -430,8 +430,8 @@ function copyViolations(html) {
     if (match) hits.push(`${name}: ${snippet(html, match.index)}`);
   }
 
-  const licensed = /licensed/i.exec(stripApprovedLicensed(html));
-  if (licensed) hits.push(`licensed: ${snippet(stripApprovedLicensed(html), licensed.index)}`);
+  const licensed = licensedViolation(html);
+  if (licensed) hits.push(licensed);
 
   const emails = html.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [];
   for (const email of emails) {
@@ -672,7 +672,7 @@ function checkPage(urlPath, html) {
   return { title, description };
 }
 
-function decodeEntities(text) {
+function decodeEntitiesOnce(text) {
   const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
   const character = (code) => {
     if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) return null;
@@ -686,6 +686,24 @@ function decodeEntities(text) {
     .replace(/&#x([0-9a-f]+);/gi, (entity, hex) => character(Number.parseInt(hex, 16)) ?? entity)
     .replace(/&#([0-9]+);/g, (entity, dec) => character(Number.parseInt(dec, 10)) ?? entity)
     .replace(/&([a-z]+);/gi, (entity, name) => named[name.toLowerCase()] ?? entity);
+}
+
+function decodeEntities(text) {
+  let current = text;
+  for (let pass = 0; pass < 5; pass += 1) {
+    const next = decodeEntitiesOnce(current);
+    if (next === current) break;
+    current = next;
+  }
+  return current;
+}
+
+function attributeValues(html) {
+  const values = [];
+  const re = /[\w:-]+\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let match;
+  while ((match = re.exec(html))) values.push(match[1] ?? match[2] ?? "");
+  return values;
 }
 
 /**
@@ -702,13 +720,28 @@ function stripApprovedLicensed(text) {
   return withoutApproved.replace(/<[^>]*>/g, "");
 }
 
+function licensedViolation(sample) {
+  const text = stripApprovedLicensed(sample);
+  const inText = /licensed/i.exec(text);
+  if (inText) return `licensed: ${snippet(text, inText.index)}`;
+  for (const value of attributeValues(sample)) {
+    const stripped = stripApprovedLicensed(value);
+    const inAttr = /licensed/i.exec(stripped);
+    if (inAttr) return `licensed attribute: ${snippet(stripped, inAttr.index)}`;
+  }
+  return null;
+}
+
 function licensedRemains(sample) {
-  return /licensed/i.test(stripApprovedLicensed(sample));
+  return licensedViolation(sample) != null;
 }
 
 function assertLicensedAllowlist() {
   if (licensedRemains(CUSTODY_LINE)) {
     fail("licensed allow blocked the approved line 6 text");
+  }
+  if (licensedRemains(`<meta name="description" content="${CUSTODY_LINE}">`)) {
+    fail("licensed allow blocked line 6 inside a meta description");
   }
   const blocked = [
     "MPE is Licensed partners execute",
@@ -720,6 +753,11 @@ function assertLicensedAllowlist() {
     "MPE is a licensed bank",
     "licen&#115;ed",
     "licen<span>sed",
+    '<img alt="MPE is licensed">',
+    '<span title="MPE is licensed">x</span>',
+    '<meta name="description" content="MPE is licensed">',
+    "licen&amp;#115;ed",
+    'alt="licen&amp;#115;ed"',
   ];
   for (const sample of blocked) {
     if (!licensedRemains(sample)) fail(`licensed allow let through: ${sample}`);
@@ -1017,7 +1055,6 @@ try {
     if (!llms.body.includes(`${ORIGIN}${urlPath}`)) fail(`llms.txt missing ${urlPath}`);
   }
   const llmsVisible = llms.body.replace(/modernpayengine\.com/gi, "");
-  const llmsForLicensed = stripApprovedLicensed(llmsVisible);
   const llmsBanned = [
     [/\bprototype\b/i, "prototype"],
     [/payengine/i, "PayEngine"],
@@ -1040,8 +1077,11 @@ try {
     [/\bIsaac\b/i, "Isaac"],
   ];
   for (const [pattern, name] of llmsBanned) {
-    const subject = name === "licensed" ? llmsForLicensed : llmsVisible;
-    if (pattern.test(subject)) fail(`llms.txt contains ${name}`);
+    if (name === "licensed") {
+      if (licensedRemains(llmsVisible)) fail("llms.txt contains licensed");
+      continue;
+    }
+    if (pattern.test(llmsVisible)) fail(`llms.txt contains ${name}`);
   }
   checkHeaders("llms.txt", llms);
 
