@@ -2,15 +2,20 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
+import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
 import RequestAccess from "@/components/RequestAccess";
 import { faqPageSchema, mfamFaq } from "@/content/faq";
 import {
   entityLine,
   mfamDefinition,
+  mfamDesignedForLine,
   mfamDroneLine,
+  mfamJetsonLine,
+  mfamJetsonNextLine,
   mfamLead,
+  mfamQrLead,
+  mfamLimitsLine,
   mfamStatusLine,
-  mfamVisibleLine,
   patentCitation,
 } from "@/content/mfam";
 import { mfamEntity } from "@/content/schema";
@@ -45,12 +50,22 @@ export default function MfamPage() {
           <p className="ebSub">{mfamDefinition}</p>
           <p className="ebSub">{patentCitation}</p>
           <p className="ebSub">{mfamLead}</p>
-          <p className="ebSub">{mfamVisibleLine}</p>
+          <p className="ebSub">{mfamLimitsLine}</p>
         </div>
       </section>
 
       <section className="deckLight">
         <div className="container deckInner">
+          <div className="sectionBlock">
+            <p className="p">{mfamQrLead}</p>
+            <p className="p">
+              {mfamDesignedForLine} {mfamDroneLine} {mfamStatusLine} {patentCitation}
+            </p>
+            <NvidiaInceptionLine className="p" />
+            <p className="p">{mfamJetsonLine}</p>
+            <p className="p">{mfamJetsonNextLine}</p>
+          </div>
+
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">MFAM in one line</h2>
             <p className="p">MFAM is identity and authority for machines. Patent pending, working today.</p>
@@ -112,13 +127,6 @@ export default function MfamPage() {
                 MFAM is designed to let them pay within the owner&apos;s rules.
               </li>
             </ul>
-          </div>
-
-          <div className="sectionBlock">
-            <h2 className="homeSectionTitle">Status</h2>
-            <p className="p">{mfamStatusLine}</p>
-            <p className="p">{mfamDroneLine}</p>
-            <p className="p">{patentCitation}</p>
           </div>
 
           <p className="hpDisclaimer">{entityLine}</p>

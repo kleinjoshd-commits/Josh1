@@ -10,6 +10,7 @@ import CapabilitySwitch from "../components/CapabilitySwitch";
 import HomeDev from "../components/HomeDev";
 import HomeFaq from "../components/HomeFaq";
 import JsonLd from "../components/JsonLd";
+import NvidiaInceptionLine from "../components/NvidiaInceptionLine";
 import { faqPageSchema, workerPayoutLine } from "@/content/faq";
 import { homepageCopy } from "@/content/homepage";
 import { homepageMedia } from "@/content/media";
@@ -96,6 +97,7 @@ export default function Home() {
           <p className="hpLede">{mfam.lede}</p>
           <p className="hpLede">{mfam.status}</p>
           <p className="hpLede">{mfam.drone}</p>
+          <NvidiaInceptionLine className="hpLede" />
 
           <div className="hpMfamFilm">
             <FilmPlayer source={homepageMedia.mfam} lazy preload="metadata" repeat={false} />

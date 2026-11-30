@@ -22,7 +22,7 @@ const workingToday = [
   "The signing key sits in a locked secure chip.",
   "MFAM checks each payment against the owner's signed rules, then signs it for the machine.",
   "Payments over the limit are refused and never signed.",
-  `${mfamDroneLine} The pad powers on only after a valid signed payment.`,
+  mfamDroneLine,
 ] as const;
 
 const designedFor = [

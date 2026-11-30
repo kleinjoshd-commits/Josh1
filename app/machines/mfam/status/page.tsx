@@ -1,7 +1,15 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import JsonLd from "@/components/JsonLd";
-import { mfamDesignedForLine, mfamDroneLine, mfamStatusLine, patentCitation } from "@/content/mfam";
+import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
+import {
+  mfamDesignedForLine,
+  mfamDroneLine,
+  mfamJetsonLine,
+  mfamStatusLine,
+  nvidiaInceptionSentence,
+  patentCitation,
+} from "@/content/mfam";
 import { patentApplication } from "@/content/schema";
 import { CANONICAL_ORIGIN } from "@/content/seo";
 import { pageMeta } from "@/lib/pageMeta";
@@ -15,7 +23,7 @@ const statusPage = {
   "@type": "WebPage",
   url: pageUrl,
   name: "MFAM status",
-  description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation}`,
+  description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation} ${nvidiaInceptionSentence} ${mfamJetsonLine}`,
   dateModified: "2026-11-30",
   subjectOf: patentApplication,
 } as const;
@@ -26,7 +34,7 @@ const workingToday = [
   "Checks every payment against those rules, then signs it for the machine.",
   "Stops bad payments cold: anything over the limit, from a fake charging pad, or sent to the wrong account is refused and never signed.",
   "Records every step in a signed, tamper-evident log.",
-  `${mfamDroneLine} The pad powers on only after a valid signed payment.`,
+  mfamDroneLine,
   "Runs on a small computer, with a phone as the screen.",
 ] as const;
 
@@ -57,6 +65,8 @@ export default function MfamStatusPage() {
           <p className="ebSub">{mfamStatusLine}</p>
           <p className="ebSub">{mfamDesignedForLine}</p>
           <p className="ebSub">{patentCitation}</p>
+          <NvidiaInceptionLine className="ebSub" />
+          <p className="ebSub">{mfamJetsonLine}</p>
           <p className="ebSub">Last updated: November 30, 2026</p>
           <p className="ebSub"><strong>MFAM gives a machine its own identity and the authority to pay, within rules its owner controls.</strong></p>
         </div>

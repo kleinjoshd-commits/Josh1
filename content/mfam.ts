@@ -14,17 +14,40 @@ export const mfamDefinition =
 export const mfamDesignedForLine =
   "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.";
 
-/** The only machine described as running today. */
+/** The only machine described as running today. Does not repeat "It works on a drone today." */
 export const mfamDroneLine =
-  "MFAM has flown on a drone, and the drone pays a charging pad.";
+  "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.";
+
+/** Exact visible membership sentence. The words are the link. No logo or badge. */
+export const nvidiaInceptionSentence = "MPE is an NVIDIA Inception member.";
+
+export const nvidiaInceptionUrl = "https://www.nvidia.com/en-us/startups/";
+
+/** Not a live claim. MFAM does not run on NVIDIA hardware today. */
+export const mfamJetsonLine =
+  "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.";
+
+/** Honest follow-on. Evaluating only. Not a live deployment. */
+export const mfamJetsonNextLine =
+  "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.";
+
+/** GTC QR framing on /machines/mfam. Agentic AI stays designed-to. */
+export const mfamQrLead =
+  "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines. It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge: a machine can pay for what it uses, only within the owner's signed rules, from the owner's own account. No person has to approve each payment. The owner stays in control. Machines never receive account or routing numbers. That is how MPE approaches trustworthy AI for machine payments.";
+
+export const machinesNoAccountNumbers =
+  "Machines never receive account or routing numbers.";
 
 /** Patent citation, where the application is cited. */
 export const patentCitation =
   "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.";
 
+/** First half of the shared machines paragraph. It does not include the designed-for line. */
+export const mfamLimitsLine =
+  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account.";
+
 /** Shared machines paragraph. The designed-for sentence is inside it, so a page that prints this line should not print mfamDesignedForLine again. */
-export const mfamVisibleLine =
-  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.";
+export const mfamVisibleLine = `${mfamLimitsLine} ${mfamDesignedForLine} ${mfamStatusLine}`;
 
 /** Verbatim bio for /company. The company is behind MFAM. */
 export const cliffBio =
