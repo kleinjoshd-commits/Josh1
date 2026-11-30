@@ -11,8 +11,8 @@ import {
   joshLinkedIn,
   kokRieBio,
   kokRieLinkedIn,
+  machineCustodyLine,
 } from "@/content/mfam";
-import { product } from "@/content/product";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata = pageMeta("/company");
@@ -72,7 +72,7 @@ export default function CompanyPage() {
           <div className="ebTag">COMPANY</div>
           <h1>MPE builds the software and never holds funds.</h1>
           <p className="ebSub">
-            Orchestration for platforms, fintechs, businesses without an app, and operators of machines. {product.funds}
+            Orchestration for platforms, fintechs, businesses without an app, and operators of machines. {machineCustodyLine}
           </p>
           <NvidiaInceptionLine className="ebSub" />
         </div>

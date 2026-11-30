@@ -34,7 +34,7 @@ const whichCompaniesHardware = {
 
 const doesMfamHoldMoney = {
   question: "Does MFAM hold money?",
-  answer: "No. MFAM is designed to pay from the owner's own account. MPE never holds funds.",
+  answer: "No. MFAM is designed to pay from the owner's own account.",
 } as const satisfies FaqEntry;
 
 const whatMachines = {

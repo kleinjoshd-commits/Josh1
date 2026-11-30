@@ -8,14 +8,12 @@ import { faqPageSchema, mfamFaq } from "@/content/faq";
 import {
   entityLine,
   mfamDefinition,
-  mfamDesignedForLine,
   mfamDroneLine,
   mfamJetsonLine,
   mfamJetsonNextLine,
   mfamLead,
   mfamQrLead,
   mfamLimitsLine,
-  mfamStatusLine,
   patentCitation,
 } from "@/content/mfam";
 import { mfamEntity } from "@/content/schema";
@@ -27,7 +25,7 @@ const designedToDo = [
   "MFAM is designed to keep the identity and signing key on a chip, so they never leave the hardware.",
   "MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.",
   "Record: each payment is designed to be kept in one tamper-evident record.",
-  "Money: MFAM is designed to pay from the owner's own account. MPE never holds funds.",
+  "Money: MFAM is designed to pay from the owner's own account.",
 ] as const;
 
 const nameParts = [
@@ -59,7 +57,7 @@ export default function MfamPage() {
           <div className="sectionBlock">
             <p className="p">{mfamQrLead}</p>
             <p className="p">
-              {mfamDesignedForLine} {mfamDroneLine} {mfamStatusLine} {patentCitation}
+              {mfamDroneLine} {patentCitation}
             </p>
             <NvidiaInceptionLine className="p" />
             <p className="p">{mfamJetsonLine}</p>
@@ -68,7 +66,7 @@ export default function MfamPage() {
 
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">MFAM in one line</h2>
-            <p className="p">MFAM is identity and authority for machines. Patent pending, working today.</p>
+            <p className="p">MFAM is identity and authority for machines.</p>
           </div>
 
           <div className="sectionBlock">
