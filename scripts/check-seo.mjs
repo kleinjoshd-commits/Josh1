@@ -116,7 +116,7 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam",
-    "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines. It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge: a machine can pay for what it uses, only within the owner's signed rules, from the owner's own account. No person has to approve each payment. The owner stays in control. Machines never receive account or routing numbers. That is how MPE approaches trustworthy AI for machine payments.",
+    "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines. It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge: a machine can pay for what it uses, only within the owner's signed rules, from the owner's own account. No person has to approve each payment. The owner stays in control. Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment. That is how MPE approaches trustworthy AI for machine payments.",
   ],
   [
     "/machines/mfam",
@@ -124,11 +124,27 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam",
+    "MFAM is a system designed to let machines pay for what they use, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
+  ],
+  [
+    "/machines/mfam",
     "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
+  ],
+  [
+    "/machines/mfam",
+    "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
   ],
   [
     "/machines/mfam/status",
     "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
+  ],
+  [
+    "/machines/mfam/status",
+    "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
+  ],
+  [
+    "/company",
+    "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.",
   ],
   [
     "/machines/mfam/status",
@@ -146,6 +162,17 @@ const VERBATIM = [
 const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
 const MEMBERSHIP_SENTENCE = "MPE is an NVIDIA Inception member.";
 const MEMBERSHIP_URL = "https://www.nvidia.com/en-us/startups/";
+const CUSTODY_LINE =
+  "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.";
+const MFAM_DEFINITION =
+  "MFAM is a system designed to let machines pay for what they use, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.";
+const DRONE_DEMO =
+  "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.";
+const JETSON_LINE =
+  "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.";
+const JETSON_NEXT = "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.";
+const PHYSICAL_AI =
+  "It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge.";
 const INDEXNOW_KEY = "f6172fe5482ee6b83488836f445c9d94";
 
 // Copy-check allowlist only. Do not render this address on the site.
@@ -396,14 +423,15 @@ function copyViolations(html) {
     ["borderless economy", /borderless economy/i],
     ["NVIDIA logo or badge", /nvidia (?:logo|badge|mark)/i],
     ["runs on NVIDIA", /\bruns on nvidia\b/i],
+    ["Isaac", /\bIsaac\b/i],
   ];
   for (const [name, pattern] of checks) {
     const match = pattern.exec(html);
     if (match) hits.push(`${name}: ${snippet(html, match.index)}`);
   }
 
-  const licensed = /licensed/i.exec(html);
-  if (licensed) hits.push(`licensed: ${snippet(html, licensed.index)}`);
+  const licensed = licensedViolation(html);
+  if (licensed) hits.push(licensed);
 
   const emails = html.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) ?? [];
   for (const email of emails) {
@@ -520,6 +548,19 @@ function assertPrimaryOrganization(urlPath, blocks) {
   if (JSON.stringify(org.sameAs).toLowerCase().includes("nvidia")) {
     fail(`${urlPath} Organization sameAs must not include NVIDIA`);
   }
+  const identityFields = JSON.stringify({ memberOf: org.memberOf ?? null, sameAs: org.sameAs ?? null });
+  if (/jetson|isaac/i.test(identityFields)) {
+    fail(`${urlPath} Organization memberOf or sameAs names Jetson or Isaac`);
+  }
+  if (typeof org.description !== "string" || org.description.split(CUSTODY_LINE).length - 1 !== 1) {
+    fail(`${urlPath} Organization description must contain the custody line once`);
+  }
+  if (typeof org.description !== "string" || org.description.split("MPE never holds funds.").length - 1 !== 1) {
+    fail(`${urlPath} Organization description repeats the funds sentence`);
+  }
+  if (typeof org.description !== "string" || org.description.split(MEMBERSHIP_SENTENCE).length - 1 !== 1) {
+    fail(`${urlPath} Organization description must keep the membership sentence once`);
+  }
   const subsidiary = orgs.filter((item) => item.name === "MPE Solutions Pte Ltd");
   if (subsidiary.length !== 1) fail(`${urlPath} missing MPE Solutions Pte Ltd organization`);
   for (const item of subsidiary) {
@@ -626,7 +667,170 @@ function checkPage(urlPath, html) {
     fail(`${urlPath} missing text link "${MEMBERSHIP_SENTENCE}" to ${MEMBERSHIP_URL}`);
   }
   assertDroneTodayOnce(urlPath, html);
+  assertMfamThing(urlPath, html);
+  assertStatusJetsonSchema(urlPath, html);
   return { title, description };
+}
+
+function decodeEntitiesOnce(text) {
+  const named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+  const character = (code) => {
+    if (!Number.isInteger(code) || code < 0 || code > 0x10ffff) return null;
+    try {
+      return String.fromCodePoint(code);
+    } catch {
+      return null;
+    }
+  };
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (entity, hex) => character(Number.parseInt(hex, 16)) ?? entity)
+    .replace(/&#([0-9]+);/g, (entity, dec) => character(Number.parseInt(dec, 10)) ?? entity)
+    .replace(/&([a-z]+);/gi, (entity, name) => named[name.toLowerCase()] ?? entity);
+}
+
+function decodeEntities(text) {
+  let current = text;
+  for (let pass = 0; pass < 5; pass += 1) {
+    const next = decodeEntitiesOnce(current);
+    if (next === current) break;
+    current = next;
+  }
+  return current;
+}
+
+function attributeValues(html) {
+  const values = [];
+  const re = /[\w:-]+\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  let match;
+  while ((match = re.exec(html))) values.push(match[1] ?? match[2] ?? "");
+  return values;
+}
+
+/**
+ * Drop only "Licensed partners execute every payment." when it starts a sentence.
+ * Tags are removed after that, so a following element does not glue onto the period,
+ * and a tag or entity hiding "licensed" is still visible to the scan.
+ */
+function stripApprovedLicensed(text) {
+  const decoded = decodeEntities(text);
+  const withoutApproved = decoded.replace(
+    /(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g,
+    "$1",
+  );
+  return withoutApproved.replace(/<[^>]*>/g, "");
+}
+
+function licensedViolation(sample) {
+  const text = stripApprovedLicensed(sample);
+  const inText = /licensed/i.exec(text);
+  if (inText) return `licensed: ${snippet(text, inText.index)}`;
+  for (const value of attributeValues(sample)) {
+    const stripped = stripApprovedLicensed(value);
+    const inAttr = /licensed/i.exec(stripped);
+    if (inAttr) return `licensed attribute: ${snippet(stripped, inAttr.index)}`;
+  }
+  return null;
+}
+
+function licensedRemains(sample) {
+  return licensedViolation(sample) != null;
+}
+
+function assertLicensedAllowlist() {
+  if (licensedRemains(CUSTODY_LINE)) {
+    fail("licensed allow blocked the approved line 6 text");
+  }
+  if (licensedRemains(`<meta name="description" content="${CUSTODY_LINE}">`)) {
+    fail("licensed allow blocked line 6 inside a meta description");
+  }
+  const blocked = [
+    "MPE is Licensed partners execute",
+    "unLicensed partners execute",
+    "self-Licensed partners execute",
+    "MPE is not Licensed partners execute",
+    "Licensed partners execute and MPE is licensed",
+    "MPE is licensed",
+    "MPE is a licensed bank",
+    "licen&#115;ed",
+    "licen<span>sed",
+    '<img alt="MPE is licensed">',
+    '<span title="MPE is licensed">x</span>',
+    '<meta name="description" content="MPE is licensed">',
+    "licen&amp;#115;ed",
+    'alt="licen&amp;#115;ed"',
+  ];
+  for (const sample of blocked) {
+    if (!licensedRemains(sample)) fail(`licensed allow let through: ${sample}`);
+  }
+}
+
+function thingDescriptions(html) {
+  const found = [];
+  for (const block of jsonLdBlocks(html)) {
+    let data;
+    try {
+      data = JSON.parse(block);
+    } catch {
+      continue;
+    }
+    const nodes = Array.isArray(data) ? data : data["@graph"] ? data["@graph"] : [data];
+    for (const node of nodes) {
+      if (node && node["@type"] === "Thing" && typeof node.description === "string") found.push(node.description);
+    }
+  }
+  return found;
+}
+
+function assertMfamThing(urlPath, html) {
+  if (urlPath !== "/machines" && urlPath !== "/machines/mfam") return;
+  const descriptions = thingDescriptions(html);
+  if (descriptions.length !== 1) {
+    fail(`${urlPath} has ${descriptions.length} MFAM Thing descriptions`);
+    return;
+  }
+  const description = descriptions[0];
+  const lineAt = description.indexOf(MFAM_DEFINITION);
+  const droneAt = description.indexOf(DRONE_DEMO);
+  if (lineAt < 0) fail(`${urlPath} MFAM schema missing line 2`);
+  if (droneAt !== lineAt + MFAM_DEFINITION.length + 1) {
+    fail(`${urlPath} MFAM schema charging-pad sentence does not follow line 2`);
+  }
+  if (!description.includes(PHYSICAL_AI)) fail(`${urlPath} MFAM schema missing the physical-AI sentence`);
+  if (!description.includes("U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.")) {
+    fail(`${urlPath} MFAM schema missing the patent line`);
+  }
+  const jetsonAt = description.indexOf(JETSON_LINE);
+  if (jetsonAt < 0 || description.indexOf(JETSON_NEXT) !== jetsonAt + JETSON_LINE.length + 1) {
+    fail(`${urlPath} MFAM schema Jetson next sentence does not follow the Jetson line`);
+  }
+  if (description.split(CUSTODY_LINE).length - 1 !== 1) {
+    fail(`${urlPath} MFAM schema must contain the custody line once`);
+  }
+  if (description.split("It works on a drone today").length - 1 !== 1) {
+    fail(`${urlPath} MFAM schema repeats "It works on a drone today"`);
+  }
+  if (description.includes("A machine can pay for what it uses, only within the owner's signed rules, from the owner's own account.")) {
+    fail(`${urlPath} MFAM schema still has the old pay sentence beside line 2`);
+  }
+  if (/isaac/i.test(description)) fail(`${urlPath} MFAM schema names Isaac`);
+}
+
+function assertStatusJetsonSchema(urlPath, html) {
+  if (urlPath !== "/machines/mfam/status") return;
+  let description = "";
+  for (const block of jsonLdBlocks(html)) {
+    try {
+      const data = JSON.parse(block);
+      if (data && data["@type"] === "WebPage" && typeof data.description === "string") description = data.description;
+    } catch {
+      // checkPage already reports JSON that does not parse
+    }
+  }
+  const jetsonAt = description.indexOf(JETSON_LINE);
+  if (!description || jetsonAt < 0 || description.indexOf(JETSON_NEXT) !== jetsonAt + JETSON_LINE.length + 1) {
+    fail(`${urlPath} JSON-LD Jetson next sentence does not follow the Jetson line`);
+  }
+  if (/isaac/i.test(description)) fail(`${urlPath} status JSON-LD names Isaac`);
 }
 
 const DRONE_TODAY = "It works on a drone today";
@@ -727,6 +931,8 @@ for (const asset of publicNvidiaAssets()) {
   fail(`NVIDIA asset in public/: ${asset}`);
 }
 
+assertLicensedAllowlist();
+
 const policyCode = await runHostPolicy();
 if (policyCode !== 0) fail("host policy checks failed");
 
@@ -819,9 +1025,9 @@ try {
   if (!llms.body.includes("MPE is not a bank.")) fail("llms.txt missing the bank line");
   const llmsRequired = [
     "MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/",
-    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.",
-    "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.",
-    "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
+    `${MFAM_DEFINITION} ${DRONE_DEMO}`,
+    `${JETSON_LINE} ${JETSON_NEXT}`,
+    CUSTODY_LINE,
     "Machines never receive account or routing numbers.",
     "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.",
     "One integration for every way money moves. For people today, for machines tomorrow.",
@@ -831,6 +1037,17 @@ try {
   }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);
+  if (llms.body.split(MFAM_DEFINITION).length - 1 !== 1) fail("llms.txt does not contain line 2 once");
+  if (llms.body.split("Patent pending, working today.").length - 1 !== 1) {
+    fail("llms.txt repeats the status line");
+  }
+  if (llms.body.split("MFAM is designed for ships, trucks, drones and satellites.").length - 1 !== 1) {
+    fail("llms.txt repeats the designed-for line");
+  }
+  if (llms.body.split(`${JETSON_LINE} ${JETSON_NEXT}`).length - 1 !== 1) {
+    fail("llms.txt does not contain the Jetson honesty line once");
+  }
+  if (llms.body.split(CUSTODY_LINE).length - 1 !== 1) fail("llms.txt does not contain line 6 once");
   if (llms.body.includes("MFAM is designed to let ships, satellites and trucks pay within the owner's rules.")) {
     fail("llms.txt still repeats the designed-for line as a second sentence");
   }
@@ -848,6 +1065,7 @@ try {
     [/\u2013/, "en dash"],
     [/highnote/i, "Highnote"],
     [/licensed/i, "licensed"],
+    [/\bregulated\b/i, "regulated"],
     [/certified/i, "certified"],
     [/mpesolutions\.ai/i, "alias host"],
     [/\bpowered by\b/i, "powered by"],
@@ -856,8 +1074,13 @@ try {
     [/\bendorsed\b/i, "endorsed"],
     [/\bruns on nvidia\b/i, "runs on NVIDIA"],
     [/nvidia[^"'\s<>]*\.(?:png|svg|jpe?g|webp|gif|ico)/i, "NVIDIA image"],
+    [/\bIsaac\b/i, "Isaac"],
   ];
   for (const [pattern, name] of llmsBanned) {
+    if (name === "licensed") {
+      if (licensedRemains(llmsVisible)) fail("llms.txt contains licensed");
+      continue;
+    }
     if (pattern.test(llmsVisible)) fail(`llms.txt contains ${name}`);
   }
   checkHeaders("llms.txt", llms);

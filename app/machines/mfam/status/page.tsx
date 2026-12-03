@@ -6,6 +6,7 @@ import {
   mfamDesignedForLine,
   mfamDroneLine,
   mfamJetsonLine,
+  mfamJetsonNextLine,
   mfamStatusLine,
   nvidiaInceptionSentence,
   patentCitation,
@@ -23,7 +24,7 @@ const statusPage = {
   "@type": "WebPage",
   url: pageUrl,
   name: "MFAM status",
-  description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation} ${nvidiaInceptionSentence} ${mfamJetsonLine}`,
+  description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation} ${nvidiaInceptionSentence} ${mfamJetsonLine} ${mfamJetsonNextLine}`,
   dateModified: "2026-11-30",
   subjectOf: patentApplication,
 } as const;
@@ -67,6 +68,7 @@ export default function MfamStatusPage() {
           <p className="ebSub">{patentCitation}</p>
           <NvidiaInceptionLine className="ebSub" />
           <p className="ebSub">{mfamJetsonLine}</p>
+          <p className="ebSub">{mfamJetsonNextLine}</p>
           <p className="ebSub">Last updated: November 30, 2026</p>
           <p className="ebSub"><strong>MFAM gives a machine its own identity and the authority to pay, within rules its owner controls.</strong></p>
         </div>

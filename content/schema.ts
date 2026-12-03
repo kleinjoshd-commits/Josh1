@@ -3,12 +3,11 @@ import {
   coleLinkedIn,
   joshLinkedIn,
   kokRieLinkedIn,
-  machinesNoAccountNumbers,
-  mfamDesignedForLine,
+  machineCustodyLine,
+  mfamDefinition,
   mfamDroneLine,
   mfamJetsonLine,
   mfamJetsonNextLine,
-  mfamStatusLine,
   nvidiaInceptionSentence,
   patentCitation,
 } from "@/content/mfam";
@@ -73,7 +72,7 @@ export const organizationGraph = {
       slogan:
         "One integration for every way money moves. For people today, for machines tomorrow.",
       description:
-        `One integration for every way money moves. For people today, for machines tomorrow. MPE is orchestration and control software for payouts, branded wallets and cards, identity and machine payments. MPE never holds funds. ${nvidiaInceptionSentence}`,
+        `One integration for every way money moves. For people today, for machines tomorrow. MPE is orchestration and control software for payouts, branded wallets and cards, identity and machine payments. ${machineCustodyLine} ${nvidiaInceptionSentence}`,
       address: {
         "@type": "PostalAddress",
         streetAddress: "14 Ridge Square NW, 3rd Floor",
@@ -177,17 +176,14 @@ export const mfamEntity = {
   name: "MFAM (Machine Financial Authority Module) by Modern Pay Engine",
   url: `${CANONICAL_ORIGIN}/machines`,
   description: [
-    "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines.",
-    "It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge.",
-    "A machine can pay for what it uses, only within the owner's signed rules, from the owner's own account.",
-    mfamDesignedForLine,
+    mfamDefinition,
     mfamDroneLine,
+    "It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge.",
     "MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.",
-    mfamStatusLine,
     patentCitation,
     mfamJetsonLine,
     mfamJetsonNextLine,
-    machinesNoAccountNumbers,
+    machineCustodyLine,
   ].join(" "),
   subjectOf: patentApplication,
 } as const;

@@ -6,10 +6,6 @@ export const mfamByMpe =
 /** Status line for MFAM. Use this wording wherever status is stated. */
 export const mfamStatusLine = "Patent pending, working today.";
 
-/** Opening definition on /machines/mfam. */
-export const mfamDefinition =
-  "MFAM, the Machine Financial Authority Module, gives machines identity and authority to pay, from the owner's own account.";
-
 /** Machines MFAM is designed for, and the one that works today. */
 export const mfamDesignedForLine =
   "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.";
@@ -17,6 +13,10 @@ export const mfamDesignedForLine =
 /** The only machine described as running today. Does not repeat "It works on a drone today." */
 export const mfamDroneLine =
   "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.";
+
+/** Opening definition on /machines/mfam. Approved four sentences, replacing the old definition. */
+export const mfamDefinition =
+  "MFAM is a system designed to let machines pay for what they use, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.";
 
 /** Exact visible membership sentence. The words are the link. No logo or badge. */
 export const nvidiaInceptionSentence = "MPE is an NVIDIA Inception member.";
@@ -31,12 +31,19 @@ export const mfamJetsonLine =
 export const mfamJetsonNextLine =
   "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.";
 
-/** GTC QR framing on /machines/mfam. Agentic AI stays designed-to. */
-export const mfamQrLead =
-  "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines. It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge: a machine can pay for what it uses, only within the owner's signed rules, from the owner's own account. No person has to approve each payment. The owner stays in control. Machines never receive account or routing numbers. That is how MPE approaches trustworthy AI for machine payments.";
-
+/** First sentence of the approved custody line. */
 export const machinesNoAccountNumbers =
   "Machines never receive account or routing numbers.";
+
+/** Approved three-sentence custody line. Sentence 1 is machinesNoAccountNumbers. */
+export const machineCustodyLine =
+  `${machinesNoAccountNumbers} MPE never holds funds. Licensed partners execute every payment.`;
+
+/** GTC QR framing on /machines/mfam. Sentence 1 of the custody line is extended to the full three-sentence unit. */
+export const mfamQrLead =
+  "MFAM, the Machine Financial Authority Module, is a system for identity and authority for machines. It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge: a machine can pay for what it uses, only within the owner's signed rules, from the owner's own account. No person has to approve each payment. The owner stays in control. " +
+  machineCustodyLine +
+  " That is how MPE approaches trustworthy AI for machine payments.";
 
 /** Patent citation, where the application is cited. */
 export const patentCitation =
