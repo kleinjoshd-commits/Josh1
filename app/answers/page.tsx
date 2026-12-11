@@ -4,6 +4,7 @@ import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
 import RequestAccess from "@/components/RequestAccess";
 import { answerIndexIntro, answerPages } from "@/content/answers";
+import { addedMachineGuides, physicalMachinesCategory } from "@/content/mfam";
 import { faqPageSchema, workerAnswerFaq } from "@/content/faq";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -33,6 +34,23 @@ export default function AnswersPage() {
                 <span className="go">Open</span>
               </Link>
             ))}
+          </div>
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle">Machine payment answers</h2>
+            <div className="cardGrid2">
+              <Link className="panel" href="/answers/physical-machine-payments-vs-ai-agent-payments">
+                <h3 style={{ marginTop: 0 }}>
+                  How are payments for physical autonomous machines different from AI agent payments?
+                </h3>
+                <p className="p" style={{ marginTop: 10 }}>{physicalMachinesCategory}</p>
+                <span className="go">Open</span>
+              </Link>
+              <Link className="panel" href={addedMachineGuides[0].href}>
+                <h3 style={{ marginTop: 0 }}>{addedMachineGuides[0].title}</h3>
+                <p className="p" style={{ marginTop: 10 }}>{addedMachineGuides[0].body}</p>
+                <span className="go">Open</span>
+              </Link>
+            </div>
           </div>
           <p className="p machineBack">
             <Link className="quietLink" href="/solutions/platforms">

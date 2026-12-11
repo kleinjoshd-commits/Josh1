@@ -1,7 +1,9 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
 import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
+import { faqPageSchema, mfamStatusFaq } from "@/content/faq";
 import {
   mfamDesignedForLine,
   mfamDroneLine,
@@ -25,7 +27,7 @@ const statusPage = {
   url: pageUrl,
   name: "MFAM status",
   description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation} ${nvidiaInceptionSentence} ${mfamJetsonLine} ${mfamJetsonNextLine}`,
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-11",
   subjectOf: patentApplication,
 } as const;
 
@@ -53,6 +55,60 @@ const whatsNext = [
   "Real settlement through our payment partners, from the owner's own funded account. MPE never holds the funds.",
 ] as const;
 
+const glance = [
+  {
+    title: "Working today",
+    body: "MFAM gives a machine its own identity, checks every payment against the owner's signed rules, signs only the ones that fit, and records every step.",
+  },
+  {
+    title: "Designed to, not working yet",
+    body: "offline use with queued payments replayed in order, and the ship, truck and satellite uses. Real settlement through payment partners, from the owner's own funded account, is next.",
+  },
+  {
+    title: "Patent pending",
+    body: patentCitation,
+  },
+] as const;
+
+const claimRows = [
+  ["A machine has its own MFAM identity, with a signing key held in a locked secure chip", "Working today"],
+  ["The owner sets signed spending rules: a per-payment limit, a total limit and an offline budget", "Working today"],
+  ["Every payment is checked against those rules, then signed", "Working today"],
+  [
+    "Over-limit payments, payments from a fake charging pad and payments sent to the wrong account are refused and never signed",
+    "Working today",
+  ],
+  ["Every step is kept in a signed, tamper-evident log", "Working today"],
+  [
+    "MFAM works on a drone today. The drone pays a charging pad, and the pad powers on only after a valid signed payment",
+    "Working today",
+  ],
+  ["MFAM keeps working offline, then replays queued payments in order", "Designed to"],
+  ["Ships: the vessel's IMO identity is bound to a secure chip on board", "Designed to"],
+  ["Trucks: pay for charging and tolls within the owner's limits", "Designed to"],
+  ["Satellites: pay for ground station passes and data relay within the owner's limits", "Designed to"],
+  ["Robots and electric vehicles pay for charging", "Designed to"],
+  [
+    "MFAM is designed to run on NVIDIA Jetson at the edge",
+    "Designed to. It does not yet run on NVIDIA hardware. MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
+  ],
+  ["Real settlement through payment partners, from the owner's own funded account", "Next."],
+  [
+    "The MFAM design",
+    `Patent pending. ${patentCitation}`,
+  ],
+] as const;
+
+const readMore = [
+  { href: "/machines/mfam", label: "What is MFAM?" },
+  { href: "/machines/drone-charging", label: "How a drone pays for charging" },
+  {
+    href: "/answers/physical-machine-payments-vs-ai-agent-payments",
+    label: "Physical machine payments vs AI agent payments",
+  },
+  { href: "/machines/hardware-identity", label: "Hardware identity for machine payments" },
+] as const;
+
 export default function MfamStatusPage() {
   return (
     <main className="sitePage">
@@ -69,7 +125,13 @@ export default function MfamStatusPage() {
           <NvidiaInceptionLine className="ebSub" />
           <p className="ebSub">{mfamJetsonLine}</p>
           <p className="ebSub">{mfamJetsonNextLine}</p>
-          <p className="ebSub">Last updated: November 30, 2026</p>
+          <p className="ebSub">Last updated: December 11, 2026</p>
+          {glance.map((item) => (
+            <div key={item.title}>
+              <h2 className="glanceTitle">{item.title}</h2>
+              <p className="ebSub">{item.body}</p>
+            </div>
+          ))}
           <p className="ebSub"><strong>MFAM gives a machine its own identity and the authority to pay, within rules its owner controls.</strong></p>
         </div>
       </section>
@@ -112,6 +174,44 @@ export default function MfamStatusPage() {
             </ul>
           </div>
 
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle">How to read this page</h2>
+            <p className="p">
+              Working today means MFAM does it now. Designed to means the design covers it and it is not working yet. Patent pending means a patent application has been filed.
+            </p>
+          </div>
+
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle" id="claim-table">
+              What is working, what is designed, and what is patent pending
+            </h2>
+            <div className="approachTableWrap">
+              <table className="approachTable claimTable" aria-labelledby="claim-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Statement</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {claimRows.map(([statement, status]) => (
+                    <tr key={statement}>
+                      <th scope="row">{statement}</th>
+                      <td data-label="Status">{status}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle">Who pays and who moves the money</h2>
+            <p className="p">
+              Payment is designed to come from the owner&apos;s own account. Machines never receive account or routing numbers. Licensed partners execute every payment. MPE never takes custody of the money.
+            </p>
+          </div>
+
           <p className="small">Test payments use example amounts on a test ledger.</p>
 
           <p className="p machineBack">
@@ -119,8 +219,22 @@ export default function MfamStatusPage() {
               Learn about MFAM
             </Link>
           </p>
+          <p className="p machineBack">
+            Read more:{" "}
+            {readMore.map((item, index) => (
+              <span key={item.href}>
+                {index > 0 ? " · " : null}
+                <Link className="quietLink" href={item.href}>
+                  {item.label}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
+
+      <JsonLd data={faqPageSchema(mfamStatusFaq)} />
+      <HomeFaq items={mfamStatusFaq} />
     </main>
   );
 }
