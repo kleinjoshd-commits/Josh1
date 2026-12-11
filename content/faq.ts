@@ -84,7 +84,7 @@ export const mfamFaq = [
 export const mfamStatusFaq = [
   {
     question: "Is MFAM working today?",
-    answer: `${mfamStatusLine} ${mfamDroneLine}`,
+    answer: `${mfamStatusLine} MFAM works on a drone today.`,
   },
   {
     question: "What does MFAM do today?",

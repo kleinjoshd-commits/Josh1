@@ -47,7 +47,7 @@ const faq = [
   {
     question: "What stops a drone from overspending?",
     answer:
-      "The owner's signed limits. Anything over the limit is refused and never signed. The owner can review the tamper-evident record of every payment.",
+      "The owner's signed limits. Anything over the limit is refused and never paid. The owner can review the tamper-evident record of every payment.",
   },
   {
     question: "Where does the money come from?",
