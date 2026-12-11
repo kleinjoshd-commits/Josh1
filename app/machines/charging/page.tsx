@@ -47,7 +47,9 @@ export default function ChargingPage() {
         <div className="ebWrap">
           <div className="ebTag">MFAM</div>
           <h1>How can an EV, robot or drone pay for charging on its own?</h1>
-          <p className="ebSub">{chargingLead}</p>
+          <p className="ebSub">
+            {chargingLead} This is machine-to-machine payments in practice: a drone paying a charging pad.
+          </p>
           <p className="ebSub">{mfamVisibleLine}</p>
         </div>
       </section>
@@ -77,6 +79,12 @@ export default function ChargingPage() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <p className="p">
+              Step by step:{" "}
+              <Link className="quietLink" href="/machines/drone-charging">
+                How can a drone pay for charging without a person approving it?
+              </Link>
+            </p>
           </div>
 
           <div className="sectionBlock">

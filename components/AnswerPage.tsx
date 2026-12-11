@@ -57,6 +57,14 @@ export default function AnswerPage({ page }: { page: AnswerPageData }) {
               </span>
             ))}
           </p>
+          {"closing" in page && page.closing ? (
+            <p className="p">
+              {page.closing.lead}
+              <Link className="quietLink" href={page.closing.href}>
+                {page.closing.label}
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 

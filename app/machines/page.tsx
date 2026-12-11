@@ -4,7 +4,7 @@ import FilmPlayer from "@/components/FilmPlayer";
 import HomeFaq from "@/components/HomeFaq";
 import RequestAccess from "@/components/RequestAccess";
 import { faqPageSchema, whatIsMfam, whoMakesMfam } from "@/content/faq";
-import { mfamDroneLine, mfamStatusLine, mfamVisibleLine } from "@/content/mfam";
+import { addedMachineGuides, mfamDroneLine, mfamStatusLine, mfamVisibleLine, physicalMachinesIntro } from "@/content/mfam";
 import { homepageMedia } from "@/content/media";
 import { operators, product } from "@/content/product";
 import { mfamEntity } from "@/content/schema";
@@ -39,6 +39,7 @@ const machineGuides = [
     title: "What is MFAM?",
     body: "MFAM is the Machine Financial Authority Module by Modern Pay Engine: identity and authority for machines.",
   },
+  ...addedMachineGuides,
 ] as const;
 
 export default function MachinesPage() {
@@ -52,6 +53,7 @@ export default function MachinesPage() {
         <div className="ebWrap">
           <div className="ebTag">MFAM</div>
           <h1>Set the rules. The machine requests payment.</h1>
+          <p className="ebSub">{physicalMachinesIntro}</p>
           <p className="ebSub">{mfamVisibleLine}</p>
           <p className="ebSub">
             Each payment is designed to be signed by the machine&apos;s chip and kept in one tamper-evident record.

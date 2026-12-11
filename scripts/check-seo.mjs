@@ -30,6 +30,7 @@ const PATHS = [
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
   "/machines/charging",
+  "/machines/drone-charging",
   "/machines/mfam",
   "/machines/mfam/status",
   "/machines/payments",
@@ -46,6 +47,7 @@ const PATHS = [
   "/answers/branded-wallet-alternatives",
   "/answers/fleet-platform-payouts",
   "/answers/earned-wage-access",
+  "/answers/physical-machine-payments-vs-ai-agent-payments",
 ];
 
 const SERVICE_PATHS = new Set(["/platform", "/solutions/platforms"]);
@@ -56,7 +58,9 @@ const FAQ_PATHS = new Set([
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
   "/machines/charging",
+  "/machines/drone-charging",
   "/machines/mfam",
+  "/machines/mfam/status",
   "/machines/payments",
   "/solutions/platforms",
   "/solutions/businesses",
@@ -67,6 +71,7 @@ const FAQ_PATHS = new Set([
   "/answers/branded-wallet-alternatives",
   "/answers/fleet-platform-payouts",
   "/answers/earned-wage-access",
+  "/answers/physical-machine-payments-vs-ai-agent-payments",
 ]);
 // Approved spec descriptions are longer than the usual snippet cap.
 const LONG_META_OK = new Set([
@@ -157,6 +162,26 @@ const VERBATIM = [
   [
     "/",
     "One integration for every way money moves. For people today, for machines tomorrow.",
+  ],
+  [
+    "/answers/physical-machine-payments-vs-ai-agent-payments",
+    "A software AI agent that buys an API call or a subscription works inside accounts and credentials a person already controls.",
+  ],
+  [
+    "/machines/drone-charging",
+    "This is autonomous drone payments, and it is a machine-to-machine payment: the drone pays the pad.",
+  ],
+  [
+    "/machines",
+    "Payments for physical autonomous machines: identity and authority for machines, from MPE.",
+  ],
+  [
+    "/machines/mfam/status",
+    "Last updated: December 11, 2026",
+  ],
+  [
+    "/machines/mfam/status",
+    "Working today means MFAM does it now. Designed to means the design covers it and it is not working yet. Patent pending means a patent application has been filed.",
   ],
 ];
 const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
@@ -352,8 +377,8 @@ function visibleFaq(html) {
   let match;
   while ((match = re.exec(section[0]))) {
     pairs.push({
-      question: decodeAttr(match[1].trim()),
-      answer: decodeAttr(match[2].trim()),
+      question: decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
+      answer: decodeAttr(match[2].replace(/<[^>]+>/g, "").trim()),
     });
   }
   return pairs;
@@ -422,13 +447,16 @@ function copyViolations(html) {
     ["endorsed", /\bendorsed\b/i],
     ["borderless economy", /borderless economy/i],
     ["NVIDIA logo or badge", /nvidia (?:logo|badge|mark)/i],
-    ["runs on NVIDIA", /\bruns on nvidia\b/i],
+    // "MFAM runs on NVIDIA Jetson at the edge" is allowed only as the status-table
+    // claim. The same row says it does not yet run. Any other "runs on NVIDIA" fails.
     ["Isaac", /\bIsaac\b/i],
   ];
   for (const [name, pattern] of checks) {
     const match = pattern.exec(html);
     if (match) hits.push(`${name}: ${snippet(html, match.index)}`);
   }
+  const runsOnNvidia = runsOnNvidiaViolation(html);
+  if (runsOnNvidia) hits.push(runsOnNvidia);
 
   const licensed = licensedViolation(html);
   if (licensed) hits.push(licensed);
@@ -713,11 +741,21 @@ function attributeValues(html) {
  */
 function stripApprovedLicensed(text) {
   const decoded = decodeEntities(text);
-  const withoutApproved = decoded.replace(
-    /(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g,
-    "$1",
-  );
+  const withoutApproved = decoded
+    .replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1")
+    .replace(
+      /(^|[>\s"'])Licensed partners execute every payment, from the owner's own account\.(?![A-Za-z])/g,
+      "$1",
+    );
   return withoutApproved.replace(/<[^>]*>/g, "");
+}
+
+const STATUS_TABLE_RUNS_ON_NVIDIA = "MFAM runs on NVIDIA Jetson at the edge";
+
+function runsOnNvidiaViolation(sample) {
+  const text = sample.split(STATUS_TABLE_RUNS_ON_NVIDIA).join("");
+  const match = /\bruns on nvidia\b/i.exec(text);
+  return match ? `runs on NVIDIA: ${snippet(text, match.index)}` : null;
 }
 
 function licensedViolation(sample) {
@@ -761,6 +799,22 @@ function assertLicensedAllowlist() {
   ];
   for (const sample of blocked) {
     if (!licensedRemains(sample)) fail(`licensed allow let through: ${sample}`);
+  }
+  if (
+    licensedRemains(
+      "<li>Licensed partners execute every payment, from the owner's own account. MPE never takes custody of the money.</li>",
+    )
+  ) {
+    fail("licensed allow blocked the drone charging step");
+  }
+  if (!licensedRemains("<li>Licensed partners execute every payment, from a secret account.</li>")) {
+    fail("licensed allow let through a changed payment sentence");
+  }
+  if (runsOnNvidiaViolation(`${STATUS_TABLE_RUNS_ON_NVIDIA}. It does not yet run on NVIDIA hardware.`)) {
+    fail("runs on NVIDIA allow blocked the status table sentence");
+  }
+  if (!runsOnNvidiaViolation("MFAM runs on NVIDIA hardware today")) {
+    fail("runs on NVIDIA allow let through a live claim");
   }
 }
 
@@ -1034,6 +1088,16 @@ try {
   ];
   for (const line of llmsRequired) {
     if (!llms.body.includes(line)) fail(`llms.txt missing ${line}`);
+  }
+  const machineBlock = "MPE builds payments for physical autonomous machines: machine identity and delegated payment authority.";
+  const jetsonAt = llms.body.indexOf(`${JETSON_LINE} ${JETSON_NEXT}`);
+  const blockAt = llms.body.indexOf(machineBlock);
+  const workerAt = llms.body.indexOf("Worker payout answers:");
+  if (!(jetsonAt >= 0 && blockAt > jetsonAt && workerAt > blockAt)) {
+    fail("llms.txt machine block is not between the NVIDIA lines and the worker payout lines");
+  }
+  if (!llms.body.includes(`${ORIGIN}/machines/drone-charging`)) {
+    fail("llms.txt missing /machines/drone-charging");
   }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);

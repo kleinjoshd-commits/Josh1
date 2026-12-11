@@ -94,6 +94,7 @@ export default function Home() {
         <div className="hpWrap" data-reveal>
           <p className="hpEyebrow">{mfam.eyebrow}</p>
           <h2 id="mfam-title">{mfam.heading}</h2>
+          <p className="hpLede">{mfam.category}</p>
           <p className="hpLede">{mfam.lede}</p>
           <p className="hpLede">{mfam.status}</p>
           <p className="hpLede">{mfam.drone}</p>
@@ -119,6 +120,10 @@ export default function Home() {
           <p className="devMore">
             <Link className="textLink" href="/machines/payments">
               What is a machine payments platform?
+            </Link>
+            {" · "}
+            <Link className="textLink" href="/machines/drone-charging">
+              How can a drone pay for charging?
             </Link>
           </p>
         </div>
