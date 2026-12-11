@@ -192,7 +192,7 @@ export default function PhysicalMachinePaymentsPage() {
             <h2 className="homeSectionTitle">Where MFAM stands</h2>
             <p className="p">Patent pending, working today.</p>
             <p className="p">
-              MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.
+              MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.
             </p>
             <p className="p">U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.</p>
             <p className="p">

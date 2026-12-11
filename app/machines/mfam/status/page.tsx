@@ -58,7 +58,7 @@ const whatsNext = [
 const glance = [
   {
     title: "Working today",
-    body: "MFAM gives a machine its own identity, checks every payment against the owner's signed rules, signs only the ones that fit, and records every step. It has flown on a drone that pays a charging pad when it lands.",
+    body: "MFAM gives a machine its own identity, checks every payment against the owner's signed rules, signs only the ones that fit, and records every step.",
   },
   {
     title: "Designed to, not working yet",
@@ -80,7 +80,7 @@ const claimRows = [
   ],
   ["Every step is kept in a signed, tamper-evident log", "Working today"],
   [
-    "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment",
+    "MFAM works on a drone today. The drone pays a charging pad, and the pad powers on only after a valid signed payment",
     "Working today",
   ],
   ["MFAM keeps working offline, then replays queued payments in order", "Designed to"],
@@ -89,7 +89,7 @@ const claimRows = [
   ["Satellites: pay for ground station passes and data relay within the owner's limits", "Designed to"],
   ["Robots and electric vehicles pay for charging", "Designed to"],
   [
-    "MFAM runs on NVIDIA Jetson at the edge",
+    "MFAM is designed to run on NVIDIA Jetson at the edge",
     "Designed to. It does not yet run on NVIDIA hardware. MPE is evaluating NVIDIA Jetson as MFAM's edge host.",
   ],
   ["Real settlement through payment partners, from the owner's own funded account", "Next."],

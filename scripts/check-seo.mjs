@@ -447,16 +447,13 @@ function copyViolations(html) {
     ["endorsed", /\bendorsed\b/i],
     ["borderless economy", /borderless economy/i],
     ["NVIDIA logo or badge", /nvidia (?:logo|badge|mark)/i],
-    // "MFAM runs on NVIDIA Jetson at the edge" is allowed only as the status-table
-    // claim. The same row says it does not yet run. Any other "runs on NVIDIA" fails.
+    ["runs on NVIDIA", /\bruns on nvidia\b/i],
     ["Isaac", /\bIsaac\b/i],
   ];
   for (const [name, pattern] of checks) {
     const match = pattern.exec(html);
     if (match) hits.push(`${name}: ${snippet(html, match.index)}`);
   }
-  const runsOnNvidia = runsOnNvidiaViolation(html);
-  if (runsOnNvidia) hits.push(runsOnNvidia);
 
   const licensed = licensedViolation(html);
   if (licensed) hits.push(licensed);
@@ -741,21 +738,8 @@ function attributeValues(html) {
  */
 function stripApprovedLicensed(text) {
   const decoded = decodeEntities(text);
-  const withoutApproved = decoded
-    .replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1")
-    .replace(
-      /(^|[>\s"'])Licensed partners execute every payment, from the owner's own account\.(?![A-Za-z])/g,
-      "$1",
-    );
+  const withoutApproved = decoded.replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1");
   return withoutApproved.replace(/<[^>]*>/g, "");
-}
-
-const STATUS_TABLE_RUNS_ON_NVIDIA = "MFAM runs on NVIDIA Jetson at the edge";
-
-function runsOnNvidiaViolation(sample) {
-  const text = sample.split(STATUS_TABLE_RUNS_ON_NVIDIA).join("");
-  const match = /\bruns on nvidia\b/i.exec(text);
-  return match ? `runs on NVIDIA: ${snippet(text, match.index)}` : null;
 }
 
 function licensedViolation(sample) {
@@ -799,22 +783,6 @@ function assertLicensedAllowlist() {
   ];
   for (const sample of blocked) {
     if (!licensedRemains(sample)) fail(`licensed allow let through: ${sample}`);
-  }
-  if (
-    licensedRemains(
-      "<li>Licensed partners execute every payment, from the owner's own account. MPE never takes custody of the money.</li>",
-    )
-  ) {
-    fail("licensed allow blocked the drone charging step");
-  }
-  if (!licensedRemains("<li>Licensed partners execute every payment, from a secret account.</li>")) {
-    fail("licensed allow let through a changed payment sentence");
-  }
-  if (runsOnNvidiaViolation(`${STATUS_TABLE_RUNS_ON_NVIDIA}. It does not yet run on NVIDIA hardware.`)) {
-    fail("runs on NVIDIA allow blocked the status table sentence");
-  }
-  if (!runsOnNvidiaViolation("MFAM runs on NVIDIA hardware today")) {
-    fail("runs on NVIDIA allow let through a live claim");
   }
 }
 

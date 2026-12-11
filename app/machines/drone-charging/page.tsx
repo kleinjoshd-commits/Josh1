@@ -16,12 +16,12 @@ const intro =
   "A drone can pay for charging on its own when it has a hardware identity and signed rules from its owner. MFAM, the Machine Financial Authority Module by Modern Pay Engine (MPE), is designed to check the charge against those rules, sign it only if it fits, and keep a record, so no person has to approve each charge. MFAM works on a drone today.";
 
 const steps = [
-  "The drone lands at the charging pad. The pad states its price for the session.",
+  "The drone arrives at the charging pad. The pad states its price for the session.",
   "The drone's systems ask MFAM to pay.",
   "MFAM checks the request against the owner's signed rules. Is the price within the per-payment limit? Is there room left under the total limit? Is this a payee and category the owner allows? Is the money going to the right account?",
-  "If the payment fits, MFAM signs it with the key held on the chip. If it does not fit, it is refused and never signed.",
+  "If the payment fits, MFAM signs it with the key held on the chip. If it does not fit, it is refused and never paid.",
   "The pad powers on only after a valid signed payment.",
-  "Licensed partners execute every payment, from the owner's own account. MPE never takes custody of the money.",
+  "Payment is designed to come from the owner's own account. Licensed partners execute every payment. MPE never takes custody of the money.",
   "The payment is kept in one tamper-evident record.",
   "The owner reviews the record and can change the limits.",
 ] as const;
@@ -40,9 +40,9 @@ const faq = [
       "The owner signs rules in advance: limits, payees and categories. MFAM is designed to check each charge against those rules and sign only the payments that fit. A person does not approve each charge.",
   },
   {
-    question: "Has MFAM flown on a drone?",
+    question: "Does MFAM work on a drone today?",
     answer:
-      "Yes. MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment. Patent pending, working today.",
+      "Yes. MFAM works on a drone today. Patent pending, working today. Test payments use example amounts on a test ledger.",
   },
   {
     question: "What stops a drone from overspending?",
@@ -161,7 +161,7 @@ export default function DroneChargingPage() {
             <h2 className="homeSectionTitle">Where this stands</h2>
             <p className="p">Patent pending, working today.</p>
             <p className="p">
-              MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.
+              MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.
             </p>
             <p className="p">
               Real settlement through payment partners, from the owner&apos;s own funded account, is next.
