@@ -6,6 +6,7 @@ import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
 import RequestAccess from "@/components/RequestAccess";
 import { faqPageSchema, mfamFaq } from "@/content/faq";
 import {
+  addedMachineGuides,
   entityLine,
   mfamDefinition,
   mfamDroneLine,
@@ -67,6 +68,9 @@ export default function MfamPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">MFAM in one line</h2>
             <p className="p">MFAM is identity and authority for machines.</p>
+            <p className="p">
+              MFAM is machine financial authority: machine identity and delegated payment authority for physical autonomous machines.
+            </p>
           </div>
 
           <div className="sectionBlock">
@@ -127,6 +131,19 @@ export default function MfamPage() {
             </ul>
           </div>
 
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle">Machine payment guides</h2>
+            <div className="cardGrid2">
+              {addedMachineGuides.map((guide) => (
+                <Link className="panel" href={guide.href} key={guide.href}>
+                  <h3 style={{ marginTop: 0 }}>{guide.title}</h3>
+                  <p className="p" style={{ marginTop: 10 }}>{guide.body}</p>
+                  <span className="go">Open</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <p className="hpDisclaimer">{entityLine}</p>
 
           <p className="p machineBack">
@@ -157,11 +174,27 @@ export default function MfamPage() {
             <Link className="quietLink" href="/company">
               Company
             </Link>
+            {addedMachineGuides.map((guide) => (
+              <span key={guide.href}>
+                {" · "}
+                <Link className="quietLink" href={guide.href}>
+                  {guide.title}
+                </Link>
+              </span>
+            ))}
           </p>
         </div>
       </section>
 
-      <HomeFaq items={mfamFaq} />
+      <HomeFaq
+        items={mfamFaq}
+        answerLinks={{
+          "Is MFAM available today?": {
+            href: "/machines/drone-charging",
+            phrase: "How can a drone pay for charging without a person approving it?",
+          },
+        }}
+      />
 
       <RequestAccess
         title="Talk to us."

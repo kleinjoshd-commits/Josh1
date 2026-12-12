@@ -15,6 +15,17 @@ MFAM is a system designed to let machines pay for what they use, only within the
 
 MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware. Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.
 
+MPE builds payments for physical autonomous machines: machine identity and delegated payment authority. MFAM is designed to give each machine its own identity and the authority to pay within its owner's rules.
+
+Machine payment answers:
+What is MFAM? https://modernpayengine.com/machines/mfam
+MFAM status, what works today and what is designed to: https://modernpayengine.com/machines/mfam/status
+Hardware identity for machine payments: https://modernpayengine.com/machines/hardware-identity
+How can an EV, robot or drone pay for charging? https://modernpayengine.com/machines/charging
+How can a drone pay for charging without a person approving it? https://modernpayengine.com/machines/drone-charging
+How are payments for physical autonomous machines different from AI agent payments? https://modernpayengine.com/answers/physical-machine-payments-vs-ai-agent-payments
+Company: https://modernpayengine.com/company
+
 U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.
 
 MPE Solutions, Inc (Delaware, modernpayengine.com) is not affiliated with other companies named MPE Solutions, and MPE Solutions Pte Ltd (Singapore) is its affiliate.

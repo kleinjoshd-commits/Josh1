@@ -35,6 +35,11 @@ export const pageSeo = {
     description:
       "An EV, robot or drone can pay for its own charging with a hardware identity and owner-set authority. MFAM by Modern Pay Engine is designed to give it both.",
   },
+  "/machines/drone-charging": {
+    title: "How a Drone Pays for Charging on Its Own | MFAM by MPE",
+    description:
+      "A drone lands at a remote charging pad and pays within its owner's rules, with no person approving each charge. How MFAM by MPE is designed to work.",
+  },
   "/machines/mfam": {
     title: "What is MFAM? Machine Financial Authority Module by Modern Pay Engine",
     description:
@@ -84,7 +89,30 @@ export const pageSeo = {
       "MPE | MPE builds orchestration and control software. Based in Washington, DC. MPE never holds funds and is not a bank.",
   },
   ...answerPageSeo,
+  "/answers/physical-machine-payments-vs-ai-agent-payments": {
+    title: "Physical Machine Payments vs AI Agent Payments | MPE",
+    description:
+      "Why drones, robots and vehicles need machine identity and owner-set limits to pay, and how that differs from software-only AI agent payments. MFAM by MPE.",
+  },
 } as const;
+
+/** Real lastmod for pages this release changes. Other URLs keep the build date. */
+export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
+  "/": "2026-12-11",
+  "/machines": "2026-12-11",
+  "/machines/ships-and-satellites": "2026-12-11",
+  "/machines/hardware-identity": "2026-12-11",
+  "/machines/charging": "2026-12-11",
+  "/machines/drone-charging": "2026-12-11",
+  "/machines/mfam": "2026-12-11",
+  "/machines/mfam/status": "2026-12-11",
+  "/machines/payments": "2026-12-11",
+  "/company": "2026-12-11",
+  "/answers": "2026-12-11",
+  "/answers/fleet-platform-payouts": "2026-12-11",
+  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-11",
+  "/llms.txt": "2026-12-11",
+};
 
 export type SeoPath = keyof typeof pageSeo;
 

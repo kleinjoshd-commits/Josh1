@@ -1,4 +1,10 @@
-import { cliffBio, machinePaymentsLead, mfamDesignedForLine, mfamDroneLine } from "@/content/mfam";
+import {
+  cliffBio,
+  machinePaymentsLead,
+  mfamDesignedForLine,
+  mfamDroneLine,
+  mfamStatusLine,
+} from "@/content/mfam";
 
 export type FaqEntry = {
   question: string;
@@ -51,18 +57,54 @@ export const whoFoundedMpe = {
 
 const availableToday = {
   question: "Is MFAM available today?",
-  answer: "MFAM is patent pending, working today. " + mfamDroneLine,
+  answer:
+    "MFAM is patent pending, working today. " +
+    mfamDroneLine +
+    " See the drone charging walkthrough: How can a drone pay for charging without a person approving it?",
+} as const satisfies FaqEntry;
+
+const machineFinancialAuthority = {
+  question: "What is machine financial authority?",
+  answer:
+    "Machine financial authority is the right of a machine to pay within limits its owner sets. MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give a machine that authority and an identity of its own.",
 } as const satisfies FaqEntry;
 
 export const mfamFaq = [
   whatIsMfam,
   whoMakesMfam,
   standFor,
+  machineFinancialAuthority,
   whichCompaniesHardware,
   doesMfamHoldMoney,
   whatMachines,
   whoFoundedMpe,
   availableToday,
+] as const satisfies readonly FaqEntry[];
+
+export const mfamStatusFaq = [
+  {
+    question: "Is MFAM working today?",
+    answer: `${mfamStatusLine} MFAM works on a drone today.`,
+  },
+  {
+    question: "What does MFAM do today?",
+    answer:
+      "It gives each machine its own identity with a signing key held in a locked secure chip. The owner sets signed spending rules. MFAM checks every payment against those rules and signs only the ones that fit, then records every step in a signed, tamper-evident log.",
+  },
+  {
+    question: "What is designed but not working yet?",
+    answer:
+      "Offline use with queued payments replayed in order, and the uses for ships, trucks and satellites. Real settlement through payment partners, from the owner's own funded account, is next.",
+  },
+  {
+    question: "Which machines is MFAM designed for?",
+    answer: mfamDesignedForLine,
+  },
+  {
+    question: "Does MFAM run on NVIDIA hardware?",
+    answer:
+      "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware. MPE is an NVIDIA Inception member, and is evaluating NVIDIA Jetson as MFAM's edge host.",
+  },
 ] as const satisfies readonly FaqEntry[];
 
 export const chargingFaq = [

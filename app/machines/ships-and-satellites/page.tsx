@@ -42,7 +42,9 @@ export default function ShipsAndSatellitesPage() {
         <div className="ebWrap">
           <div className="ebTag">MFAM</div>
           <h1>How can a ship or satellite pay for services?</h1>
-          <p className="ebSub">{shipsLead}</p>
+          <p className="ebSub">
+            {shipsLead} Ships and satellites are physical autonomous machines too: they need machine identity and delegated payment authority.
+          </p>
           <p className="ebSub">{mfamVisibleLine}</p>
         </div>
       </section>

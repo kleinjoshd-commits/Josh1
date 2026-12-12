@@ -57,6 +57,7 @@ export const homepageCopy = {
   mfam: {
     eyebrow: "Machines",
     heading: "When the payer is a machine.",
+    category: "Payments for physical autonomous machines.",
     lede: `${mfamByMpe} is designed to give each machine a hardware identity. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Payment is designed to be made from the owner's own account.`,
     status: mfamStatusLine,
     drone: mfamDroneLine,

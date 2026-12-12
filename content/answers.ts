@@ -80,6 +80,11 @@ export const answerPages = [
       "The platform earns on worker card spend.",
       "MPE deploys branded worker wallets today. MPE never holds funds and is not a bank.",
     ] as const,
+    closing: {
+      lead: "For machines that pay: ",
+      label: "Physical machine payments vs AI agent payments",
+      href: "/answers/physical-machine-payments-vs-ai-agent-payments",
+    },
   },
   {
     slug: "earned-wage-access",

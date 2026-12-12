@@ -30,6 +30,7 @@ const PATHS = [
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
   "/machines/charging",
+  "/machines/drone-charging",
   "/machines/mfam",
   "/machines/mfam/status",
   "/machines/payments",
@@ -46,6 +47,7 @@ const PATHS = [
   "/answers/branded-wallet-alternatives",
   "/answers/fleet-platform-payouts",
   "/answers/earned-wage-access",
+  "/answers/physical-machine-payments-vs-ai-agent-payments",
 ];
 
 const SERVICE_PATHS = new Set(["/platform", "/solutions/platforms"]);
@@ -56,7 +58,9 @@ const FAQ_PATHS = new Set([
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
   "/machines/charging",
+  "/machines/drone-charging",
   "/machines/mfam",
+  "/machines/mfam/status",
   "/machines/payments",
   "/solutions/platforms",
   "/solutions/businesses",
@@ -67,6 +71,7 @@ const FAQ_PATHS = new Set([
   "/answers/branded-wallet-alternatives",
   "/answers/fleet-platform-payouts",
   "/answers/earned-wage-access",
+  "/answers/physical-machine-payments-vs-ai-agent-payments",
 ]);
 // Approved spec descriptions are longer than the usual snippet cap.
 const LONG_META_OK = new Set([
@@ -157,6 +162,26 @@ const VERBATIM = [
   [
     "/",
     "One integration for every way money moves. For people today, for machines tomorrow.",
+  ],
+  [
+    "/answers/physical-machine-payments-vs-ai-agent-payments",
+    "A software AI agent that buys an API call or a subscription works inside accounts and credentials a person already controls.",
+  ],
+  [
+    "/machines/drone-charging",
+    "This is autonomous drone payments, and it is a machine-to-machine payment: the drone pays the pad.",
+  ],
+  [
+    "/machines",
+    "Payments for physical autonomous machines: identity and authority for machines, from MPE.",
+  ],
+  [
+    "/machines/mfam/status",
+    "Last updated: December 11, 2026",
+  ],
+  [
+    "/machines/mfam/status",
+    "Working today means MFAM does it now. Designed to means the design covers it and it is not working yet. Patent pending means a patent application has been filed.",
   ],
 ];
 const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
@@ -352,8 +377,8 @@ function visibleFaq(html) {
   let match;
   while ((match = re.exec(section[0]))) {
     pairs.push({
-      question: decodeAttr(match[1].trim()),
-      answer: decodeAttr(match[2].trim()),
+      question: decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
+      answer: decodeAttr(match[2].replace(/<[^>]+>/g, "").trim()),
     });
   }
   return pairs;
@@ -713,10 +738,7 @@ function attributeValues(html) {
  */
 function stripApprovedLicensed(text) {
   const decoded = decodeEntities(text);
-  const withoutApproved = decoded.replace(
-    /(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g,
-    "$1",
-  );
+  const withoutApproved = decoded.replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1");
   return withoutApproved.replace(/<[^>]*>/g, "");
 }
 
@@ -1034,6 +1056,16 @@ try {
   ];
   for (const line of llmsRequired) {
     if (!llms.body.includes(line)) fail(`llms.txt missing ${line}`);
+  }
+  const machineBlock = "MPE builds payments for physical autonomous machines: machine identity and delegated payment authority.";
+  const jetsonAt = llms.body.indexOf(`${JETSON_LINE} ${JETSON_NEXT}`);
+  const blockAt = llms.body.indexOf(machineBlock);
+  const workerAt = llms.body.indexOf("Worker payout answers:");
+  if (!(jetsonAt >= 0 && blockAt > jetsonAt && workerAt > blockAt)) {
+    fail("llms.txt machine block is not between the NVIDIA lines and the worker payout lines");
+  }
+  if (!llms.body.includes(`${ORIGIN}/machines/drone-charging`)) {
+    fail("llms.txt missing /machines/drone-charging");
   }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);

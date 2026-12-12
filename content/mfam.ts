@@ -103,3 +103,21 @@ export const machinePaymentsLead =
 
 export const entityLine =
   "Modern Pay Engine (MPE) is MPE Solutions, Inc, at modernpayengine.com. On this site, MFAM always means MPE's Machine Financial Authority Module.";
+
+export const physicalMachinesCategory = "Payments for physical autonomous machines.";
+
+export const physicalMachinesIntro =
+  "Payments for physical autonomous machines: identity and authority for machines, from MPE.";
+
+export const addedMachineGuides = [
+  {
+    href: "/machines/drone-charging",
+    title: "How can a drone pay for charging without a person approving it?",
+    body: "A drone pays a charging pad within its owner's rules.",
+  },
+  {
+    href: "/answers/physical-machine-payments-vs-ai-agent-payments",
+    title: "How are payments for physical autonomous machines different from AI agent payments?",
+    body: "Machine identity and owner-set limits, beyond software-only agent payments.",
+  },
+] as const;

@@ -74,6 +74,9 @@ export default function CompanyPage() {
           <p className="ebSub">
             Orchestration for platforms, fintechs, businesses without an app, and operators of machines. {machineCustodyLine}
           </p>
+          <p className="ebSub">
+            MPE builds machine identity and delegated payment authority for physical autonomous machines, and orchestration for people and platforms.
+          </p>
           <NvidiaInceptionLine className="ebSub" />
         </div>
       </section>

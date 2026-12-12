@@ -43,7 +43,9 @@ export default function MachinePaymentsPage() {
         <div className="ebWrap">
           <div className="ebTag">MFAM</div>
           <h1>What is a machine payments platform?</h1>
-          <p className="ebSub">{machinePaymentsLead}</p>
+          <p className="ebSub">
+            A machine payments platform handles payments for physical autonomous machines. {machinePaymentsLead}
+          </p>
         </div>
       </section>
 

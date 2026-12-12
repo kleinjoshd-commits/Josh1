@@ -62,6 +62,7 @@ export default function HardwareIdentityPage() {
             <h2 className="homeSectionTitle" id="approaches">
               Approaches compared
             </h2>
+            <h2 className="homeSectionTitle">Machine identity and delegated payment authority</h2>
             <div className="approachTableWrap">
               <table className="approachTable" aria-labelledby="approaches">
                 <thead>
@@ -84,6 +85,12 @@ export default function HardwareIdentityPage() {
                 </tbody>
               </table>
             </div>
+            <p className="p">
+              How machine identity differs from software-only agent payments:{" "}
+              <Link className="quietLink" href="/answers/physical-machine-payments-vs-ai-agent-payments">
+                Physical machine payments vs AI agent payments
+              </Link>
+            </p>
           </div>
 
           <div className="sectionBlock">
