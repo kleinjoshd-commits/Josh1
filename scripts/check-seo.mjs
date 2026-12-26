@@ -40,6 +40,7 @@ const PATHS = [
   "/solutions/platforms/aggregate-hauling",
   "/solutions/platforms/construction-crews",
   "/solutions/platforms/auto-transport",
+  "/solutions/platforms/payroll-cards",
   "/tools/card-revenue-calculator",
   "/solutions/fintechs",
   "/solutions/businesses",
@@ -61,6 +62,7 @@ const SERVICE_PATHS = new Set([
   "/solutions/platforms/aggregate-hauling",
   "/solutions/platforms/construction-crews",
   "/solutions/platforms/auto-transport",
+  "/solutions/platforms/payroll-cards",
   "/machines/site-operators",
 ]);
 const FAQ_PATHS = new Set([
@@ -79,6 +81,7 @@ const FAQ_PATHS = new Set([
   "/solutions/platforms/aggregate-hauling",
   "/solutions/platforms/construction-crews",
   "/solutions/platforms/auto-transport",
+  "/solutions/platforms/payroll-cards",
   "/tools/card-revenue-calculator",
   "/solutions/businesses",
   "/answers",
@@ -647,6 +650,171 @@ function graphNodes(blocks) {
   return nodes;
 }
 
+function assertPayrollCardsPage(urlPath, html, decoded, types, blocks, title, description) {
+  const pageUrl = `${ORIGIN}${urlPath}`;
+  const expectedTitle = "Branded Payroll Card and Wallet for Platforms | MPE";
+  const expectedDescription =
+    "A branded payroll card and wallet for platforms, designed to give workers a clearer alternative to legacy payroll cards that charge junk fees.";
+  const expectedH1 = "Branded payroll card and wallet for platforms";
+  const expectedFaq = [
+    {
+      question: "How can a platform offer a branded payroll card and wallet?",
+      answer:
+        "A platform can use Modern Pay Engine to offer a payroll card and wallet that carry the platform's brand. Each worker wallet can have its own account and routing number. This is designed to give workers a clearer alternative to legacy payroll cards that charge junk fees. MPE never takes custody of the money. Licensed partners execute every payment.",
+    },
+    {
+      question: "Who is behind this page?",
+      answer: "Modern Pay Engine publishes this page. Modern Pay Engine is MPE Solutions, Inc.",
+    },
+  ];
+
+  if (title !== expectedTitle) fail(`${urlPath} title ${title} != ${expectedTitle}`);
+  if (description !== expectedDescription) {
+    fail(`${urlPath} description ${description} != ${expectedDescription}`);
+  }
+
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
+    decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
+  );
+  if (h1s.length !== 1) fail(`${urlPath} has ${h1s.length} H1 elements`);
+  if (h1s[0] !== expectedH1) fail(`${urlPath} H1 ${h1s[0]} != ${expectedH1}`);
+
+  if (!types.includes("WebPage")) fail(`${urlPath} JSON-LD missing WebPage`);
+  if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
+  if (!types.includes("BreadcrumbList")) fail(`${urlPath} JSON-LD missing BreadcrumbList`);
+  if (!types.includes("FAQPage")) fail(`${urlPath} JSON-LD missing FAQPage`);
+
+  const nodes = graphNodes(blocks);
+  const webpage = nodes.find((node) => node["@id"] === `${pageUrl}#webpage`);
+  if (!webpage || webpage["@type"] !== "WebPage") fail(`${urlPath} JSON-LD missing WebPage #webpage`);
+  else {
+    if (webpage.name !== expectedH1) fail(`${urlPath} WebPage name mismatch`);
+    if (
+      webpage.description !==
+      "A branded payroll card and wallet for platforms, designed to give workers a clearer alternative to legacy payroll cards that charge junk fees. Modern Pay Engine is MPE Solutions, Inc."
+    ) {
+      fail(`${urlPath} WebPage description mismatch`);
+    }
+    if (webpage.isPartOf?.["@id"] !== `${ORIGIN}/#website`) fail(`${urlPath} WebPage isPartOf must be #website`);
+    if (webpage.publisher?.["@id"] !== `${ORIGIN}/#org`) fail(`${urlPath} WebPage publisher must be #org`);
+  }
+
+  const service = nodes.find((node) => node["@id"] === `${pageUrl}#service`);
+  if (!service || service["@type"] !== "Service") fail(`${urlPath} JSON-LD missing Service #service`);
+  else {
+    if (service.name !== expectedH1) fail(`${urlPath} Service name mismatch`);
+    if (service.serviceType !== "Payment orchestration software") {
+      fail(`${urlPath} Service serviceType mismatch`);
+    }
+    if (service.audience?.audienceType !== "Platforms that pay workers and want a branded payroll card and wallet") {
+      fail(`${urlPath} Service audienceType mismatch`);
+    }
+    if (
+      service.description !==
+      "A wallet and card that carry the platform's brand. Each worker wallet can have its own account and routing number. Designed to give workers a clearer alternative to legacy payroll cards that charge junk fees. MPE never takes custody of the money. Licensed partners execute every payment."
+    ) {
+      fail(`${urlPath} Service description mismatch`);
+    }
+    if (service.provider?.["@id"] !== `${ORIGIN}/#org`) fail(`${urlPath} Service provider must be #org`);
+  }
+
+  const crumbs = nodes.find((node) => node["@id"] === `${pageUrl}#breadcrumb`);
+  const crumbItems = Array.isArray(crumbs?.itemListElement) ? crumbs.itemListElement : [];
+  const expectedCrumbs = [
+    ["Home", `${ORIGIN}/`],
+    ["Platforms", `${ORIGIN}/solutions/platforms`],
+    ["Payroll cards", pageUrl],
+  ];
+  if (crumbItems.length !== expectedCrumbs.length) fail(`${urlPath} BreadcrumbList length mismatch`);
+  expectedCrumbs.forEach(([name, item], index) => {
+    const crumb = crumbItems[index];
+    if (!crumb || crumb.name !== name || crumb.item !== item) {
+      fail(`${urlPath} BreadcrumbList item ${index + 1} mismatch`);
+    }
+  });
+  if (!decoded.includes("Home") || !decoded.includes("Payroll cards")) {
+    fail(`${urlPath} missing the visible breadcrumb`);
+  }
+
+  const faq = nodes.find((node) => node["@id"] === `${pageUrl}#faq`);
+  if (!faq || faq["@type"] !== "FAQPage") fail(`${urlPath} JSON-LD missing FAQPage #faq`);
+  const schemaFaqPairs = schemaFaq(blocks);
+  if (JSON.stringify(schemaFaqPairs) !== JSON.stringify(expectedFaq)) {
+    fail(`${urlPath} FAQPage questions or answers mismatch`);
+  }
+
+  const requiredCopy = [
+    expectedH1,
+    "Modern Pay Engine is MPE Solutions, Inc.",
+    "MPE never takes custody of the money. Licensed partners execute every payment.",
+    "Each worker wallet can have its own account and routing number. Those numbers are for worker wallets only.",
+    "For W-2 workers, the wallet is opt-in and direct deposit stays the default.",
+    "Platforms can also add other financial service options through our partner network, including early pay, working capital options, and worker account-and-routing capabilities, subject to program approval.",
+    "Platform-branded card and wallet with MPE",
+    "Typical legacy payroll card",
+    "Brand and experience",
+    "Fee clarity",
+    "Worker account access",
+    "W-2 worker choice",
+    "Where spend stays",
+    "Model illustrative annual card revenue",
+    "Talk to us",
+  ];
+  for (const line of requiredCopy) {
+    if (!decoded.includes(line)) fail(`${urlPath} missing required copy: ${line}`);
+  }
+
+  const requiredLinks = [
+    "/tools/card-revenue-calculator",
+    "/solutions/platforms",
+    "/answers/branded-worker-wallet",
+    "/answers/worker-account-and-routing-number",
+    "/company",
+  ];
+  for (const href of requiredLinks) {
+    if (!decoded.includes(`href="${href}"`) && !decoded.includes(`href='${href}'`)) {
+      fail(`${urlPath} missing link ${href}`);
+    }
+  }
+  if (!/href=["']\/company["'][^>]*>\s*MPE Solutions, Inc\./.test(html) && !html.includes(">MPE Solutions, Inc.<")) {
+    fail(`${urlPath} must link MPE Solutions, Inc. to /company`);
+  }
+
+  const pageBanned = [
+    [/\blive\b/i, "live"],
+    [/\bin production\b/i, "in production"],
+    [/\bcertified\b/i, "certified"],
+    [/SOC\s*2 certified/i, "SOC 2 certified"],
+    [/quantum-proof/i, "quantum-proof"],
+    [/quantum-safe/i, "quantum-safe"],
+    [/\bpatented\b/i, "patented"],
+    [/\bsettle\b/i, "settle"],
+    [/\bsettles\b/i, "settles"],
+    [/\bprototype\b/i, "prototype"],
+    [/\bfastest\b/i, "fastest"],
+    [/best rail/i, "best rail"],
+    [/best price/i, "best price"],
+    [/coming soon/i, "coming soon"],
+    [/\brails\b/i, "rails"],
+    [/\bsandbox\b/i, "sandbox"],
+    [/earned wage access/i, "earned wage access"],
+    [/\bEWA\b/, "EWA"],
+    [/Request access/i, "Request access"],
+    [/\u2014/, "em dash"],
+    [/\u2013/, "en dash"],
+  ];
+  for (const [pattern, name] of pageBanned) {
+    if (pattern.test(decoded) || pattern.test(html)) fail(`${urlPath} banned wording: ${name}`);
+  }
+
+  const visibleText = decoded
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ");
+  if (/\$\s*\d/.test(visibleText)) fail(`${urlPath} banned wording: dollar figure`);
+  if (/\d+(?:\.\d+)?\s*%/.test(visibleText)) fail(`${urlPath} banned wording: percent figure`);
+}
+
 function assertAutoTransportPage(urlPath, html, decoded, types, blocks, title, description) {
   const pageUrl = `${ORIGIN}${urlPath}`;
   const expectedTitle = "Branded Wallet and Card for Auto-Transport Platforms | MPE";
@@ -1016,7 +1184,7 @@ function checkPage(urlPath, html) {
   if (SERVICE_PATHS.has(urlPath)) {
     if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
   } else if (types.includes("Service")) {
-    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, /solutions/platforms/aggregate-hauling, /solutions/platforms/construction-crews, /solutions/platforms/auto-transport, and /machines/site-operators`);
+    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, /solutions/platforms/aggregate-hauling, /solutions/platforms/construction-crews, /solutions/platforms/auto-transport, /solutions/platforms/payroll-cards, and /machines/site-operators`);
   }
   if (types.includes("Product") || types.includes("Offer")) {
     fail(`${urlPath} JSON-LD has Product or Offer without a merchant offer`);
@@ -1054,6 +1222,9 @@ function checkPage(urlPath, html) {
     }
     if (!decoded.includes("/solutions/platforms/auto-transport")) {
       fail(`${urlPath} missing the auto-transport platforms link`);
+    }
+    if (!decoded.includes("/solutions/platforms/payroll-cards")) {
+      fail(`${urlPath} missing the payroll cards platforms link`);
     }
   }
   if (urlPath === "/solutions/platforms/aggregate-hauling") {
@@ -1117,6 +1288,9 @@ function checkPage(urlPath, html) {
   if (urlPath === "/solutions/platforms/auto-transport") {
     assertAutoTransportPage(urlPath, html, decoded, types, blocks, title, description);
   }
+  if (urlPath === "/solutions/platforms/payroll-cards") {
+    assertPayrollCardsPage(urlPath, html, decoded, types, blocks, title, description);
+  }
   if (urlPath === "/machines/site-operators") {
     assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, description);
   }
@@ -1132,6 +1306,9 @@ function checkPage(urlPath, html) {
   if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/auto-transport")) {
     fail(`${urlPath} missing the auto-transport platforms link`);
   }
+  if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/payroll-cards")) {
+    fail(`${urlPath} missing the payroll cards platforms link`);
+  }
   if (urlPath === "/answers/fleet-platform-payouts" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
     fail(`${urlPath} missing the aggregate hauling platforms link`);
   }
@@ -1140,6 +1317,12 @@ function checkPage(urlPath, html) {
   }
   if (urlPath === "/answers/branded-worker-wallet" && !decoded.includes("/solutions/platforms/construction-crews")) {
     fail(`${urlPath} missing the construction crew platforms link`);
+  }
+  if (urlPath === "/answers/branded-worker-wallet" && !decoded.includes("/solutions/platforms/payroll-cards")) {
+    fail(`${urlPath} missing the payroll cards platforms link`);
+  }
+  if (urlPath === "/answers/worker-account-and-routing-number" && !decoded.includes("/solutions/platforms/payroll-cards")) {
+    fail(`${urlPath} missing the payroll cards platforms link`);
   }
   for (const [path, text] of VERBATIM) {
     if (urlPath === path && !decoded.includes(text)) fail(`${urlPath} missing required verbatim copy`);
@@ -1196,7 +1379,10 @@ function attributeValues(html) {
  */
 function stripApprovedLicensed(text) {
   const decoded = decodeEntities(text);
-  const withoutApproved = decoded.replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1");
+  const withoutApproved = decoded
+    .replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1")
+    .split("exact program terms set with licensed partners")
+    .join("");
   return withoutApproved.replace(/<[^>]*>/g, "");
 }
 
@@ -1536,6 +1722,9 @@ try {
   }
   if (!llms.body.includes("Auto-transport dispatch platforms: https://modernpayengine.com/solutions/platforms/auto-transport")) {
     fail("llms.txt missing /solutions/platforms/auto-transport");
+  }
+  if (!llms.body.includes("Branded payroll card and wallet for platforms: https://modernpayengine.com/solutions/platforms/payroll-cards")) {
+    fail("llms.txt missing /solutions/platforms/payroll-cards");
   }
   if (!llms.body.includes("Site operators paid by visiting drones and robots: https://modernpayengine.com/machines/site-operators")) {
     fail("llms.txt missing /machines/site-operators");

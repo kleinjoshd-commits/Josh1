@@ -42,6 +42,11 @@ export const answerPages = [
         label: "Branded wallet and card for construction crew platforms",
         href: "/solutions/platforms/construction-crews",
       },
+      {
+        lead: "For platforms that want a branded payroll card: ",
+        label: "Branded payroll card and wallet for platforms",
+        href: "/solutions/platforms/payroll-cards",
+      },
     ],
   },
   {
@@ -53,6 +58,13 @@ export const answerPages = [
     question: workerAccountNumber.question,
     answer: workerAccountNumber.answer,
     points: [] as const,
+    moreLinks: [
+      {
+        lead: "For platforms that want a branded payroll card: ",
+        label: "Branded payroll card and wallet for platforms",
+        href: "/solutions/platforms/payroll-cards",
+      },
+    ],
   },
   {
     slug: "branded-wallet-alternatives",

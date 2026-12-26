@@ -43,3 +43,4 @@ Branded card revenue calculator for platforms, with illustrative estimates only:
 Branded wallet and card for aggregate hauling platforms: https://modernpayengine.com/solutions/platforms/aggregate-hauling
 Branded wallet and card for construction payroll and crew platforms: https://modernpayengine.com/solutions/platforms/construction-crews
 Auto-transport dispatch platforms: https://modernpayengine.com/solutions/platforms/auto-transport
+Branded payroll card and wallet for platforms: https://modernpayengine.com/solutions/platforms/payroll-cards
