@@ -73,6 +73,11 @@ export const pageSeo = {
     description:
       "For aggregate, dump-truck, and bulk-haul platforms: pay per load or per ticket into a wallet and card that carry the platform's brand.",
   },
+  "/solutions/platforms/construction-crews": {
+    title: "Branded Wallet and Card for Construction Crew Platforms | MPE",
+    description:
+      "For construction payroll and subcontractor platforms: crew pay into a wallet and card that carry the platform's brand, alongside any early pay already offered.",
+  },
   "/tools/card-revenue-calculator": {
     title: "Branded Card Revenue Calculator for Platforms | MPE",
     description:
@@ -123,7 +128,9 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-11",
   "/solutions/platforms": "2026-12-26",
   "/solutions/platforms/aggregate-hauling": "2026-12-26",
+  "/solutions/platforms/construction-crews": "2026-12-26",
   "/tools/card-revenue-calculator": "2026-12-26",
+  "/answers/branded-worker-wallet": "2026-12-26",
   "/llms.txt": "2026-12-26",
 };
 

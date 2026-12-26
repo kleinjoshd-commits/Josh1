@@ -36,6 +36,13 @@ export const answerPages = [
     question: brandedWorkerWallet.question,
     answer: brandedWorkerWallet.answer,
     points: [] as const,
+    moreLinks: [
+      {
+        lead: "For construction payroll and subcontractor platforms: ",
+        label: "Branded wallet and card for construction crew platforms",
+        href: "/solutions/platforms/construction-crews",
+      },
+    ],
   },
   {
     slug: "worker-account-and-routing-number",

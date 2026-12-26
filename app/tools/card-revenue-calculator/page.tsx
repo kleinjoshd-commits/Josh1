@@ -67,6 +67,10 @@ export default function CardRevenueCalculatorPage() {
             <Link className="quietLink" href="/solutions/platforms/aggregate-hauling">
               Aggregate hauling platforms
             </Link>
+            {" · "}
+            <Link className="quietLink" href="/solutions/platforms/construction-crews">
+              Construction crew platforms
+            </Link>
           </p>
         </div>
       </section>
