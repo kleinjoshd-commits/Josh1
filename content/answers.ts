@@ -85,6 +85,13 @@ export const answerPages = [
       label: "Physical machine payments vs AI agent payments",
       href: "/answers/physical-machine-payments-vs-ai-agent-payments",
     },
+    moreLinks: [
+      {
+        lead: "For aggregate, dump-truck, and bulk-haul platforms: ",
+        label: "Branded wallet and card for aggregate hauling platforms",
+        href: "/solutions/platforms/aggregate-hauling",
+      },
+    ],
   },
   {
     slug: "earned-wage-access",

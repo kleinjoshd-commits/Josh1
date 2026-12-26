@@ -65,6 +65,16 @@ export default function AnswerPage({ page }: { page: AnswerPageData }) {
               </Link>
             </p>
           ) : null}
+          {"moreLinks" in page && page.moreLinks
+            ? page.moreLinks.map((item) => (
+                <p className="p" key={item.href}>
+                  {item.lead}
+                  <Link className="quietLink" href={item.href}>
+                    {item.label}
+                  </Link>
+                </p>
+              ))
+            : null}
         </div>
       </section>
 
