@@ -35,6 +35,11 @@ const machineGuides = [
     body: "A machine needs a hardware identity and authority its owner sets to pay for its own charging.",
   },
   {
+    href: "/machines/site-operators",
+    title: "How can a charging pad, dock or pickup point get paid by visiting drones and robots?",
+    body: "A site operator can get paid when a visiting drone or robot connects, under the machine owner's signed rules.",
+  },
+  {
     href: "/machines/mfam",
     title: "What is MFAM?",
     body: "MFAM is the Machine Financial Authority Module by Modern Pay Engine: identity and authority for machines.",

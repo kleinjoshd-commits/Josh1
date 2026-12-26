@@ -55,6 +55,11 @@ export const pageSeo = {
     description:
       "A machine payments platform lets a machine pay within its owner's rules. Modern Pay Engine (MPE) builds one with MFAM. Patent pending, working today.",
   },
+  "/machines/site-operators": {
+    title: "Site Operators Paid by Visiting Drones and Robots | MPE",
+    description:
+      "How a charging pad, dock, or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules.",
+  },
   "/solutions": {
     title: "Solutions for platforms, fintechs, businesses and machines",
     description:
@@ -114,7 +119,7 @@ export const pageSeo = {
 /** Real lastmod for pages this release changes. Other URLs keep the build date. */
 export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/": "2026-12-11",
-  "/machines": "2026-12-11",
+  "/machines": "2026-12-26",
   "/machines/ships-and-satellites": "2026-12-11",
   "/machines/hardware-identity": "2026-12-11",
   "/machines/charging": "2026-12-11",
@@ -122,6 +127,7 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/machines/mfam": "2026-12-11",
   "/machines/mfam/status": "2026-12-11",
   "/machines/payments": "2026-12-11",
+  "/machines/site-operators": "2026-12-26",
   "/company": "2026-12-11",
   "/answers": "2026-12-11",
   "/answers/fleet-platform-payouts": "2026-12-26",
