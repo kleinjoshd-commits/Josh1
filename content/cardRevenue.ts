@@ -28,11 +28,8 @@ export const cardRevenueDisclaimer =
 export const cardRevenueStandardCopy =
   "Payouts can land in a branded wallet. Crews can then spend from that wallet on the branded card. The figures below follow only the assumptions you set.";
 
-export const cardRevenueEarlyPayCopy =
-  "The branded wallet and card can sit alongside an early pay program the platform already offers. The calculator is about card spend from the wallet, not about replacing early pay.";
-
 export const cardRevenueEarlyPayCallout =
-  "Keep your existing early pay. Add a second revenue stream on everyday spend (fuel, supplies, payroll spend), or use card revenue to cut cash-out fees and boost worker retention.";
+  "Keep your existing early pay. The branded wallet and card can sit alongside it and add card revenue on everyday spend such as fuel and supplies.";
 
 export const cardRevenueJsonLd = {
   "@context": "https://schema.org",

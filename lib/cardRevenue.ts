@@ -198,5 +198,5 @@ export function formatPct(value: number, fractionDigits = 0): string {
 }
 
 export function scenarioVolumePrefill(monthlyPayoutVolume: number, scenarioLabel: string): string {
-  return `${formatUsd(monthlyPayoutVolume, 0)}/mo (${scenarioLabel} scenario)`;
+  return `${formatUsd(monthlyPayoutVolume, 0)}/mo (${scenarioLabel} scenario, illustrative)`;
 }

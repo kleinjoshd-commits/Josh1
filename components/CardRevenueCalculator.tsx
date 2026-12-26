@@ -113,8 +113,8 @@ export default function CardRevenueCalculator() {
   const bps = revenueShareBps(inputs.revenueSharePct);
   const scenarioLabel =
     presetId === "custom"
-      ? "custom"
-      : (CARD_REVENUE_PRESETS.find((preset) => preset.id === presetId)?.label ?? "custom");
+      ? "Custom"
+      : (CARD_REVENUE_PRESETS.find((preset) => preset.id === presetId)?.label ?? "Custom");
 
   function applyInputs(next: CardRevenueInputs, nextPreset: CardRevenuePresetId) {
     setInputs(next);
@@ -318,7 +318,7 @@ export default function CardRevenueCalculator() {
           })}
         </form>
 
-        <aside className="calcPanel calcResults">
+        <aside className="calcPanel calcResults" aria-live="polite">
           <h2 className="calcPanelTitle">Illustrative estimate</h2>
           <p className="calcPanelNote">
             These outputs follow the assumptions on this page. They are not MPE results.
@@ -328,7 +328,7 @@ export default function CardRevenueCalculator() {
               <p className="calcCompareLabel">Payout volume leaving your platform every year</p>
               <p className="calcCompareValue tabular-nums">{formatUsd(result.annualPayoutVolume, 0)}</p>
               <p className="calcCompareSub">
-                Sent to external bank accounts today, where other banks capture card spend.
+                Often sent to external bank accounts, where card spend happens elsewhere.
               </p>
             </div>
             <div className="calcCompareGain">
