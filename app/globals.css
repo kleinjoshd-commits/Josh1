@@ -6193,3 +6193,228 @@ main.sitePage .glanceTitle {
     font-weight: 650;
   }
 }
+
+/* Card revenue calculator: light working surface, hairline borders, tabular figures. */
+.calcPage .calcBand {
+  background: #f7f6f3;
+  color: #14221c;
+}
+.calcPage .calcBand .hpWrap {
+  padding-top: 64px;
+  padding-bottom: 72px;
+}
+.calcHeading {
+  margin: 0;
+  max-width: 18em;
+  font-size: 36px;
+  line-height: 1.12;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  color: #14221c;
+}
+.calcHeadingLead {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(20, 34, 28, 0.78);
+}
+.calcShell { margin-top: 28px; }
+.calcIntro { margin-bottom: 22px; }
+.calcLead {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(20, 34, 28, 0.82);
+}
+.calcToggleRow { margin-top: 16px; }
+.calcToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #14221c;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 620;
+  cursor: pointer;
+}
+.calcToggleTrack {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 34, 28, 0.22);
+  background: #fff;
+}
+.calcToggleThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #14221c;
+}
+.calcToggleOn .calcToggleTrack {
+  background: #16a86c;
+  border-color: #16a86c;
+}
+.calcToggleOn .calcToggleThumb {
+  left: 21px;
+  background: #fff;
+}
+.calcLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+.calcPanel {
+  background: #fff;
+  border: 1px solid rgba(20, 34, 28, 0.12);
+  border-radius: 16px;
+  padding: 24px;
+}
+.calcResults { position: sticky; top: 88px; }
+.calcPanelTitle {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: #14221c;
+}
+.calcPanelNote,
+.calcHint,
+.calcMath,
+.calcDisclaimer {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(20, 34, 28, 0.68);
+}
+.calcField {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(20, 34, 28, 0.1);
+}
+.calcFieldHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.calcFieldHead label,
+.calcBpsRow label {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 620;
+  color: #14221c;
+}
+.calcNumberWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 118px;
+  padding: 6px 10px;
+  border: 1px solid rgba(20, 34, 28, 0.16);
+  border-radius: 10px;
+  background: #f7f6f3;
+  color: #14221c;
+  font-variant-numeric: tabular-nums;
+}
+.calcNumber {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.calcNumber:focus {
+  outline: none;
+}
+.calcNumberWrap:focus-within {
+  border-color: #16a86c;
+}
+.calcSlider {
+  display: block;
+  width: 100%;
+  margin: 14px 0 0;
+  accent-color: #16a86c;
+}
+.calcBpsRow { margin-top: 14px; }
+.calcBpsRow .calcNumberWrap { margin-top: 8px; }
+.calcResultGrid {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+}
+.calcResultGrid div {
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 34, 28, 0.1);
+}
+.calcResultGrid dt {
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(20, 34, 28, 0.68);
+}
+.calcResultGrid dd {
+  margin: 6px 0 0;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: #14221c;
+  font-variant-numeric: tabular-nums;
+}
+.calcResultPrimary dd { color: #0e7c50; }
+.calcDisclaimer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 34, 28, 0.1);
+}
+.calcRelated {
+  margin: 28px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.calcPage .quietLink { color: #16a86c; font-weight: 650; }
+.calcBreadcrumb {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(232, 240, 236, 0.72);
+}
+.calcBreadcrumb a { color: #9dcfb4; }
+.calcAttribution {
+  margin: 22px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(20, 34, 28, 0.82);
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .calcLayout { grid-template-columns: 1fr; }
+  .calcResults { position: static; }
+  .calcHeading { font-size: 30px; }
+}
+@media (max-width: 700px) {
+  .calcPage .calcBand .hpWrap { padding-top: 48px; padding-bottom: 56px; }
+  .calcPanel { padding: 18px; }
+  .calcFieldHead {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .calcNumberWrap { width: 100%; }
+  .calcResultGrid dd { font-size: 26px; }
+  .calcHeading { font-size: 28px; }
+}
