@@ -25,7 +25,7 @@ const COLUMNS = [
     heading: "Company",
     links: [
       { label: "Company", href: "/company" },
-      { label: "Request access", href: "/#kyc" },
+      { label: "Talk to us", href: "/#kyc" },
     ],
   },
 ];
@@ -36,7 +36,7 @@ export default function SiteFooter() {
       <div className="container">
         <div className="footerCols">
           <div className="footerBrand">
-            <div style={{ fontWeight: 700, color: "rgba(255,255,255,0.92)" }}>
+            <div style={{ fontWeight: 500, color: "rgba(255,255,255,0.92)" }}>
               {siteConfig.companyName}
             </div>
             <div style={{ marginTop: 6 }}>{siteConfig.domain}</div>

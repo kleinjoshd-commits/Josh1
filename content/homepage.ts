@@ -72,12 +72,12 @@ export const homepageCopy = {
     eyebrow: "Developers",
     heading: "Pay out, then listen for webhooks.",
     lede: "API docs and embeds come with access.",
-    cta: "Request access",
+    cta: "Talk to us",
   },
 
   closing: {
-    heading: "Request access.",
+    heading: "Talk to us.",
     lede: "Tell us what you pay out, issue, or check.",
-    cta: "Request access",
+    cta: "Talk to us",
   },
 } as const;

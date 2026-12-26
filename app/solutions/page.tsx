@@ -14,7 +14,7 @@ export default function SolutionsPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">SOLUTIONS</div>
+          <div className="ebTag">Solutions</div>
           <h1>Who it is for.</h1>
           <p className="ebSub">
             Four buyers. The same API. Pick the page that matches how you pay.

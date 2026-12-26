@@ -244,7 +244,7 @@ export const homeFaq = [
   whatIsMfam,
   {
     question: "How do we get started?",
-    answer: "Request access on modernpayengine.com. API docs and embeds come with access.",
+    answer: "Talk to us on modernpayengine.com. API docs and embeds come with access.",
   },
 ] as const satisfies readonly FaqEntry[];
 

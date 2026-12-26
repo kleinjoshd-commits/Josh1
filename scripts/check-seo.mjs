@@ -36,6 +36,7 @@ const PATHS = [
   "/machines/payments",
   "/solutions",
   "/solutions/platforms",
+  "/tools/card-revenue-calculator",
   "/solutions/fintechs",
   "/solutions/businesses",
   "/developers",
@@ -63,6 +64,7 @@ const FAQ_PATHS = new Set([
   "/machines/mfam/status",
   "/machines/payments",
   "/solutions/platforms",
+  "/tools/card-revenue-calculator",
   "/solutions/businesses",
   "/answers",
   "/answers/gig-and-delivery-payouts",
@@ -683,6 +685,16 @@ function checkPage(urlPath, html) {
     fail(`${urlPath} FAQ text is missing from raw HTML`);
   }
   const decoded = decodeAttr(html);
+  if (urlPath === "/tools/card-revenue-calculator") {
+    if (!types.includes("WebApplication")) fail(`${urlPath} JSON-LD missing WebApplication`);
+    if (!types.includes("BreadcrumbList")) fail(`${urlPath} JSON-LD missing BreadcrumbList`);
+    if (!decoded.includes("Every input on this calculator is an illustrative assumption you can change. The result is an illustrative estimate, not a quote, a forecast, or a statement of MPE revenue.")) {
+      fail(`${urlPath} missing the illustrative estimate disclaimer`);
+    }
+    if (!decoded.includes("Modern Pay Engine is MPE Solutions, Inc.")) {
+      fail(`${urlPath} missing the entity-clarity attribution line`);
+    }
+  }
   for (const [path, text] of VERBATIM) {
     if (urlPath === path && !decoded.includes(text)) fail(`${urlPath} missing required verbatim copy`);
   }
@@ -1067,6 +1079,9 @@ try {
   if (!llms.body.includes(`${ORIGIN}/machines/drone-charging`)) {
     fail("llms.txt missing /machines/drone-charging");
   }
+  if (!llms.body.includes(`${ORIGIN}/tools/card-revenue-calculator`)) {
+    fail("llms.txt missing /tools/card-revenue-calculator");
+  }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);
   if (llms.body.split(MFAM_DEFINITION).length - 1 !== 1) fail("llms.txt does not contain line 2 once");
@@ -1130,6 +1145,9 @@ try {
     ["/resources/execution-infrastructure", "/developers", ""],
     ["/resources/retired-guide", "/platform", ""],
     ["/solutions/workforce", "/solutions/platforms", ""],
+    ["/workforce", "/solutions/platforms", ""],
+    ["/send", "/platform", ""],
+    ["/faq", "/answers", ""],
     ["/solutions/balance", "/", ""],
     ["/future-commerce", "/", ""],
     ["/press", "/", ""],
@@ -1139,6 +1157,9 @@ try {
     ["/ABOUT/team", "/company", ""],
     ["/Resources/Retired-Guide", "/platform", ""],
     ["/SOLUTIONS/WORKFORCE", "/solutions/platforms", ""],
+    ["/WORKFORCE", "/solutions/platforms", ""],
+    ["/SEND", "/platform", ""],
+    ["/FAQ", "/answers", ""],
     ["/FUTURE-COMMERCE", "/", ""],
   ];
   for (const [from, pathname, search] of aliases) {

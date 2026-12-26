@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { KYC_VOLUME_PREFILL_EVENT } from "@/lib/kycPrefill";
 
 type KycResponse = {
   ok?: boolean;
@@ -24,12 +25,23 @@ export default function KycForm({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [interest, setInterest] = useState(INTERESTS[0]);
+  const volumeRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (typeof detail !== "string" || !volumeRef.current) return;
+      volumeRef.current.value = detail;
+    };
+    window.addEventListener(KYC_VOLUME_PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(KYC_VOLUME_PREFILL_EVENT, onPrefill);
+  }, []);
 
   if (submitted) {
     return (
       <section id="kyc" className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">TALK TO US</div>
+          <div className="ebTag">Get started</div>
           <div className="kycCard">
             <h3 style={{ marginTop: 0 }}>Received. A person will reply.</h3>
             <p style={{ opacity: 0.8, marginTop: 10 }}>
@@ -91,7 +103,7 @@ export default function KycForm({
     <section id="kyc" className="emeraldBand">
       <div className="ebWrap">
         <div className="kycCenter">
-        <div className="ebTag">TALK TO US</div>
+        <div className="ebTag">Get started</div>
         <div className="kycHead">
           <h2>{title}</h2>
           <p>{lede}</p>
@@ -154,6 +166,7 @@ export default function KycForm({
               className="kycInput"
             />
             <input
+              ref={volumeRef}
               name="monthlyPayoutVolume"
               placeholder="Estimated monthly volume (optional)"
               className="kycInput"

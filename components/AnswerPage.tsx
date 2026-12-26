@@ -19,7 +19,7 @@ export default function AnswerPage({ page }: { page: AnswerPageData }) {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">ANSWERS</div>
+          <div className="ebTag">Answers</div>
           <h1>{page.question}</h1>
           <p className="ebSub">{page.answer}</p>
         </div>

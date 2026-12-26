@@ -49,7 +49,7 @@ export const product = {
   developerSteps: [
     {
       title: "Get access",
-      body: "Request access. Keys, docs and embeds follow.",
+      body: "Talk to us. Keys, docs and embeds follow.",
     },
     {
       title: "Enroll and verify",

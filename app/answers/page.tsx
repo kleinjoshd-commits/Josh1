@@ -18,7 +18,7 @@ export default function AnswersPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">ANSWERS</div>
+          <div className="ebTag">Answers</div>
           <h1>Worker payout answers</h1>
           <p className="ebSub">{answerIndexIntro}</p>
         </div>

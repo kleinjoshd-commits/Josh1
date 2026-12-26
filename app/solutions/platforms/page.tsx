@@ -19,13 +19,13 @@ export default function PlatformsPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">PLATFORMS</div>
+          <div className="ebTag">Platforms</div>
           <h1>Pay your people, and earn from it.</h1>
           <p className="ebSub">
             Workforce, gig, fleet and logistics software. You embed MPE and keep your app.
           </p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
           </div>
         </div>
       </section>
@@ -39,6 +39,11 @@ export default function PlatformsPage() {
             </p>
             <p className="p">
               Your branded wallet and card for the people you pay. You can earn a share of their card spend. Launch without building your own payments stack. MPE never holds funds.
+            </p>
+            <p className="p">
+              <Link className="quietLink" href="/tools/card-revenue-calculator">
+                Branded card revenue calculator
+              </Link>
             </p>
             <h2 className="homeSectionTitle">Paying workers, drivers and crews</h2>
             <p className="p">{workerPayoutLine}</p>

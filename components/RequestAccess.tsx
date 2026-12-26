@@ -7,9 +7,9 @@ type Props = {
 };
 
 export default function RequestAccess({
-  title = "Request access.",
+  title = "Talk to us.",
   lede = "Tell us what you pay out, issue, or check.",
-  submitLabel = "Request access",
+  submitLabel = "Talk to us",
 }: Props) {
   return <KycForm title={title} lede={lede} submitLabel={submitLabel} />;
 }

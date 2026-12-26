@@ -14,13 +14,13 @@ export default function DevelopersPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">DEVELOPERS</div>
+          <div className="ebTag">Developers</div>
           <h1>Integrate in four steps.</h1>
           <p className="ebSub">
             API docs and embeds come with access.
           </p>
           <div className="btnRow">
-            <a className="btnPrimary" href="#kyc">Request access</a>
+            <a className="btnPrimary" href="#kyc">Talk to us</a>
           </div>
         </div>
       </section>
@@ -55,9 +55,9 @@ export default function DevelopersPage() {
       </section>
 
       <RequestAccess
-        title="Request access."
+        title="Talk to us."
         lede="API docs and embeds come with access."
-        submitLabel="Request access"
+        submitLabel="Talk to us"
       />
     </main>
   );
