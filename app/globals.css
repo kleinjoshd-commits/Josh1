@@ -6194,6 +6194,30 @@ main.sitePage .glanceTitle {
   }
 }
 
+.payrollCompareWrap {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin-bottom: 28px;
+}
+.payrollCompare {
+  min-width: 0;
+  table-layout: fixed;
+}
+.payrollCompare th,
+.payrollCompare td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+@media (max-width: 700px) {
+  .payrollCompare {
+    width: 100%;
+    min-width: 0;
+  }
+  .payrollCompare tr {
+    max-width: 100%;
+  }
+}
+
 /* Card revenue calculator: light working surface, hairline borders, tabular figures. */
 .calcPage .calcBand {
   background: #f7f6f3;

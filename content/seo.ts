@@ -88,6 +88,11 @@ export const pageSeo = {
     description:
       "For auto-transport dispatch platforms: carrier pay into a wallet and card that carry the platform's brand, alongside faster pay the platform already offers.",
   },
+  "/solutions/platforms/payroll-cards": {
+    title: "Branded Payroll Card and Wallet for Platforms | MPE",
+    description:
+      "A branded payroll card and wallet for platforms, designed to give workers a clearer alternative to legacy payroll cards that charge junk fees.",
+  },
   "/tools/card-revenue-calculator": {
     title: "Branded Card Revenue Calculator for Platforms | MPE",
     description:
@@ -141,8 +146,10 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/solutions/platforms/aggregate-hauling": "2026-12-26",
   "/solutions/platforms/construction-crews": "2026-12-26",
   "/solutions/platforms/auto-transport": "2026-12-26",
+  "/solutions/platforms/payroll-cards": "2026-12-26",
   "/tools/card-revenue-calculator": "2026-12-26",
   "/answers/branded-worker-wallet": "2026-12-26",
+  "/answers/worker-account-and-routing-number": "2026-12-26",
   "/llms.txt": "2026-12-26",
 };
 

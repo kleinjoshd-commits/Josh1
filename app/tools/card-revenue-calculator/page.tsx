@@ -75,6 +75,10 @@ export default function CardRevenueCalculatorPage() {
             <Link className="quietLink" href="/solutions/platforms/auto-transport">
               Auto-transport platforms
             </Link>
+            {" · "}
+            <Link className="quietLink" href="/solutions/platforms/payroll-cards">
+              Payroll card and wallet for platforms
+            </Link>
           </p>
         </div>
       </section>
