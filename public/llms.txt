@@ -23,6 +23,7 @@ MFAM status, what works today and what is designed to: https://modernpayengine.c
 Hardware identity for machine payments: https://modernpayengine.com/machines/hardware-identity
 How can an EV, robot or drone pay for charging? https://modernpayengine.com/machines/charging
 How can a drone pay for charging without a person approving it? https://modernpayengine.com/machines/drone-charging
+Site operators paid by visiting drones and robots: https://modernpayengine.com/machines/site-operators
 How are payments for physical autonomous machines different from AI agent payments? https://modernpayengine.com/answers/physical-machine-payments-vs-ai-agent-payments
 Company: https://modernpayengine.com/company
 

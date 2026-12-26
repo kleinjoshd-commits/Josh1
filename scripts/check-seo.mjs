@@ -34,6 +34,7 @@ const PATHS = [
   "/machines/mfam",
   "/machines/mfam/status",
   "/machines/payments",
+  "/machines/site-operators",
   "/solutions",
   "/solutions/platforms",
   "/solutions/platforms/aggregate-hauling",
@@ -58,6 +59,7 @@ const SERVICE_PATHS = new Set([
   "/solutions/platforms",
   "/solutions/platforms/aggregate-hauling",
   "/solutions/platforms/construction-crews",
+  "/machines/site-operators",
 ]);
 const FAQ_PATHS = new Set([
   "/",
@@ -70,6 +72,7 @@ const FAQ_PATHS = new Set([
   "/machines/mfam",
   "/machines/mfam/status",
   "/machines/payments",
+  "/machines/site-operators",
   "/solutions/platforms",
   "/solutions/platforms/aggregate-hauling",
   "/solutions/platforms/construction-crews",
@@ -461,6 +464,18 @@ function copyViolations(html) {
     ["NVIDIA logo or badge", /nvidia (?:logo|badge|mark)/i],
     ["runs on NVIDIA", /\bruns on nvidia\b/i],
     ["Isaac", /\bIsaac\b/i],
+    ["in production", /\bin production\b/i],
+    ["quantum-proof", /quantum-proof/i],
+    ["quantum-safe", /quantum-safe/i],
+    ["patented", /\bpatented\b/i],
+    ["settle", /\bsettle\b/i],
+    ["settles", /\bsettles\b/i],
+    ["fastest", /\bfastest\b/i],
+    ["best rail", /best rail/i],
+    ["best price", /best price/i],
+    ["coming soon", /coming soon/i],
+    ["sandbox", /\bsandbox\b/i],
+    ["Request access", /Request access/i],
   ];
   for (const [name, pattern] of checks) {
     const match = pattern.exec(html);
@@ -514,6 +529,23 @@ function copyViolations(html) {
     ["Velas", /\bVelas\b/i],
     ["ISS", /\bISS\b/],
     ["Slava", /\bSlava\b/i],
+    ["Arrive AI", /Arrive AI/i],
+    ["Satlyt", /Satlyt/i],
+    ["FVC", /\bFVC\b/i],
+    ["FVCbank", /FVCbank/i],
+    ["OatFi", /OatFi/i],
+    ["Papaya", /\bPapaya\b/i],
+    ["Nium", /\bNium\b/i],
+    ["Digit9", /Digit9/i],
+    ["Iron Sheepdog", /Iron Sheepdog/i],
+    ["SEALSQ", /SEALSQ/i],
+    ["GOMspace", /GOMspace/i],
+    ["Liquid Group", /Liquid Group/i],
+    ["Trayd", /\bTrayd\b/i],
+    ["Super Dispatch", /Super Dispatch/i],
+    ["DMG", /\bDMG\b/],
+    ["Cleantiful", /Cleantiful/i],
+    ["Raspberry Pi", /Raspberry Pi/i],
   ];
   for (const [name, pattern] of bannedNames) {
     const match = pattern.exec(html);
@@ -611,6 +643,179 @@ function expectedUrl(urlPath) {
   return urlPath === "/" ? ORIGIN : `${ORIGIN}${urlPath}`;
 }
 
+function graphNodes(blocks) {
+  const nodes = [];
+  for (const block of blocks) {
+    let data;
+    try {
+      data = JSON.parse(block);
+    } catch {
+      continue;
+    }
+    const list = Array.isArray(data) ? data : data["@graph"] ? data["@graph"] : [data];
+    for (const node of list) {
+      if (node && typeof node === "object") nodes.push(node);
+    }
+  }
+  return nodes;
+}
+
+function assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, description) {
+  const pageUrl = `${ORIGIN}${urlPath}`;
+  const expectedTitle = "Site Operators Paid by Visiting Drones and Robots | MPE";
+  const expectedDescription =
+    "How a charging pad, dock, or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules.";
+  const expectedH1 =
+    "How can a charging pad, dock or pickup point get paid by visiting drones and robots?";
+  const expectedFaq = [
+    {
+      question: expectedH1,
+      answer:
+        "MFAM is designed to let a visiting drone or robot pay the operator of a charging pad, dock, or pickup point when the machine connects, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today. Licensed partners execute every payment. MPE never takes custody of the money.",
+    },
+    {
+      question: "Who is behind this page?",
+      answer: "Modern Pay Engine publishes this page. Modern Pay Engine is MPE Solutions, Inc.",
+    },
+  ];
+
+  if (title !== expectedTitle) fail(`${urlPath} title ${title} != ${expectedTitle}`);
+  if (description !== expectedDescription) {
+    fail(`${urlPath} description ${description} != ${expectedDescription}`);
+  }
+
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
+    decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
+  );
+  if (h1s.length !== 1) fail(`${urlPath} has ${h1s.length} H1 elements`);
+  if (h1s[0] !== expectedH1) fail(`${urlPath} H1 ${h1s[0]} != ${expectedH1}`);
+
+  if (!types.includes("WebPage")) fail(`${urlPath} JSON-LD missing WebPage`);
+  if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
+  if (!types.includes("BreadcrumbList")) fail(`${urlPath} JSON-LD missing BreadcrumbList`);
+  if (!types.includes("FAQPage")) fail(`${urlPath} JSON-LD missing FAQPage`);
+
+  const nodes = graphNodes(blocks);
+  const webpage = nodes.find((node) => node["@id"] === `${pageUrl}#webpage`);
+  if (!webpage || webpage["@type"] !== "WebPage") fail(`${urlPath} JSON-LD missing WebPage #webpage`);
+  else {
+    if (webpage.name !== expectedH1) fail(`${urlPath} WebPage name mismatch`);
+    if (
+      webpage.description !==
+      "How a charging pad, dock, or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules. Modern Pay Engine is MPE Solutions, Inc."
+    ) {
+      fail(`${urlPath} WebPage description mismatch`);
+    }
+    if (webpage.isPartOf?.["@id"] !== `${ORIGIN}/#website`) fail(`${urlPath} WebPage isPartOf must be #website`);
+    if (webpage.publisher?.["@id"] !== `${ORIGIN}/#org`) fail(`${urlPath} WebPage publisher must be #org`);
+  }
+
+  const service = nodes.find((node) => node["@id"] === `${pageUrl}#service`);
+  if (!service || service["@type"] !== "Service") fail(`${urlPath} JSON-LD missing Service #service`);
+  else {
+    if (service.name !== "MFAM for site operators") fail(`${urlPath} Service name mismatch`);
+    if (service.serviceType !== "Machine identity and payment authority software") {
+      fail(`${urlPath} Service serviceType mismatch`);
+    }
+    if (service.audience?.audienceType !== "Operators of charging pads, docks, and automated pickup points") {
+      fail(`${urlPath} Service audienceType mismatch`);
+    }
+    if (
+      service.description !==
+      "MFAM, the Machine Financial Authority Module, is identity and authority for machines. It is designed to let a visiting machine pay a charging pad, dock, or pickup point within rules its owner sets, from the owner's own account. Patent pending, working today. Licensed partners execute every payment. MPE never takes custody of the money."
+    ) {
+      fail(`${urlPath} Service description mismatch`);
+    }
+    if (service.provider?.["@id"] !== `${ORIGIN}/#org`) fail(`${urlPath} Service provider must be #org`);
+  }
+
+  const crumbs = nodes.find((node) => node["@id"] === `${pageUrl}#breadcrumb`);
+  const crumbItems = Array.isArray(crumbs?.itemListElement) ? crumbs.itemListElement : [];
+  const expectedCrumbs = [
+    ["Home", `${ORIGIN}/`],
+    ["Machines", `${ORIGIN}/machines`],
+    ["Site operators", pageUrl],
+  ];
+  if (crumbItems.length !== expectedCrumbs.length) fail(`${urlPath} BreadcrumbList length mismatch`);
+  expectedCrumbs.forEach(([name, item], index) => {
+    const crumb = crumbItems[index];
+    if (!crumb || crumb.name !== name || crumb.item !== item) {
+      fail(`${urlPath} BreadcrumbList item ${index + 1} mismatch`);
+    }
+  });
+  if (!decoded.includes("Home") || !decoded.includes("Site operators")) {
+    fail(`${urlPath} missing the visible breadcrumb`);
+  }
+
+  const faq = nodes.find((node) => node["@id"] === `${pageUrl}#faq`);
+  if (!faq || faq["@type"] !== "FAQPage") fail(`${urlPath} JSON-LD missing FAQPage #faq`);
+  const schemaFaqPairs = schemaFaq(blocks);
+  if (JSON.stringify(schemaFaqPairs) !== JSON.stringify(expectedFaq)) {
+    fail(`${urlPath} FAQPage questions or answers mismatch`);
+  }
+
+  const requiredCopy = [
+    "Machine Financial Authority Module",
+    "Patent pending, working today.",
+    "MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
+    "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.",
+    "Modern Pay Engine is MPE Solutions, Inc.",
+    "MPE never takes custody of the money. Licensed partners execute every payment.",
+  ];
+  for (const line of requiredCopy) {
+    if (!decoded.includes(line)) fail(`${urlPath} missing required copy: ${line}`);
+  }
+  if (/\bProvisional\b/.test(decoded)) fail(`${urlPath} must not include Provisional`);
+
+  const requiredLinks = [
+    "/machines/drone-charging",
+    "/machines/charging",
+    "/machines/hardware-identity",
+    "/machines/mfam",
+    "/machines",
+    "/company",
+  ];
+  for (const href of requiredLinks) {
+    if (!decoded.includes(`href="${href}"`) && !decoded.includes(`href='${href}'`)) {
+      fail(`${urlPath} missing link ${href}`);
+    }
+  }
+  if (!/href=["']\/company["'][^>]*>\s*MPE Solutions, Inc\./.test(html) && !html.includes(">MPE Solutions, Inc.<")) {
+    fail(`${urlPath} must link MPE Solutions, Inc. to /company`);
+  }
+
+  const pageBanned = [
+    [/\blive\b/i, "live"],
+    [/\bin production\b/i, "in production"],
+    [/\bcertified\b/i, "certified"],
+    [/SOC\s*2 certified/i, "SOC 2 certified"],
+    [/quantum-proof/i, "quantum-proof"],
+    [/quantum-safe/i, "quantum-safe"],
+    [/\bpatented\b/i, "patented"],
+    [/\bsettle\b/i, "settle"],
+    [/\bsettles\b/i, "settles"],
+    [/\bprototype\b/i, "prototype"],
+    [/\bfastest\b/i, "fastest"],
+    [/best rail/i, "best rail"],
+    [/best price/i, "best price"],
+    [/coming soon/i, "coming soon"],
+    [/\brails\b/i, "rails"],
+    [/has flown/i, "has flown"],
+    [/\bsandbox\b/i, "sandbox"],
+    [/Request access/i, "Request access"],
+    [/\u2014/, "em dash"],
+    [/\u2013/, "en dash"],
+    [/Authorize, Sign, Route/, "Authorize, Sign, Route"],
+    [/\bP-256\b/, "P-256"],
+    [/\bML-DSA\b/, "ML-DSA"],
+    [/\bES256\b/, "ES256"],
+    [/\bTPM\b/, "TPM"],
+  ];
+  for (const [pattern, name] of pageBanned) {
+    if (pattern.test(decoded) || pattern.test(html)) fail(`${urlPath} banned wording: ${name}`);
+  }
+}
+
 function checkPage(urlPath, html) {
   const pageTitles = titles(html);
   if (pageTitles.length !== 1) fail(`${urlPath} has ${pageTitles.length} <title> elements`);
@@ -674,7 +879,7 @@ function checkPage(urlPath, html) {
   if (SERVICE_PATHS.has(urlPath)) {
     if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
   } else if (types.includes("Service")) {
-    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, /solutions/platforms/aggregate-hauling, and /solutions/platforms/construction-crews`);
+    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, /solutions/platforms/aggregate-hauling, /solutions/platforms/construction-crews, and /machines/site-operators`);
   }
   if (types.includes("Product") || types.includes("Offer")) {
     fail(`${urlPath} JSON-LD has Product or Offer without a merchant offer`);
@@ -768,6 +973,12 @@ function checkPage(urlPath, html) {
     if (/\bearned wage access\b/i.test(decoded) || /\bEWA\b/.test(decoded)) {
       fail(`${urlPath} must not call worker wallets earned wage access or EWA`);
     }
+  }
+  if (urlPath === "/machines/site-operators") {
+    assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, description);
+  }
+  if (urlPath === "/machines" && !decoded.includes("/machines/site-operators")) {
+    fail(`${urlPath} missing the site operators link`);
   }
   if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
     fail(`${urlPath} missing the aggregate hauling platforms link`);
@@ -1174,6 +1385,9 @@ try {
   if (!llms.body.includes(`${ORIGIN}/solutions/platforms/construction-crews`)) {
     fail("llms.txt missing /solutions/platforms/construction-crews");
   }
+  if (!llms.body.includes("Site operators paid by visiting drones and robots: https://modernpayengine.com/machines/site-operators")) {
+    fail("llms.txt missing /machines/site-operators");
+  }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);
   if (llms.body.split(MFAM_DEFINITION).length - 1 !== 1) fail("llms.txt does not contain line 2 once");
@@ -1214,6 +1428,35 @@ try {
     [/\bruns on nvidia\b/i, "runs on NVIDIA"],
     [/nvidia[^"'\s<>]*\.(?:png|svg|jpe?g|webp|gif|ico)/i, "NVIDIA image"],
     [/\bIsaac\b/i, "Isaac"],
+    [/Arrive AI/i, "Arrive AI"],
+    [/Satlyt/i, "Satlyt"],
+    [/\bFVC\b/i, "FVC"],
+    [/FVCbank/i, "FVCbank"],
+    [/OatFi/i, "OatFi"],
+    [/\bPapaya\b/i, "Papaya"],
+    [/\bNium\b/i, "Nium"],
+    [/Digit9/i, "Digit9"],
+    [/Iron Sheepdog/i, "Iron Sheepdog"],
+    [/SEALSQ/i, "SEALSQ"],
+    [/GOMspace/i, "GOMspace"],
+    [/Liquid Group/i, "Liquid Group"],
+    [/\bTrayd\b/i, "Trayd"],
+    [/Super Dispatch/i, "Super Dispatch"],
+    [/\bDMG\b/, "DMG"],
+    [/Cleantiful/i, "Cleantiful"],
+    [/Raspberry Pi/i, "Raspberry Pi"],
+    [/\bin production\b/i, "in production"],
+    [/quantum-proof/i, "quantum-proof"],
+    [/quantum-safe/i, "quantum-safe"],
+    [/\bpatented\b/i, "patented"],
+    [/\bsettle\b/i, "settle"],
+    [/\bsettles\b/i, "settles"],
+    [/\bfastest\b/i, "fastest"],
+    [/best rail/i, "best rail"],
+    [/best price/i, "best price"],
+    [/coming soon/i, "coming soon"],
+    [/\bsandbox\b/i, "sandbox"],
+    [/Request access/i, "Request access"],
   ];
   for (const [pattern, name] of llmsBanned) {
     if (name === "licensed") {
