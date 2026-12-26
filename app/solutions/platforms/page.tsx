@@ -55,6 +55,11 @@ export default function PlatformsPage() {
                 Branded wallet and card for construction crew platforms
               </Link>
             </p>
+            <p className="p">
+              <Link className="quietLink" href="/solutions/platforms/auto-transport">
+                Branded wallet and card for auto-transport dispatch platforms
+              </Link>
+            </p>
             <h2 className="homeSectionTitle">Paying workers, drivers and crews</h2>
             <p className="p">{workerPayoutLine}</p>
             <p className="p">
