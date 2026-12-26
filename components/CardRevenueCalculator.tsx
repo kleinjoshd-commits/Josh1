@@ -366,6 +366,9 @@ export default function CardRevenueCalculator() {
             {formatUsd(inputs.costSavedPerPayout, 2)} x 12.
           </p>
           <p className="calcDisclaimer">{cardRevenueDisclaimer}</p>
+          <p className="calcPartnerNote">
+            Card spend is only one layer. Platforms can also add other financial service options through our partner network, including early pay, working capital options, and worker account-and-routing capabilities, subject to program approval.
+          </p>
           <button type="button" className="btnPrimary calcModelBtn" onClick={modelThisScenario}>
             Model this with MPE
           </button>

@@ -23,7 +23,7 @@ export default function BusinessesPage() {
             For any employer or distributor that pays people and has no app. You get a ready-made app in your brand.
           </p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
           </div>
         </div>
       </section>

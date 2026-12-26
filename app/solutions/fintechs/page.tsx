@@ -19,7 +19,7 @@ export default function FintechsPage() {
             For fintechs and payment programs that run a provider today, or want to add another.
           </p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
           </div>
         </div>
       </section>

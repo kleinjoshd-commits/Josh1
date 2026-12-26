@@ -6432,6 +6432,12 @@ main.sitePage .glanceTitle {
   font-variant-numeric: tabular-nums;
   color: #ffffff;
 }
+.calcPartnerNote {
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(20, 34, 28, 0.78);
+}
 .calcModelBtn {
   display: inline-flex;
   margin-top: 16px;

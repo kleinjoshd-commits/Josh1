@@ -28,7 +28,7 @@ export default function PlatformPage() {
             Every allowed route is scored on success, speed and cost. The decision is signed before anything moves. {product.funds}
           </p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
           </div>
         </div>
       </section>

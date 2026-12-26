@@ -25,7 +25,7 @@ export default function PlatformsPage() {
             Workforce, gig, fleet and logistics software. You embed MPE and keep your app.
           </p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
           </div>
         </div>
       </section>

@@ -30,7 +30,7 @@ export default function CardRevenueCalculatorPage() {
             Adjust the assumptions below. Every figure is an illustrative estimate, not a quote, a forecast, or a statement of MPE revenue.
           </p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
             <Link className="btnSecondary" href="/solutions/platforms">Branded wallet and card for platforms</Link>
           </div>
         </div>

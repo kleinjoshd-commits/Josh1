@@ -22,7 +22,7 @@ export default function BuyerPage({ eyebrow, title, lede, job, integrate, gets }
           <h1>{title}</h1>
           <p className="ebSub">{lede}</p>
           <div className="btnRow">
-            <Link className="btnPrimary" href="#kyc">Request access</Link>
+            <Link className="btnPrimary" href="#kyc">Talk to us</Link>
           </div>
         </div>
       </section>

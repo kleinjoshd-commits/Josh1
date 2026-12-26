@@ -25,7 +25,7 @@ const COLUMNS = [
     heading: "Company",
     links: [
       { label: "Company", href: "/company" },
-      { label: "Request access", href: "/#kyc" },
+      { label: "Talk to us", href: "/#kyc" },
     ],
   },
 ];

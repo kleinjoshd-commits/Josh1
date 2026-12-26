@@ -41,7 +41,7 @@ export default function KycForm({
     return (
       <section id="kyc" className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">TALK TO US</div>
+          <div className="ebTag">GET STARTED</div>
           <div className="kycCard">
             <h3 style={{ marginTop: 0 }}>Received. A person will reply.</h3>
             <p style={{ opacity: 0.8, marginTop: 10 }}>
@@ -103,7 +103,7 @@ export default function KycForm({
     <section id="kyc" className="emeraldBand">
       <div className="ebWrap">
         <div className="kycCenter">
-        <div className="ebTag">TALK TO US</div>
+        <div className="ebTag">GET STARTED</div>
         <div className="kycHead">
           <h2>{title}</h2>
           <p>{lede}</p>

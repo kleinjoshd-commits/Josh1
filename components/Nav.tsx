@@ -50,7 +50,7 @@ export default function Nav() {
             </Link>
           ))}
           <Link className="btnPrimary" href="#kyc">
-            Request access
+            Talk to us
           </Link>
         </nav>
 
@@ -85,7 +85,7 @@ export default function Nav() {
               className="btnPrimary navMobileCta"
               onClick={closeAll}
             >
-              Request access
+              Talk to us
             </Link>
           </div>
         </div>
