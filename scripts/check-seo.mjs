@@ -36,6 +36,7 @@ const PATHS = [
   "/machines/payments",
   "/solutions",
   "/solutions/platforms",
+  "/solutions/platforms/aggregate-hauling",
   "/tools/card-revenue-calculator",
   "/solutions/fintechs",
   "/solutions/businesses",
@@ -51,7 +52,11 @@ const PATHS = [
   "/answers/physical-machine-payments-vs-ai-agent-payments",
 ];
 
-const SERVICE_PATHS = new Set(["/platform", "/solutions/platforms"]);
+const SERVICE_PATHS = new Set([
+  "/platform",
+  "/solutions/platforms",
+  "/solutions/platforms/aggregate-hauling",
+]);
 const FAQ_PATHS = new Set([
   "/",
   "/platform",
@@ -64,6 +69,7 @@ const FAQ_PATHS = new Set([
   "/machines/mfam/status",
   "/machines/payments",
   "/solutions/platforms",
+  "/solutions/platforms/aggregate-hauling",
   "/tools/card-revenue-calculator",
   "/solutions/businesses",
   "/answers",
@@ -664,7 +670,7 @@ function checkPage(urlPath, html) {
   if (SERVICE_PATHS.has(urlPath)) {
     if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
   } else if (types.includes("Service")) {
-    fail(`${urlPath} JSON-LD has Service outside /platform and /solutions/platforms`);
+    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, and /solutions/platforms/aggregate-hauling`);
   }
   if (types.includes("Product") || types.includes("Offer")) {
     fail(`${urlPath} JSON-LD has Product or Offer without a merchant offer`);
@@ -694,6 +700,41 @@ function checkPage(urlPath, html) {
     if (!decoded.includes("Modern Pay Engine is MPE Solutions, Inc.")) {
       fail(`${urlPath} missing the entity-clarity attribution line`);
     }
+    if (!decoded.includes("/solutions/platforms/aggregate-hauling")) {
+      fail(`${urlPath} missing the aggregate hauling platforms link`);
+    }
+  }
+  if (urlPath === "/solutions/platforms/aggregate-hauling") {
+    if (!types.includes("WebPage")) fail(`${urlPath} JSON-LD missing WebPage`);
+    if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
+    if (!types.includes("BreadcrumbList")) fail(`${urlPath} JSON-LD missing BreadcrumbList`);
+    if (!decoded.includes("Branded wallet and card for aggregate and dump-truck hauling platforms")) {
+      fail(`${urlPath} missing the required H1`);
+    }
+    if (!decoded.includes("Modern Pay Engine is MPE Solutions, Inc.")) {
+      fail(`${urlPath} missing the entity-clarity attribution line`);
+    }
+    if (!decoded.includes("MPE never takes custody of the money. Licensed partners execute every payment.")) {
+      fail(`${urlPath} missing the custody line`);
+    }
+    if (!decoded.includes("/answers/fleet-platform-payouts")) {
+      fail(`${urlPath} missing the fleet platform payouts link`);
+    }
+    if (!decoded.includes("/solutions/platforms")) {
+      fail(`${urlPath} missing the platforms link`);
+    }
+    if (!decoded.includes("/tools/card-revenue-calculator")) {
+      fail(`${urlPath} missing the card revenue calculator link`);
+    }
+    if (!decoded.includes("/answers/worker-account-and-routing-number")) {
+      fail(`${urlPath} missing the worker account and routing number link`);
+    }
+  }
+  if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
+    fail(`${urlPath} missing the aggregate hauling platforms link`);
+  }
+  if (urlPath === "/answers/fleet-platform-payouts" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
+    fail(`${urlPath} missing the aggregate hauling platforms link`);
   }
   for (const [path, text] of VERBATIM) {
     if (urlPath === path && !decoded.includes(text)) fail(`${urlPath} missing required verbatim copy`);
@@ -1081,6 +1122,9 @@ try {
   }
   if (!llms.body.includes(`${ORIGIN}/tools/card-revenue-calculator`)) {
     fail("llms.txt missing /tools/card-revenue-calculator");
+  }
+  if (!llms.body.includes(`${ORIGIN}/solutions/platforms/aggregate-hauling`)) {
+    fail("llms.txt missing /solutions/platforms/aggregate-hauling");
   }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);

@@ -68,6 +68,11 @@ export const pageSeo = {
     description:
       "Pay your people into your branded wallet and card. Each worker gets their own account and routing number. Launch without your own payments stack.",
   },
+  "/solutions/platforms/aggregate-hauling": {
+    title: "Branded Wallet and Card for Aggregate Hauling Platforms | MPE",
+    description:
+      "For aggregate, dump-truck, and bulk-haul platforms: pay per load or per ticket into a wallet and card that carry the platform's brand.",
+  },
   "/tools/card-revenue-calculator": {
     title: "Branded Card Revenue Calculator for Platforms | MPE",
     description:
@@ -114,9 +119,10 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/machines/payments": "2026-12-11",
   "/company": "2026-12-11",
   "/answers": "2026-12-11",
-  "/answers/fleet-platform-payouts": "2026-12-11",
+  "/answers/fleet-platform-payouts": "2026-12-26",
   "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-11",
   "/solutions/platforms": "2026-12-26",
+  "/solutions/platforms/aggregate-hauling": "2026-12-26",
   "/tools/card-revenue-calculator": "2026-12-26",
   "/llms.txt": "2026-12-26",
 };
