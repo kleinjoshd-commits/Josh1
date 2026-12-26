@@ -22,7 +22,7 @@ export default function PlatformPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">PLATFORM</div>
+          <div className="ebTag">Platform</div>
           <h1>One API. Authorize, route and sign.</h1>
           <p className="ebSub">
             Every allowed route is scored on success, speed and cost. The decision is signed before anything moves. {product.funds}

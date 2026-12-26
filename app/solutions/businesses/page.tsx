@@ -17,7 +17,7 @@ export default function BusinessesPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">BUSINESSES WITHOUT AN APP</div>
+          <div className="ebTag">Businesses without an app</div>
           <h1>Pay your people, let them spend, and earn from it.</h1>
           <p className="ebSub">
             For any employer or distributor that pays people and has no app. You get a ready-made app in your brand.

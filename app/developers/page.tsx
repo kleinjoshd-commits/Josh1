@@ -14,7 +14,7 @@ export default function DevelopersPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">DEVELOPERS</div>
+          <div className="ebTag">Developers</div>
           <h1>Integrate in four steps.</h1>
           <p className="ebSub">
             API docs and embeds come with access.

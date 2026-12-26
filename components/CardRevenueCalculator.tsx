@@ -86,7 +86,21 @@ const FIELDS: FieldConfig[] = [
 ];
 
 function formatFieldValue(value: number, fractionDigits: number): string {
-  return fractionDigits > 0 ? value.toFixed(fractionDigits) : String(Math.round(value));
+  return new Intl.NumberFormat("en-US", {
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  }).format(value);
+}
+
+function FieldLabel({ label }: { label: string }) {
+  const marker = " (illustrative)";
+  if (!label.endsWith(marker)) return <>{label}</>;
+  return (
+    <>
+      {label.slice(0, -marker.length)}{" "}
+      <span className="calcIllustrative">(illustrative)</span>
+    </>
+  );
 }
 
 function draftsFromInputs(inputs: CardRevenueInputs): Record<FieldKey, string> {
@@ -251,13 +265,13 @@ export default function CardRevenueCalculator() {
             return (
               <div className="calcField" key={field.key}>
                 <div className="calcFieldHead">
-                  <label htmlFor={inputId}>{field.label}</label>
+                  <label htmlFor={inputId}><FieldLabel label={field.label} /></label>
                   <div className="calcNumberWrap">
                     {field.prefix ? <span aria-hidden="true">{field.prefix}</span> : null}
                     <input
                       id={inputId}
                       className="calcNumber tabular-nums"
-                      inputMode="decimal"
+                      inputMode={field.fractionDigits > 0 ? "decimal" : "numeric"}
                       value={drafts[field.key]}
                       onChange={(event) =>
                         setDrafts((current) => ({ ...current, [field.key]: event.target.value }))
@@ -359,11 +373,11 @@ export default function CardRevenueCalculator() {
             </div>
           </dl>
           <p className="calcMath tabular-nums">
-            {formatCount(inputs.crews)} crews x {formatUsd(inputs.monthlyPayout, 0)} x{" "}
-            {formatPct(inputs.walletSharePct)} wallet x {formatPct(inputs.cardSharePct)} card x{" "}
-            {formatPct(inputs.revenueSharePct, 2)} share. Offset: {formatCount(inputs.crews)} x{" "}
-            {formatPct(inputs.walletSharePct)} x {formatCount(inputs.payoutsPerMonth)} x{" "}
-            {formatUsd(inputs.costSavedPerPayout, 2)} x 12.
+            {formatCount(inputs.crews)} crews × {formatUsd(inputs.monthlyPayout, 0)} ×{" "}
+            {formatPct(inputs.walletSharePct)} wallet × {formatPct(inputs.cardSharePct)} card ×{" "}
+            {formatPct(inputs.revenueSharePct, 2)} share. Offset: {formatCount(inputs.crews)} ×{" "}
+            {formatPct(inputs.walletSharePct)} × {formatCount(inputs.payoutsPerMonth)} ×{" "}
+            {formatUsd(inputs.costSavedPerPayout, 2)} × 12.
           </p>
           <p className="calcDisclaimer">{cardRevenueDisclaimer}</p>
           <p className="calcPartnerNote">

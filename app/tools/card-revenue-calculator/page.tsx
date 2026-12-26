@@ -24,7 +24,7 @@ export default function CardRevenueCalculatorPage() {
             <span aria-hidden="true"> &gt; </span>
             <span>Card revenue calculator</span>
           </nav>
-          <div className="ebTag">TOOLS</div>
+          <div className="ebTag">Tools</div>
           <h1>What could your platform earn when crews spend from a branded wallet?</h1>
           <p className="ebSub">
             Adjust the assumptions below. Every figure is an illustrative estimate, not a quote, a forecast, or a statement of MPE revenue.

@@ -128,7 +128,7 @@ export default function PhysicalMachinePaymentsPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">ANSWERS</div>
+          <div className="ebTag">Answers</div>
           <h1>How are payments for physical autonomous machines different from AI agent payments?</h1>
           <p className="ebSub">{intro}</p>
         </div>

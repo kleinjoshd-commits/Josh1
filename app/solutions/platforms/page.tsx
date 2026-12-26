@@ -19,7 +19,7 @@ export default function PlatformsPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">PLATFORMS</div>
+          <div className="ebTag">Platforms</div>
           <h1>Pay your people, and earn from it.</h1>
           <p className="ebSub">
             Workforce, gig, fleet and logistics software. You embed MPE and keep your app.

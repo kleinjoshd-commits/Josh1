@@ -13,7 +13,7 @@ export default function FintechsPage() {
 
       <section className="emeraldBand">
         <div className="ebWrap">
-          <div className="ebTag">FINTECHS</div>
+          <div className="ebTag">Fintechs</div>
           <h1>Run more than one provider from one API.</h1>
           <p className="ebSub">
             For fintechs and payment programs that run a provider today, or want to add another.
