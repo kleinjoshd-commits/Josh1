@@ -6221,6 +6221,32 @@ main.sitePage .glanceTitle {
 }
 .calcShell { margin-top: 28px; }
 .calcIntro { margin-bottom: 22px; }
+.calcPresetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.calcPreset {
+  border: 1px solid rgba(20, 34, 28, 0.16);
+  background: #fff;
+  color: #14221c;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.calcPresetOn {
+  background: #14221c;
+  border-color: #14221c;
+  color: #f7f6f3;
+}
+.calcPresetCustom {
+  cursor: default;
+  background: #eef3f0;
+}
 .calcLead {
   margin: 0;
   max-width: 68ch;
@@ -6266,6 +6292,16 @@ main.sitePage .glanceTitle {
 .calcToggleOn .calcToggleThumb {
   left: 21px;
   background: #fff;
+}
+.calcEarlyPayCallout {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(22, 168, 108, 0.35);
+  border-radius: 12px;
+  background: #eef7f2;
+  color: #14221c;
+  font-size: 15px;
+  line-height: 1.55;
 }
 .calcLayout {
   display: grid;
@@ -6353,6 +6389,50 @@ main.sitePage .glanceTitle {
 }
 .calcBpsRow { margin-top: 14px; }
 .calcBpsRow .calcNumberWrap { margin-top: 8px; }
+.calcCompare {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+.calcCompareLeak,
+.calcCompareGain {
+  border-radius: 12px;
+  padding: 16px;
+}
+.calcCompareLeak {
+  background: #14221c;
+  color: #f7f6f3;
+}
+.calcCompareGain {
+  background: #0e7c50;
+  color: #f7f6f3;
+}
+.calcCompareLabel,
+.calcCompareSub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.calcCompareLeak .calcCompareLabel,
+.calcCompareLeak .calcCompareSub,
+.calcCompareGain .calcCompareLabel,
+.calcCompareGain .calcCompareSub {
+  color: rgba(247, 246, 243, 0.82);
+}
+.calcCompareValue {
+  margin: 8px 0;
+  font-size: 28px;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.calcModelBtn {
+  display: inline-flex;
+  margin-top: 16px;
+  border: 0;
+  cursor: pointer;
+}
 .calcResultGrid {
   display: grid;
   gap: 14px;
@@ -6400,6 +6480,10 @@ main.sitePage .glanceTitle {
   font-size: 15px;
   line-height: 1.6;
   color: rgba(20, 34, 28, 0.82);
+}
+#kyc .kycInput,
+#kyc .kycInput:focus {
+  color: #0b1b14;
 }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) {

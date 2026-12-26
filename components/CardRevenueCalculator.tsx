@@ -2,21 +2,27 @@
 
 import { useId, useMemo, useState } from "react";
 import {
+  CARD_REVENUE_DEFAULT_PRESET,
   CARD_REVENUE_DEFAULTS,
   CARD_REVENUE_LIMITS,
+  CARD_REVENUE_PRESETS,
   computeCardRevenue,
   formatCount,
   formatPct,
   formatUsd,
+  inputsForPreset,
   normalizeInputs,
   revenueShareBps,
+  scenarioVolumePrefill,
   type CardRevenueInputs,
+  type CardRevenuePresetId,
 } from "@/lib/cardRevenue";
 import {
   cardRevenueDisclaimer,
-  cardRevenueEarlyPayCopy,
+  cardRevenueEarlyPayCallout,
   cardRevenueStandardCopy,
 } from "@/content/cardRevenue";
+import { prefillKycMonthlyVolume } from "@/lib/kycPrefill";
 
 type FieldKey = keyof CardRevenueInputs;
 
@@ -60,8 +66,21 @@ const FIELDS: FieldConfig[] = [
   {
     key: "revenueSharePct",
     label: "Illustrative net card revenue share",
-    hint: "Fully adjustable. This is not a guaranteed rate, a published price, or an MPE offer.",
+    hint: "Illustrative net platform share of card spend. Varies by card mix and program. Not a guaranteed rate, published price, or MPE offer.",
     suffix: "%",
+    fractionDigits: 2,
+  },
+  {
+    key: "payoutsPerMonth",
+    label: "Payouts per contractor per month (illustrative)",
+    hint: "Sample starting assumption for how often a contractor is paid.",
+    fractionDigits: 0,
+  },
+  {
+    key: "costSavedPerPayout",
+    label: "Estimated external payout cost saved per wallet payout (illustrative)",
+    hint: "Set to $0.00 to exclude payout cost offset.",
+    prefix: "$",
     fractionDigits: 2,
   },
 ];
@@ -70,67 +89,137 @@ function formatFieldValue(value: number, fractionDigits: number): string {
   return fractionDigits > 0 ? value.toFixed(fractionDigits) : String(Math.round(value));
 }
 
+function draftsFromInputs(inputs: CardRevenueInputs): Record<FieldKey, string> {
+  return {
+    crews: formatFieldValue(inputs.crews, 0),
+    monthlyPayout: formatFieldValue(inputs.monthlyPayout, 0),
+    walletSharePct: formatFieldValue(inputs.walletSharePct, 0),
+    cardSharePct: formatFieldValue(inputs.cardSharePct, 0),
+    revenueSharePct: formatFieldValue(inputs.revenueSharePct, 2),
+    payoutsPerMonth: formatFieldValue(inputs.payoutsPerMonth, 0),
+    costSavedPerPayout: formatFieldValue(inputs.costSavedPerPayout, 2),
+  };
+}
+
 export default function CardRevenueCalculator() {
   const formId = useId();
   const [inputs, setInputs] = useState<CardRevenueInputs>(CARD_REVENUE_DEFAULTS);
-  const [drafts, setDrafts] = useState<Record<FieldKey, string>>({
-    crews: formatFieldValue(CARD_REVENUE_DEFAULTS.crews, 0),
-    monthlyPayout: formatFieldValue(CARD_REVENUE_DEFAULTS.monthlyPayout, 0),
-    walletSharePct: formatFieldValue(CARD_REVENUE_DEFAULTS.walletSharePct, 0),
-    cardSharePct: formatFieldValue(CARD_REVENUE_DEFAULTS.cardSharePct, 0),
-    revenueSharePct: formatFieldValue(CARD_REVENUE_DEFAULTS.revenueSharePct, 2),
-  });
+  const [drafts, setDrafts] = useState<Record<FieldKey, string>>(draftsFromInputs(CARD_REVENUE_DEFAULTS));
   const [bpsDraft, setBpsDraft] = useState(String(revenueShareBps(CARD_REVENUE_DEFAULTS.revenueSharePct)));
+  const [presetId, setPresetId] = useState<CardRevenuePresetId>(CARD_REVENUE_DEFAULT_PRESET.id);
   const [earlyPay, setEarlyPay] = useState(false);
 
   const result = useMemo(() => computeCardRevenue(inputs), [inputs]);
   const bps = revenueShareBps(inputs.revenueSharePct);
+  const scenarioLabel =
+    presetId === "custom"
+      ? "custom"
+      : (CARD_REVENUE_PRESETS.find((preset) => preset.id === presetId)?.label ?? "custom");
 
-  function commitField(key: FieldKey, raw: string, fractionDigits: number) {
-    const parsed = Number(raw.replace(/,/g, ""));
-    const nextValue = Number.isFinite(parsed) ? parsed : inputs[key];
-    const next = normalizeInputs({ ...inputs, [key]: nextValue });
+  function applyInputs(next: CardRevenueInputs, nextPreset: CardRevenuePresetId) {
     setInputs(next);
-    setDrafts((current) => ({
-      ...current,
-      [key]: formatFieldValue(next[key], fractionDigits),
-    }));
-    if (key === "revenueSharePct") {
-      setBpsDraft(String(revenueShareBps(next.revenueSharePct)));
-    }
+    setDrafts(draftsFromInputs(next));
+    setBpsDraft(String(revenueShareBps(next.revenueSharePct)));
+    setPresetId(nextPreset);
   }
 
-  function updateFromSlider(key: FieldKey, raw: string, fractionDigits: number) {
+  function applyPreset(id: Exclude<CardRevenuePresetId, "custom">) {
+    const preset = CARD_REVENUE_PRESETS.find((item) => item.id === id);
+    if (!preset) return;
+    applyInputs(inputsForPreset(preset), preset.id);
+  }
+
+  function markCustom(next: CardRevenueInputs) {
+    applyInputs(next, "custom");
+  }
+
+  function commitField(key: FieldKey, raw: string, fractionDigits: number) {
+    const trimmed = raw.trim();
+    if (trimmed === "") {
+      setDrafts((current) => ({
+        ...current,
+        [key]: formatFieldValue(inputs[key], fractionDigits),
+      }));
+      return;
+    }
+    const parsed = Number(trimmed.replace(/,/g, ""));
+    if (!Number.isFinite(parsed)) {
+      setDrafts((current) => ({
+        ...current,
+        [key]: formatFieldValue(inputs[key], fractionDigits),
+      }));
+      return;
+    }
+    const next = normalizeInputs({ ...inputs, [key]: parsed });
+    if (next[key] === inputs[key]) {
+      setDrafts((current) => ({
+        ...current,
+        [key]: formatFieldValue(next[key], fractionDigits),
+      }));
+      if (key === "revenueSharePct") {
+        setBpsDraft(String(revenueShareBps(next.revenueSharePct)));
+      }
+      return;
+    }
+    markCustom(next);
+  }
+
+  function updateFromSlider(key: FieldKey, raw: string) {
     const parsed = Number(raw);
     const next = normalizeInputs({ ...inputs, [key]: parsed });
-    setInputs(next);
-    setDrafts((current) => ({
-      ...current,
-      [key]: formatFieldValue(next[key], fractionDigits),
-    }));
-    if (key === "revenueSharePct") {
-      setBpsDraft(String(revenueShareBps(next.revenueSharePct)));
-    }
+    markCustom(next);
   }
 
   function commitBps(raw: string) {
-    const parsed = Number(raw.replace(/,/g, ""));
-    const pct = Number.isFinite(parsed) ? parsed / 100 : inputs.revenueSharePct;
-    const next = normalizeInputs({ ...inputs, revenueSharePct: pct });
-    setInputs(next);
-    setDrafts((current) => ({
-      ...current,
-      revenueSharePct: formatFieldValue(next.revenueSharePct, 2),
-    }));
-    setBpsDraft(String(revenueShareBps(next.revenueSharePct)));
+    const trimmed = raw.trim();
+    if (trimmed === "") {
+      setBpsDraft(String(revenueShareBps(inputs.revenueSharePct)));
+      return;
+    }
+    const parsed = Number(trimmed.replace(/,/g, ""));
+    if (!Number.isFinite(parsed)) {
+      setBpsDraft(String(revenueShareBps(inputs.revenueSharePct)));
+      return;
+    }
+    const next = normalizeInputs({ ...inputs, revenueSharePct: parsed / 100 });
+    if (next.revenueSharePct === inputs.revenueSharePct) {
+      setBpsDraft(String(revenueShareBps(next.revenueSharePct)));
+      setDrafts((current) => ({
+        ...current,
+        revenueSharePct: formatFieldValue(next.revenueSharePct, 2),
+      }));
+      return;
+    }
+    markCustom(next);
+  }
+
+  function modelThisScenario() {
+    prefillKycMonthlyVolume(scenarioVolumePrefill(result.monthlyPayoutVolume, scenarioLabel));
+    document.getElementById("kyc")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
     <div className="calcShell">
       <div className="calcIntro">
-        <p className="calcLead">
-          {earlyPay ? cardRevenueEarlyPayCopy : cardRevenueStandardCopy}
-        </p>
+        <div className="calcPresetRow" role="group" aria-label="Vertical presets">
+          {CARD_REVENUE_PRESETS.map((preset) => (
+            <button
+              key={preset.id}
+              type="button"
+              className={`calcPreset${presetId === preset.id ? " calcPresetOn" : ""}`}
+              aria-pressed={presetId === preset.id}
+              onClick={() => applyPreset(preset.id)}
+            >
+              {preset.label}
+            </button>
+          ))}
+          {presetId === "custom" ? (
+            <span className="calcPreset calcPresetCustom" aria-current="true">
+              Custom
+            </span>
+          ) : null}
+        </div>
+        {earlyPay ? null : <p className="calcLead">{cardRevenueStandardCopy}</p>}
         <div className="calcToggleRow">
           <button
             type="button"
@@ -145,6 +234,7 @@ export default function CardRevenueCalculator() {
             <span>We already offer early pay</span>
           </button>
         </div>
+        {earlyPay ? <p className="calcEarlyPayCallout">{cardRevenueEarlyPayCallout}</p> : null}
       </div>
 
       <div className="calcLayout">
@@ -195,7 +285,7 @@ export default function CardRevenueCalculator() {
                   aria-valuemin={limits.min}
                   aria-valuemax={limits.max}
                   aria-valuenow={inputs[field.key]}
-                  onChange={(event) => updateFromSlider(field.key, event.target.value, field.fractionDigits)}
+                  onChange={(event) => updateFromSlider(field.key, event.target.value)}
                 />
                 <p className="calcHint">{field.hint}</p>
                 {field.key === "revenueSharePct" ? (
@@ -228,19 +318,36 @@ export default function CardRevenueCalculator() {
           })}
         </form>
 
-        <aside className="calcPanel calcResults" aria-live="polite">
+        <aside className="calcPanel calcResults">
           <h2 className="calcPanelTitle">Illustrative estimate</h2>
           <p className="calcPanelNote">
             These outputs follow the assumptions on this page. They are not MPE results.
           </p>
-          <dl className="calcResultGrid">
-            <div className="calcResultPrimary">
-              <dt>Illustrative monthly card revenue</dt>
-              <dd className="tabular-nums">{formatUsd(result.monthlyRevenue, 2)}</dd>
+          <div className="calcCompare">
+            <div className="calcCompareLeak">
+              <p className="calcCompareLabel">Payout volume leaving your platform every year</p>
+              <p className="calcCompareValue tabular-nums">{formatUsd(result.annualPayoutVolume, 0)}</p>
+              <p className="calcCompareSub">
+                Sent to external bank accounts today, where other banks capture card spend.
+              </p>
             </div>
-            <div className="calcResultPrimary">
-              <dt>Illustrative annual card revenue to the platform</dt>
-              <dd className="tabular-nums">{formatUsd(result.annualRevenue, 2)}</dd>
+            <div className="calcCompareGain">
+              <p className="calcCompareLabel">Illustrative annual value recaptured</p>
+              <p className="calcCompareValue tabular-nums">{formatUsd(result.annualImpact, 0)}/yr</p>
+              <p className="calcCompareSub tabular-nums">
+                {formatUsd(result.monthlyImpact, 0)}/mo · ~
+                {formatUsd(result.annualImpactPerContractor, 0)} per active contractor/yr
+              </p>
+            </div>
+          </div>
+          <dl className="calcResultGrid">
+            <div>
+              <dt>Illustrative annual card spend revenue</dt>
+              <dd className="tabular-nums">{formatUsd(result.annualRevenue, 0)}</dd>
+            </div>
+            <div>
+              <dt>Illustrative annual payout cost offset</dt>
+              <dd className="tabular-nums">{formatUsd(result.annualPayoutCostOffset, 0)}</dd>
             </div>
             <div>
               <dt>Annual wallet volume</dt>
@@ -254,9 +361,14 @@ export default function CardRevenueCalculator() {
           <p className="calcMath tabular-nums">
             {formatCount(inputs.crews)} crews x {formatUsd(inputs.monthlyPayout, 0)} x{" "}
             {formatPct(inputs.walletSharePct)} wallet x {formatPct(inputs.cardSharePct)} card x{" "}
-            {formatPct(inputs.revenueSharePct, 2)} share.
+            {formatPct(inputs.revenueSharePct, 2)} share. Offset: {formatCount(inputs.crews)} x{" "}
+            {formatPct(inputs.walletSharePct)} x {formatCount(inputs.payoutsPerMonth)} x{" "}
+            {formatUsd(inputs.costSavedPerPayout, 2)} x 12.
           </p>
           <p className="calcDisclaimer">{cardRevenueDisclaimer}</p>
+          <button type="button" className="btnPrimary calcModelBtn" onClick={modelThisScenario}>
+            Model this with MPE
+          </button>
         </aside>
       </div>
     </div>

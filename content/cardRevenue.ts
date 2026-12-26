@@ -31,6 +31,9 @@ export const cardRevenueStandardCopy =
 export const cardRevenueEarlyPayCopy =
   "The branded wallet and card can sit alongside an early pay program the platform already offers. The calculator is about card spend from the wallet, not about replacing early pay.";
 
+export const cardRevenueEarlyPayCallout =
+  "Keep your existing early pay. Add a second revenue stream on everyday spend (fuel, supplies, payroll spend), or use card revenue to cut cash-out fees and boost worker retention.";
+
 export const cardRevenueJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
