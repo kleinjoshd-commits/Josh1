@@ -37,6 +37,7 @@ const PATHS = [
   "/solutions",
   "/solutions/platforms",
   "/solutions/platforms/aggregate-hauling",
+  "/solutions/platforms/construction-crews",
   "/tools/card-revenue-calculator",
   "/solutions/fintechs",
   "/solutions/businesses",
@@ -56,6 +57,7 @@ const SERVICE_PATHS = new Set([
   "/platform",
   "/solutions/platforms",
   "/solutions/platforms/aggregate-hauling",
+  "/solutions/platforms/construction-crews",
 ]);
 const FAQ_PATHS = new Set([
   "/",
@@ -70,6 +72,7 @@ const FAQ_PATHS = new Set([
   "/machines/payments",
   "/solutions/platforms",
   "/solutions/platforms/aggregate-hauling",
+  "/solutions/platforms/construction-crews",
   "/tools/card-revenue-calculator",
   "/solutions/businesses",
   "/answers",
@@ -85,6 +88,7 @@ const FAQ_PATHS = new Set([
 const LONG_META_OK = new Set([
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
+  "/solutions/platforms/construction-crews",
 ]);
 const VERBATIM = [
   [
@@ -670,7 +674,7 @@ function checkPage(urlPath, html) {
   if (SERVICE_PATHS.has(urlPath)) {
     if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
   } else if (types.includes("Service")) {
-    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, and /solutions/platforms/aggregate-hauling`);
+    fail(`${urlPath} JSON-LD has Service outside /platform, /solutions/platforms, /solutions/platforms/aggregate-hauling, and /solutions/platforms/construction-crews`);
   }
   if (types.includes("Product") || types.includes("Offer")) {
     fail(`${urlPath} JSON-LD has Product or Offer without a merchant offer`);
@@ -703,6 +707,9 @@ function checkPage(urlPath, html) {
     if (!decoded.includes("/solutions/platforms/aggregate-hauling")) {
       fail(`${urlPath} missing the aggregate hauling platforms link`);
     }
+    if (!decoded.includes("/solutions/platforms/construction-crews")) {
+      fail(`${urlPath} missing the construction crew platforms link`);
+    }
   }
   if (urlPath === "/solutions/platforms/aggregate-hauling") {
     if (!types.includes("WebPage")) fail(`${urlPath} JSON-LD missing WebPage`);
@@ -730,11 +737,49 @@ function checkPage(urlPath, html) {
       fail(`${urlPath} missing the worker account and routing number link`);
     }
   }
+  if (urlPath === "/solutions/platforms/construction-crews") {
+    if (!types.includes("WebPage")) fail(`${urlPath} JSON-LD missing WebPage`);
+    if (!types.includes("Service")) fail(`${urlPath} JSON-LD missing Service`);
+    if (!types.includes("BreadcrumbList")) fail(`${urlPath} JSON-LD missing BreadcrumbList`);
+    if (!decoded.includes("Branded wallet and card for construction payroll and crew platforms")) {
+      fail(`${urlPath} missing the required H1`);
+    }
+    if (!decoded.includes("Modern Pay Engine is MPE Solutions, Inc.")) {
+      fail(`${urlPath} missing the entity-clarity attribution line`);
+    }
+    if (!decoded.includes("MPE never takes custody of the money. Licensed partners execute every payment.")) {
+      fail(`${urlPath} missing the custody line`);
+    }
+    if (!decoded.includes("For W-2 crews, the wallet is opt-in and direct deposit stays the default.")) {
+      fail(`${urlPath} missing the W-2 opt-in line`);
+    }
+    if (!decoded.includes("/answers/branded-worker-wallet")) {
+      fail(`${urlPath} missing the branded worker wallet link`);
+    }
+    if (!decoded.includes("/solutions/platforms")) {
+      fail(`${urlPath} missing the platforms link`);
+    }
+    if (!decoded.includes("/tools/card-revenue-calculator")) {
+      fail(`${urlPath} missing the card revenue calculator link`);
+    }
+    if (!decoded.includes("/answers/worker-account-and-routing-number")) {
+      fail(`${urlPath} missing the worker account and routing number link`);
+    }
+    if (/\bearned wage access\b/i.test(decoded) || /\bEWA\b/.test(decoded)) {
+      fail(`${urlPath} must not call worker wallets earned wage access or EWA`);
+    }
+  }
   if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
     fail(`${urlPath} missing the aggregate hauling platforms link`);
   }
+  if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/construction-crews")) {
+    fail(`${urlPath} missing the construction crew platforms link`);
+  }
   if (urlPath === "/answers/fleet-platform-payouts" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
     fail(`${urlPath} missing the aggregate hauling platforms link`);
+  }
+  if (urlPath === "/answers/branded-worker-wallet" && !decoded.includes("/solutions/platforms/construction-crews")) {
+    fail(`${urlPath} missing the construction crew platforms link`);
   }
   for (const [path, text] of VERBATIM) {
     if (urlPath === path && !decoded.includes(text)) fail(`${urlPath} missing required verbatim copy`);
@@ -1125,6 +1170,9 @@ try {
   }
   if (!llms.body.includes(`${ORIGIN}/solutions/platforms/aggregate-hauling`)) {
     fail("llms.txt missing /solutions/platforms/aggregate-hauling");
+  }
+  if (!llms.body.includes(`${ORIGIN}/solutions/platforms/construction-crews`)) {
+    fail("llms.txt missing /solutions/platforms/construction-crews");
   }
   const llmsDroneToday = phraseCount(llms.body);
   if (llmsDroneToday !== 1) fail(`llms.txt says "${DRONE_TODAY}" ${llmsDroneToday} times`);

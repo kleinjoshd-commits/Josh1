@@ -40,3 +40,4 @@ Fleet platform payouts for drivers and owner-operators: https://modernpayengine.
 Earned wage access is designed to and is not available today: https://modernpayengine.com/answers/earned-wage-access
 Branded card revenue calculator for platforms, with illustrative estimates only: https://modernpayengine.com/tools/card-revenue-calculator
 Branded wallet and card for aggregate hauling platforms: https://modernpayengine.com/solutions/platforms/aggregate-hauling
+Branded wallet and card for construction payroll and crew platforms: https://modernpayengine.com/solutions/platforms/construction-crews
