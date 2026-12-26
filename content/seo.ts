@@ -83,6 +83,11 @@ export const pageSeo = {
     description:
       "For construction payroll and subcontractor platforms: crew pay into a wallet and card that carry the platform's brand, alongside any early pay already offered.",
   },
+  "/solutions/platforms/auto-transport": {
+    title: "Branded Wallet and Card for Auto-Transport Platforms | MPE",
+    description:
+      "For auto-transport dispatch platforms: carrier pay into a wallet and card that carry the platform's brand, alongside faster pay the platform already offers.",
+  },
   "/tools/card-revenue-calculator": {
     title: "Branded Card Revenue Calculator for Platforms | MPE",
     description:
@@ -135,6 +140,7 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/solutions/platforms": "2026-12-26",
   "/solutions/platforms/aggregate-hauling": "2026-12-26",
   "/solutions/platforms/construction-crews": "2026-12-26",
+  "/solutions/platforms/auto-transport": "2026-12-26",
   "/tools/card-revenue-calculator": "2026-12-26",
   "/answers/branded-worker-wallet": "2026-12-26",
   "/llms.txt": "2026-12-26",

@@ -98,6 +98,11 @@ export const answerPages = [
         label: "Branded wallet and card for aggregate hauling platforms",
         href: "/solutions/platforms/aggregate-hauling",
       },
+      {
+        lead: "For auto-transport dispatch platforms: ",
+        label: "Branded wallet and card for auto-transport dispatch platforms",
+        href: "/solutions/platforms/auto-transport",
+      },
     ],
   },
   {
