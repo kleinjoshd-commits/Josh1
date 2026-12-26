@@ -17,15 +17,14 @@ const organizationId = `${CANONICAL_ORIGIN}/#org`;
 
 /**
  * Sitewide Organization + WebSite graph. Static constants only.
- * Organization sameAs is only the LinkedIn company page.
- * Crunchbase and Wikidata stay off until MPE has a real profile.
+ * Organization sameAs is the LinkedIn company page and the Crunchbase profile.
+ * Wikidata stays off until MPE has a real profile. Do not add a D&B URL.
  * Person sameAs values are the LinkedIn URLs already published on /company.
  * No public email. No claim that a person originated MFAM.
  * publisher, provider, brand, manufacturer, and worksFor all use organizationId.
- * disambiguatingDescription names other companies. Those names stay in this JSON-LD only.
- * MPE Solutions Pte Ltd (Singapore) is the affiliate. It does not reuse the parent's sameAs or disambiguatingDescription.
+ * disambiguatingDescription stays in this JSON-LD only.
+ * MPE Solutions Pte. Ltd. (Singapore) is the affiliate. It does not reuse the parent's sameAs or disambiguatingDescription.
  * foundingLocation is Delaware, the place of incorporation. It has no street address.
- * Organization sameAs lists only https://www.linkedin.com/company/mpesolutions.
  * memberOf names NVIDIA Inception as a program membership. It is not a sameAs, logo, or brand.
  */
 export const patentApplication = {
@@ -40,7 +39,7 @@ export const patentApplication = {
   creator: { "@id": organizationId },
 } as const;
 export const organizationDisambiguation =
-  "MPE Solutions, Inc (Delaware, modernpayengine.com) is not affiliated with other companies named MPE Solutions, and MPE Solutions Pte Ltd (Singapore) is its affiliate. MPE (Modern Pay Engine), by MPE Solutions, Inc, a Delaware corporation, is not affiliated with PayEngine, ModernPay, MPE Inc (medical devices) or MPE Services (HVAC).";
+  "Modern Pay Engine is the name used by MPE Solutions, Inc., a Delaware corporation formed November 4, 2025, based in Washington, DC, at modernpayengine.com. MPE Solutions Pte. Ltd. (Singapore, incorporated September 15, 2026) is the Singapore affiliate of MPE Solutions, Inc. MPE Solutions, Inc. is not affiliated with other companies named MPE Solutions.";
 
 export const organizationGraph = {
   "@context": "https://schema.org",
@@ -49,7 +48,7 @@ export const organizationGraph = {
       "@type": "Organization",
       "@id": organizationId,
       name: "Modern Pay Engine",
-      alternateName: ["MPE", "MPE Solutions, Inc"],
+      alternateName: ["MPE", "MPE Solutions, Inc", "MPE Solutions, Inc.", "MPE Solutions", "Modern Pay Engine (MPE)"],
       legalName: "MPE Solutions, Inc",
       disambiguatingDescription: organizationDisambiguation,
       foundingDate: "2025-11-04",
@@ -123,9 +122,12 @@ export const organizationGraph = {
       ],
       subOrganization: {
         "@type": "Organization",
-        name: "MPE Solutions Pte Ltd",
+        name: "MPE Solutions Pte. Ltd.",
         legalName: "MPE Solutions Pte Ltd",
-        description: "Singapore affiliate of MPE Solutions, Inc",
+        alternateName: ["MPE Solutions Pte Ltd", "MPE Solutions Pte. Ltd."],
+        foundingDate: "2026-09-15",
+        description: "Singapore affiliate of MPE Solutions, Inc., the company behind Modern Pay Engine.",
+        parentOrganization: { "@id": organizationId },
         address: {
           "@type": "PostalAddress",
           addressCountry: "SG",
@@ -137,7 +139,10 @@ export const organizationGraph = {
         name: "NVIDIA Inception",
         url: "https://www.nvidia.com/en-us/startups/",
       },
-      sameAs: ["https://www.linkedin.com/company/mpesolutions"],
+      sameAs: [
+        "https://www.linkedin.com/company/mpesolutions",
+        "https://www.crunchbase.com/organization/mpe-4ff4",
+      ],
     },
     {
       "@type": "WebSite",

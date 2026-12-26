@@ -324,6 +324,15 @@ export const machinePaymentsFaq = [
   },
 ] as const satisfies readonly FaqEntry[];
 
+/** Visible /company FAQ. The same array feeds FAQPage JSON-LD. */
+export const companyFaq = [
+  {
+    question: "Is MPE Solutions the same company as Modern Pay Engine?",
+    answer:
+      "Yes. Modern Pay Engine (MPE) is operated by MPE Solutions, Inc. (Washington, DC) at modernpayengine.com, alongside its Singapore affiliate, MPE Solutions Pte. Ltd. MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions.",
+  },
+] as const satisfies readonly FaqEntry[];
+
 /** FAQPage JSON-LD from the same array the visible section renders. */
 export function faqPageSchema(items: readonly FaqEntry[] = homeFaq) {
   return {

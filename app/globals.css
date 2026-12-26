@@ -6632,3 +6632,32 @@ main.sitePage .homeSectionTitle {
   .calcResultGrid dd { font-size: 26px; }
   .calcHeading { font-size: 28px; }
 }
+
+/* /company corporate line and muted legal facts, before the sitewide footer. */
+.companyEntity {
+  background: #07110d;
+  color: #f4f7f5;
+  padding: 40px 0 72px;
+}
+.companyEntity p {
+  margin: 0;
+  max-width: 68ch;
+  overflow-wrap: break-word;
+}
+.companyEntity .companyEntityLine {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(232, 240, 236, 0.88);
+}
+.companyEntity .companyEntityNote {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(232, 240, 236, 0.78);
+}
+.companyEntity .companyEntityLegal {
+  margin-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(232, 240, 236, 0.52);
+}

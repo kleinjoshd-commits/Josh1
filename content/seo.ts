@@ -116,7 +116,7 @@ export const pageSeo = {
   "/company": {
     title: "About Modern Pay Engine (MPE Solutions, Inc)",
     description:
-      "MPE | MPE builds orchestration and control software. Based in Washington, DC. MPE never holds funds and is not a bank.",
+      "Modern Pay Engine is MPE Solutions, Inc. (Washington, DC), with Singapore affiliate MPE Solutions Pte. Ltd. MPE never takes custody of the money.",
   },
   ...answerPageSeo,
   "/answers/physical-machine-payments-vs-ai-agent-payments": {
@@ -138,7 +138,7 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/machines/mfam/status": "2026-12-11",
   "/machines/payments": "2026-12-11",
   "/machines/site-operators": "2026-12-26",
-  "/company": "2026-12-11",
+  "/company": "2026-12-26",
   "/answers": "2026-12-11",
   "/answers/fleet-platform-payouts": "2026-12-26",
   "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-11",
