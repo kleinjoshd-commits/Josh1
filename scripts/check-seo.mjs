@@ -278,7 +278,7 @@ const PHYSICAL_MACHINE_ROLLOUT = {
     requiredCopy: [
       "An autonomous EV fleet can pay for charging at a shared depot",
       "designed to",
-      "Yard tractor payments are designed to.",
+      "Yard tractor payments are designed to work the same way.",
       "MPE never takes custody of the money.",
       "Licensed partners execute every payment.",
       "It works on a drone today.",
@@ -512,7 +512,14 @@ function schemaFaq(blocks) {
   return pairs;
 }
 
-function stripCopyAllowlist(html) {
+const COPY_ALLOWLIST_PATHS = new Set([
+  "/answers/physical-machine-payments-vs-ai-agent-payments",
+  "/answers/x402-physical-machine-payments",
+  "/machines/ev-depot-charging",
+]);
+
+function stripCopyAllowlist(html, urlPath) {
+  if (!COPY_ALLOWLIST_PATHS.has(urlPath)) return html;
   let text = html.split(UNAFFILIATED_DISCLAIMER).join("");
   for (const phrase of SETTLE_ALLOWLIST) {
     text = text.split(phrase).join("");
@@ -520,9 +527,9 @@ function stripCopyAllowlist(html) {
   return text;
 }
 
-function copyViolations(html) {
+function copyViolations(html, urlPath) {
   const hits = [];
-  const scanned = stripCopyAllowlist(html);
+  const scanned = stripCopyAllowlist(html, urlPath);
   const checks = [
     ["em dash", /\u2014/],
     ["en dash", /\u2013/],
@@ -1456,7 +1463,7 @@ function checkPage(urlPath, html) {
     if (urlPath === path && !decoded.includes(text)) fail(`${urlPath} missing required verbatim copy`);
   }
 
-  for (const hit of copyViolations(html)) fail(`${urlPath} copy: ${hit}`);
+  for (const hit of copyViolations(html, urlPath)) fail(`${urlPath} copy: ${hit}`);
   if (MEMBERSHIP_LINK_PATHS.has(urlPath) && !hasMembershipLink(html)) {
     fail(`${urlPath} missing text link "${MEMBERSHIP_SENTENCE}" to ${MEMBERSHIP_URL}`);
   }

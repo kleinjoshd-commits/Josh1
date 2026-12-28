@@ -61,7 +61,7 @@ const faq = [
   {
     question: "Can an autonomous yard tractor pay for charging without a driver?",
     answer:
-      "MFAM is designed to let an autonomous yard tractor pay for charging within its owner's signed rules, with no person approving each session. Yard tractor payments are designed to.",
+      "MFAM is designed to let an autonomous yard tractor pay for charging within its owner's signed rules, with no person approving each session. Yard tractor payments are designed to work the same way.",
   },
   {
     question: "How does a depot know which fleet to charge?",
@@ -204,7 +204,7 @@ export default function EvDepotChargingPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Yard tractors, robots and unattended fuel or charging</h2>
             <p className="p">
-              The same identity and authority are designed for autonomous yard tractors that move trailers around a site and charge between moves, for robots that dock and charge between tasks, and for unattended charging or fuel sessions where no person is present. MFAM is designed for ships, trucks, drones and satellites. Depot, fleet and yard tractor payments are designed to.
+              The same identity and authority are designed for autonomous yard tractors that move trailers around a site and charge between moves, for robots that dock and charge between tasks, and for unattended charging or fuel sessions where no person is present. MFAM is designed for ships, trucks, drones and satellites. Depot, fleet and yard tractor payments are designed to work the same way.
             </p>
           </div>
 
