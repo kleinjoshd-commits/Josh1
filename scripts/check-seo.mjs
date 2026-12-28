@@ -276,12 +276,15 @@ const PHYSICAL_MACHINE_ROLLOUT = {
   "/machines/ev-depot-charging": {
     h1: "How can an autonomous EV fleet pay for charging at a shared depot?",
     requiredCopy: [
-      "An autonomous EV fleet can pay for charging at a shared depot",
-      "designed to",
-      "Yard tractor payments are designed to work the same way.",
+      "An autonomous EV fleet can pay for charging at a shared depot without installing hardware on every vehicle or letting the depot approve its own bills.",
+      "The depot connects its charging back-office software to MPE, with nothing installed on the vehicles or chargers.",
+      "ISO 15118 Plug & Charge",
+      "Independent owner-set authority (MFAM)",
+      "Machine-side MFAM works on a drone today",
+      "Yard tractor and depot charging payments are designed to work through the same independent authorization model.",
+      "Patent pending, working today on a drone in machine-side mode.",
       "MPE never takes custody of the money.",
       "Licensed partners execute every payment.",
-      "It works on a drone today.",
     ],
     requiredLinks: [
       "/machines/charging",
