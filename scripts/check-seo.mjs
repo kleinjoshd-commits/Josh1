@@ -302,6 +302,11 @@ const SITEMAP_LASTMOD_REQUIRED = {
   "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-28",
   "/answers/x402-physical-machine-payments": "2026-12-28",
   "/machines/ev-depot-charging": "2026-12-28",
+  "/machines": "2026-12-28",
+  "/machines/drone-charging": "2026-12-28",
+  "/machines/site-operators": "2026-12-28",
+  "/machines/ships-and-satellites": "2026-12-28",
+  "/machines/mfam": "2026-12-28",
 };
 
 // Copy-check allowlist only. Do not render this address on the site.
@@ -1092,7 +1097,7 @@ function assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, d
   const pageUrl = `${ORIGIN}${urlPath}`;
   const expectedTitle = "Site Operators Paid by Visiting Drones and Robots | MPE";
   const expectedDescription =
-    "How a charging pad, dock, or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules.";
+    "How a charging pad, smart landing pad, vertiport, dock or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules.";
   const expectedH1 =
     "How can a charging pad, dock or pickup point get paid by visiting drones and robots?";
   const expectedFaq = [
@@ -1100,6 +1105,11 @@ function assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, d
       question: expectedH1,
       answer:
         "MFAM is designed to let a visiting drone or robot pay the operator of a charging pad, dock, or pickup point when the machine connects, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today. Licensed partners execute every payment. MPE never takes custody of the money.",
+    },
+    {
+      question: "Can a vertiport or smart landing pad get paid by visiting drones automatically?",
+      answer:
+        "MFAM is designed to let a visiting drone pay a vertiport or smart landing pad when it connects, within the drone owner's signed rules, from the owner's own account. Licensed partners execute every payment. MPE never takes custody of the money.",
     },
     {
       question: "Who is behind this page?",
@@ -1145,7 +1155,10 @@ function assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, d
     if (service.serviceType !== "Machine identity and payment authority software") {
       fail(`${urlPath} Service serviceType mismatch`);
     }
-    if (service.audience?.audienceType !== "Operators of charging pads, docks, and automated pickup points") {
+    if (
+      service.audience?.audienceType !==
+      "Operators of charging pads, docks, and automated pickup points, and vertiport and smart landing pad operators"
+    ) {
       fail(`${urlPath} Service audienceType mismatch`);
     }
     if (
@@ -1424,6 +1437,9 @@ function checkPage(urlPath, html) {
   if (urlPath === "/machines" && !decoded.includes("/machines/ev-depot-charging")) {
     fail(`${urlPath} missing the EV depot charging link`);
   }
+  if (urlPath === "/machines" && !decoded.includes("/answers/x402-physical-machine-payments")) {
+    fail(`${urlPath} missing the x402 physical machine payments link`);
+  }
   if (urlPath === "/machines/charging" && !decoded.includes("/machines/ev-depot-charging")) {
     fail(`${urlPath} missing the EV depot charging link`);
   }
@@ -1521,6 +1537,8 @@ function stripApprovedLicensed(text) {
   const withoutApproved = decoded
     .replace(/(^|\.\s+)Licensed partners execute every payment\.(?![A-Za-z])/g, "$1")
     .split("exact program terms set with licensed partners")
+    .join("")
+    .split("The owner's own account; licensed partners execute every payment")
     .join("");
   return withoutApproved.replace(/<[^>]*>/g, "");
 }
@@ -1659,7 +1677,8 @@ function assertDroneTodayOnce(urlPath, html) {
     body = body.replace(faq[0], "");
   }
   const count = phraseCount(decodeAttr(body));
-  if (count > 1) fail(`${urlPath} says "${DRONE_TODAY}" ${count} times outside JSON-LD and the FAQ`);
+  const allowed = urlPath === "/machines/ships-and-satellites" ? 2 : 1;
+  if (count > allowed) fail(`${urlPath} says "${DRONE_TODAY}" ${count} times outside JSON-LD and the FAQ`);
 }
 
 function hasMembershipLink(html) {

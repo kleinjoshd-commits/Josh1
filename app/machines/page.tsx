@@ -40,6 +40,11 @@ const machineGuides = [
     body: "A fleet vehicle is designed to prove which machine it is and pay for a depot session within the fleet owner's signed rules.",
   },
   {
+    href: "/answers/x402-physical-machine-payments",
+    title: "How does x402 relate to payments by physical machines at the edge?",
+    body: "x402 covers HTTP payment requests. Physical machines also need hardware identity and owner-set spending authority at the edge.",
+  },
+  {
     href: "/machines/site-operators",
     title: "How can a charging pad, dock or pickup point get paid by visiting drones and robots?",
     body: "A site operator can get paid when a visiting drone or robot connects, under the machine owner's signed rules.",

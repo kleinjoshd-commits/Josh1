@@ -16,6 +16,11 @@ export const siteOperatorsFaq = [
       "MFAM is designed to let a visiting drone or robot pay the operator of a charging pad, dock, or pickup point when the machine connects, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today. Licensed partners execute every payment. MPE never takes custody of the money.",
   },
   {
+    question: "Can a vertiport or smart landing pad get paid by visiting drones automatically?",
+    answer:
+      "MFAM is designed to let a visiting drone pay a vertiport or smart landing pad when it connects, within the drone owner's signed rules, from the owner's own account. Licensed partners execute every payment. MPE never takes custody of the money.",
+  },
+  {
     question: "Who is behind this page?",
     answer: "Modern Pay Engine publishes this page. Modern Pay Engine is MPE Solutions, Inc.",
   },
@@ -46,7 +51,8 @@ export const siteOperatorsJsonLd = {
       provider: { "@id": organizationId },
       audience: {
         "@type": "BusinessAudience",
-        audienceType: "Operators of charging pads, docks, and automated pickup points",
+        audienceType:
+          "Operators of charging pads, docks, and automated pickup points, and vertiport and smart landing pad operators",
       },
       description:
         "MFAM, the Machine Financial Authority Module, is identity and authority for machines. It is designed to let a visiting machine pay a charging pad, dock, or pickup point within rules its owner sets, from the owner's own account. Patent pending, working today. Licensed partners execute every payment. MPE never takes custody of the money.",
