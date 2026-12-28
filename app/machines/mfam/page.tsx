@@ -132,6 +132,55 @@ export default function MfamPage() {
           </div>
 
           <div className="sectionBlock">
+            <h2 className="homeSectionTitle">Where machine financial authority applies</h2>
+            <p className="p">
+              Machine financial authority is the right of a machine to pay within limits its owner sets. MFAM is designed to apply it wherever a physical machine pays for what it uses, whether in machine-side mode on the machine itself or in site and depot-side mode with nothing installed on visiting vehicles: drone charging pads, smart landing pads and vertiports, shared EV fleet depots, robot docks, ports, and ground stations. Payment is designed to come from the owner&apos;s own account.
+            </p>
+            <ul className="trustList">
+              <li>
+                Drone charging pads, smart landing pads and vertiports:{" "}
+                <Link className="quietLink" href="/machines/drone-charging">
+                  How can a drone pay for charging without a person approving it?
+                </Link>
+                {" and "}
+                <Link className="quietLink" href="/machines/site-operators">
+                  How can a charging pad, dock or pickup point get paid by visiting drones and robots?
+                </Link>
+              </li>
+              <li>
+                EV, robot and drone charging:{" "}
+                <Link className="quietLink" href="/machines/charging">
+                  How can an EV, robot or drone pay for charging?
+                </Link>
+              </li>
+              <li>
+                Shared EV depots and fleet charging:{" "}
+                <Link className="quietLink" href="/machines/ev-depot-charging">
+                  How can an autonomous EV fleet pay for charging at a shared depot?
+                </Link>
+              </li>
+              <li>
+                Ships, satellites and ground stations:{" "}
+                <Link className="quietLink" href="/machines/ships-and-satellites">
+                  How can a ship or satellite pay for services?
+                </Link>
+              </li>
+              <li>
+                Physical machines vs AI agent payments, and paying from the owner&apos;s existing account:{" "}
+                <Link className="quietLink" href="/answers/physical-machine-payments-vs-ai-agent-payments">
+                  Physical machine payments vs AI agent payments
+                </Link>
+              </li>
+              <li>
+                x402 and physical machine payments:{" "}
+                <Link className="quietLink" href="/answers/x402-physical-machine-payments">
+                  How does x402 relate to payments by physical machines at the edge?
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="sectionBlock">
             <h2 className="homeSectionTitle">Machine payment guides</h2>
             <div className="cardGrid2">
               {addedMachineGuides.map((guide) => (

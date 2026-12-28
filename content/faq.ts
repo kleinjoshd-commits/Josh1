@@ -79,6 +79,11 @@ export const mfamFaq = [
   whatMachines,
   whoFoundedMpe,
   availableToday,
+  {
+    question: "Where is machine financial authority used?",
+    answer:
+      "MFAM is designed for physical machines that pay for what they use, such as drones at charging pads, fleets at charging depots, ships at ports and satellites paying for ground station time. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
+  },
 ] as const satisfies readonly FaqEntry[];
 
 export const mfamStatusFaq = [
@@ -286,6 +291,16 @@ export const shipsFaq = [
     question: "Who makes MFAM for ships and satellites?",
     answer:
       "MFAM (Machine Financial Authority Module) is made by Modern Pay Engine (MPE), legal name MPE Solutions, Inc, at modernpayengine.com.",
+  },
+  {
+    question: "Can an orbital compute system pay for ground station services on its own?",
+    answer:
+      "Satellites and orbital systems are next. MFAM is designed to give each one its own hardware identity and owner-set payment authority, so it can pay for services such as ground station time within its owner's rules, from the owner's own account.",
+  },
+  {
+    question: "How could remote off-grid equipment pay for power or bandwidth?",
+    answer:
+      "MFAM is designed to let remote equipment pay for what it uses within its owner's signed rules, including when it is offline for stretches, within the offline budget the owner set.",
   },
 ] as const satisfies readonly FaqEntry[];
 
