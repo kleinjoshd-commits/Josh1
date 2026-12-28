@@ -85,6 +85,12 @@ export default function ChargingPage() {
                 How can a drone pay for charging without a person approving it?
               </Link>
             </p>
+            <p className="p">
+              For a shared depot and fleet:{" "}
+              <Link className="quietLink" href="/machines/ev-depot-charging">
+                How can an autonomous EV fleet pay for charging at a shared depot?
+              </Link>
+            </p>
           </div>
 
           <div className="sectionBlock">

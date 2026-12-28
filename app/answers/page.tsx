@@ -50,6 +50,13 @@ export default function AnswersPage() {
                 <p className="p" style={{ marginTop: 10 }}>{addedMachineGuides[0].body}</p>
                 <span className="go">Open</span>
               </Link>
+              <Link className="panel" href="/answers/x402-physical-machine-payments">
+                <h3 style={{ marginTop: 0 }}>How does x402 relate to payments by physical machines at the edge?</h3>
+                <p className="p" style={{ marginTop: 10 }}>
+                  x402 handles HTTP payment requests. Physical machines also need hardware identity and owner-set spending authority at the edge.
+                </p>
+                <span className="go">Open</span>
+              </Link>
             </div>
           </div>
           <p className="p machineBack">

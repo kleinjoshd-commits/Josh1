@@ -6194,6 +6194,46 @@ main.sitePage .glanceTitle {
   }
 }
 
+.approachTableWrap.layerCompareWrap {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.approachTable.layerCompare {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+.approachTable.layerCompare th,
+.approachTable.layerCompare td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.approachTable.layerCompare th[scope="row"] { width: 18%; }
+@media (max-width: 1100px) {
+  .approachTable.layerCompare { min-width: 0; }
+  .approachTable.layerCompare thead { display: none; }
+  .approachTable.layerCompare tr {
+    display: block;
+    margin: 0 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    max-width: 100%;
+  }
+  .approachTable.layerCompare th[scope="row"],
+  .approachTable.layerCompare td {
+    display: block;
+    width: auto;
+    border: 0;
+  }
+  .approachTable.layerCompare td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    color: #f7f8f6;
+    font-weight: 600;
+  }
+}
+
 .payrollCompareWrap {
   max-width: 100%;
   overflow-x: hidden;
