@@ -22,7 +22,7 @@ const steps = [
   "MPE independently checks the session against the fleet owner's signed rules: per-session limit, total spend limit, approved depots and vehicles, and price caps.",
   "If the session fits the rules, MPE approves it and signs one shared tamper-evident receipt for both the depot and the fleet. If it does not fit, it is refused.",
   "Payment is designed to come from the fleet owner's own account. Licensed partners execute every payment. MPE never takes custody of the money.",
-  "For vehicles, drones, ships, or satellites that need offline or intermittent-link authority, MFAM also runs in machine-side mode directly on the machine's own computer with owner-signed rules stored locally.",
+  "For vehicles, drones, ships, or satellites that need offline or intermittent-link authority, MFAM is also designed to run in machine-side mode directly on the machine's own computer, with owner-signed rules stored locally.",
 ] as const;
 
 const approaches = [
@@ -210,7 +210,7 @@ export default function EvDepotChargingPage() {
 
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Where this stands</h2>
-            <p className="p">Patent pending, working today on a drone in machine-side mode.</p>
+            <p className="p">Patent pending, working today. Machine-side MFAM works on a drone today.</p>
             <p className="p">
               MFAM is designed for ships, trucks, drones, satellites and shared depots.
             </p>
