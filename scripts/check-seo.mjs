@@ -30,6 +30,7 @@ const PATHS = [
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
   "/machines/charging",
+  "/machines/ev-depot-charging",
   "/machines/drone-charging",
   "/machines/mfam",
   "/machines/mfam/status",
@@ -54,6 +55,7 @@ const PATHS = [
   "/answers/fleet-platform-payouts",
   "/answers/earned-wage-access",
   "/answers/physical-machine-payments-vs-ai-agent-payments",
+  "/answers/x402-physical-machine-payments",
 ];
 
 const SERVICE_PATHS = new Set([
@@ -72,6 +74,7 @@ const FAQ_PATHS = new Set([
   "/machines/ships-and-satellites",
   "/machines/hardware-identity",
   "/machines/charging",
+  "/machines/ev-depot-charging",
   "/machines/drone-charging",
   "/machines/mfam",
   "/machines/mfam/status",
@@ -92,6 +95,7 @@ const FAQ_PATHS = new Set([
   "/answers/fleet-platform-payouts",
   "/answers/earned-wage-access",
   "/answers/physical-machine-payments-vs-ai-agent-payments",
+  "/answers/x402-physical-machine-payments",
 ]);
 // Approved spec descriptions are longer than the usual snippet cap.
 const LONG_META_OK = new Set([
@@ -221,6 +225,84 @@ const JETSON_NEXT = "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host."
 const PHYSICAL_AI =
   "It is designed as a guardrail for physical AI and, as designed, for agentic AI at the edge.";
 const INDEXNOW_KEY = "f6172fe5482ee6b83488836f445c9d94";
+const UNAFFILIATED_DISCLAIMER =
+  "Modern Pay Engine is not affiliated with, endorsed by, or partnered with the organizations behind them.";
+const SETTLE_ALLOWLIST = [
+  "a facilitator can verify and settle",
+  "A facilitator can verify and settle the payment for the server.",
+  "A facilitator can verify and settle the payment.",
+  "it does not settle who the physical machine is",
+  "orchestrate and settle high-frequency, low-value payments",
+  "can carry and settle the payment.",
+];
+const PHYSICAL_MACHINE_ROLLOUT = {
+  "/answers/physical-machine-payments-vs-ai-agent-payments": {
+    h1: "How are payments for physical autonomous machines different from AI agent payments?",
+    requiredCopy: [
+      "Physical machine payment authorization is the decision that a specific machine may pay a specific amount to a specific payee, within limits its owner set in advance.",
+      "How can a machine pay from its owner's existing account?",
+      "Which layer does each approach handle?",
+      UNAFFILIATED_DISCLAIMER,
+      "MPE never takes custody of the money.",
+      "Licensed partners execute every payment.",
+    ],
+    requiredLinks: [
+      "/answers/x402-physical-machine-payments",
+      "/machines/ev-depot-charging",
+      "/machines/site-operators",
+      "/machines/payments",
+    ],
+    requireDisclaimer: true,
+  },
+  "/answers/x402-physical-machine-payments": {
+    h1: "How does x402 relate to payments by physical machines at the edge?",
+    requiredCopy: [
+      "x402 is an open standard that adds per-request payments to HTTP",
+      "Layers compared",
+      UNAFFILIATED_DISCLAIMER,
+      "MPE never takes custody of the money.",
+      "Licensed partners execute every payment.",
+      "It works on a drone today.",
+    ],
+    requiredLinks: [
+      "/answers/physical-machine-payments-vs-ai-agent-payments",
+      "/machines/hardware-identity",
+      "/machines/mfam",
+      "/machines/drone-charging",
+      "/machines/ships-and-satellites",
+    ],
+    requireDisclaimer: true,
+  },
+  "/machines/ev-depot-charging": {
+    h1: "How can an autonomous EV fleet pay for charging at a shared depot?",
+    requiredCopy: [
+      "An autonomous EV fleet can pay for charging at a shared depot without installing hardware on every vehicle or letting the depot approve its own bills.",
+      "The depot connects its charging back-office software to MPE, with nothing installed on the vehicles or chargers.",
+      "ISO 15118 Plug & Charge",
+      "Independent owner-set authority (MFAM)",
+      "Machine-side MFAM works on a drone today",
+      "Yard tractor and depot charging payments are designed to work through the same independent authorization model.",
+      "Patent pending, working today. Machine-side MFAM works on a drone today.",
+      "MFAM is also designed to run in machine-side mode directly on the machine's own computer, with owner-signed rules stored locally.",
+      "MPE never takes custody of the money.",
+      "Licensed partners execute every payment.",
+    ],
+    requiredLinks: [
+      "/machines/charging",
+      "/machines/site-operators",
+      "/machines/drone-charging",
+      "/answers/physical-machine-payments-vs-ai-agent-payments",
+      "/machines/mfam",
+      "/machines/mfam/status",
+    ],
+    requireDisclaimer: false,
+  },
+};
+const SITEMAP_LASTMOD_REQUIRED = {
+  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-28",
+  "/answers/x402-physical-machine-payments": "2026-12-28",
+  "/machines/ev-depot-charging": "2026-12-28",
+};
 
 // Copy-check allowlist only. Do not render this address on the site.
 const OFFICIAL_EMAILS = new Set(["josh@modernpayengine.com"]);
@@ -434,8 +516,24 @@ function schemaFaq(blocks) {
   return pairs;
 }
 
-function copyViolations(html) {
+const COPY_ALLOWLIST_PATHS = new Set([
+  "/answers/physical-machine-payments-vs-ai-agent-payments",
+  "/answers/x402-physical-machine-payments",
+  "/machines/ev-depot-charging",
+]);
+
+function stripCopyAllowlist(html, urlPath) {
+  if (!COPY_ALLOWLIST_PATHS.has(urlPath)) return html;
+  let text = html.split(UNAFFILIATED_DISCLAIMER).join("");
+  for (const phrase of SETTLE_ALLOWLIST) {
+    text = text.split(phrase).join("");
+  }
+  return text;
+}
+
+function copyViolations(html, urlPath) {
   const hits = [];
+  const scanned = stripCopyAllowlist(html, urlPath);
   const checks = [
     ["em dash", /\u2014/],
     ["en dash", /\u2013/],
@@ -485,8 +583,8 @@ function copyViolations(html) {
     ["Request access", /Request access/i],
   ];
   for (const [name, pattern] of checks) {
-    const match = pattern.exec(html);
-    if (match) hits.push(`${name}: ${snippet(html, match.index)}`);
+    const match = pattern.exec(scanned);
+    if (match) hits.push(`${name}: ${snippet(scanned, match.index)}`);
   }
 
   const licensed = licensedViolation(html);
@@ -545,6 +643,31 @@ function copyViolations(html) {
     hits.push("SpaceChain alongside formerly or currently");
   }
   return hits;
+}
+
+function assertPhysicalMachineRolloutPage(urlPath, html, decoded, title, description) {
+  const spec = PHYSICAL_MACHINE_ROLLOUT[urlPath];
+  if (!spec) return;
+  if (title.length > 60) fail(`${urlPath} title is ${title.length} characters (max 60)`);
+  if (description.length > 155) fail(`${urlPath} meta description is ${description.length} characters`);
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
+    decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
+  );
+  if (h1s.length !== 1) fail(`${urlPath} has ${h1s.length} H1 elements`);
+  if (h1s[0] !== spec.h1) fail(`${urlPath} H1 ${h1s[0]} != ${spec.h1}`);
+  for (const line of spec.requiredCopy) {
+    if (!decoded.includes(line)) fail(`${urlPath} missing required copy: ${line}`);
+  }
+  for (const href of spec.requiredLinks) {
+    if (!decoded.includes(`href="${href}"`) && !decoded.includes(`href='${href}'`)) {
+      fail(`${urlPath} missing link ${href}`);
+    }
+  }
+  if (spec.requireDisclaimer && !decoded.includes(UNAFFILIATED_DISCLAIMER)) {
+    fail(`${urlPath} missing the unaffiliated disclaimer`);
+  }
+  if (/has flown/i.test(decoded)) fail(`${urlPath} banned wording: has flown`);
+  if (/\u2014/.test(decoded) || /\u2013/.test(decoded)) fail(`${urlPath} banned dash`);
 }
 
 const ORG_DISAMBIGUATION =
@@ -1294,8 +1417,24 @@ function checkPage(urlPath, html) {
   if (urlPath === "/machines/site-operators") {
     assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, description);
   }
+  assertPhysicalMachineRolloutPage(urlPath, html, decoded, title, description);
   if (urlPath === "/machines" && !decoded.includes("/machines/site-operators")) {
     fail(`${urlPath} missing the site operators link`);
+  }
+  if (urlPath === "/machines" && !decoded.includes("/machines/ev-depot-charging")) {
+    fail(`${urlPath} missing the EV depot charging link`);
+  }
+  if (urlPath === "/machines/charging" && !decoded.includes("/machines/ev-depot-charging")) {
+    fail(`${urlPath} missing the EV depot charging link`);
+  }
+  if (urlPath === "/machines/site-operators" && !decoded.includes("/machines/ev-depot-charging")) {
+    fail(`${urlPath} missing the EV depot charging link`);
+  }
+  if (urlPath === "/answers" && !decoded.includes("/answers/x402-physical-machine-payments")) {
+    fail(`${urlPath} missing the x402 physical machine payments link`);
+  }
+  if (urlPath === "/machines/hardware-identity" && !decoded.includes("/answers/x402-physical-machine-payments")) {
+    fail(`${urlPath} missing the x402 physical machine payments link`);
   }
   if (urlPath === "/solutions/platforms" && !decoded.includes("/solutions/platforms/aggregate-hauling")) {
     fail(`${urlPath} missing the aggregate hauling platforms link`);
@@ -1328,7 +1467,7 @@ function checkPage(urlPath, html) {
     if (urlPath === path && !decoded.includes(text)) fail(`${urlPath} missing required verbatim copy`);
   }
 
-  for (const hit of copyViolations(html)) fail(`${urlPath} copy: ${hit}`);
+  for (const hit of copyViolations(html, urlPath)) fail(`${urlPath} copy: ${hit}`);
   if (MEMBERSHIP_LINK_PATHS.has(urlPath) && !hasMembershipLink(html)) {
     fail(`${urlPath} missing text link "${MEMBERSHIP_SENTENCE}" to ${MEMBERSHIP_URL}`);
   }
@@ -1676,6 +1815,15 @@ try {
   if (locs.join("\n") !== expectedLocs.join("\n")) {
     fail(`sitemap locs differ:\n${locs.join("\n")}`);
   }
+  const sitemapEntries = [...sitemap.body.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((match) => match[1]);
+  for (const [path, lastmod] of Object.entries(SITEMAP_LASTMOD_REQUIRED)) {
+    const loc = expectedUrl(path);
+    const entry = sitemapEntries.find((block) => block.includes(`<loc>${loc}</loc>`));
+    if (!entry) fail(`sitemap missing ${path}`);
+    else if (!entry.includes(`<lastmod>${lastmod}</lastmod>`)) {
+      fail(`sitemap lastmod for ${path} is not ${lastmod}`);
+    }
+  }
   const robotsTxt = await get("/robots.txt");
   if (!robotsTxt.body.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) {
     fail("robots.txt Sitemap line is not the apex");
@@ -1710,6 +1858,12 @@ try {
   }
   if (!llms.body.includes(`${ORIGIN}/machines/drone-charging`)) {
     fail("llms.txt missing /machines/drone-charging");
+  }
+  if (!llms.body.includes(`${ORIGIN}/machines/ev-depot-charging`)) {
+    fail("llms.txt missing /machines/ev-depot-charging");
+  }
+  if (!llms.body.includes(`${ORIGIN}/answers/x402-physical-machine-payments`)) {
+    fail("llms.txt missing /answers/x402-physical-machine-payments");
   }
   if (!llms.body.includes(`${ORIGIN}/tools/card-revenue-calculator`)) {
     fail("llms.txt missing /tools/card-revenue-calculator");

@@ -35,6 +35,11 @@ const machineGuides = [
     body: "A machine needs a hardware identity and authority its owner sets to pay for its own charging.",
   },
   {
+    href: "/machines/ev-depot-charging",
+    title: "How can an autonomous EV fleet pay for charging at a shared depot?",
+    body: "A fleet vehicle is designed to prove which machine it is and pay for a depot session within the fleet owner's signed rules.",
+  },
+  {
     href: "/machines/site-operators",
     title: "How can a charging pad, dock or pickup point get paid by visiting drones and robots?",
     body: "A site operator can get paid when a visiting drone or robot connects, under the machine owner's signed rules.",

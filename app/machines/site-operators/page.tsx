@@ -82,6 +82,10 @@ export default function SiteOperatorsPage() {
             <Link className="quietLink" href="/machines/charging">
               How an EV, robot or drone pays for charging
             </Link>
+            {" · "}
+            <Link className="quietLink" href="/machines/ev-depot-charging">
+              How an autonomous EV fleet pays for charging at a shared depot
+            </Link>
           </p>
 
           <h2 className="homeSectionTitle">Where this stands</h2>
