@@ -59,7 +59,41 @@ const faq = [
     answer:
       "MFAM is designed to keep working offline, then replay queued payments in order when the connection returns.",
   },
+  {
+    question: "Can a drone pay a vertiport for landing or charging on its own?",
+    answer:
+      "MFAM is designed to let a drone or electric aircraft pay a vertiport for a landing or charging session within its owner's signed rules, with no person approving each session. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.",
+  },
+  {
+    question: "What is a smart landing pad payment?",
+    answer:
+      "It is a payment a drone makes to a landing pad for charging, battery swapping or landing, triggered when the drone lands and connects, without a person approving it.",
+  },
 ] as const satisfies readonly FaqEntry[];
+
+const padApproaches = [
+  {
+    approach: "A person approves each landing or charge",
+    approves: "A person, on site or remotely",
+    identified: "The person's account or booking",
+    limits: "The person's judgment or a booking system",
+    money: "The operator's account on file",
+  },
+  {
+    approach: "An account, app or card on file with the site operator",
+    approves: "Set up in advance by the operator or pilot",
+    identified: "An account login, app or card credential, which can be shared",
+    limits: "The account or card settings",
+    money: "The account or card on file",
+  },
+  {
+    approach: "Machine identity and owner-set authority (MFAM)",
+    approves: "No person; the owner's signed rules decide",
+    identified: "The exact machine, with identity designed to be held in hardware",
+    limits: "The owner, in signed rules",
+    money: "The owner's own account; licensed partners execute every payment",
+  },
+] as const;
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -73,11 +107,13 @@ const articleSchema = {
       author: { "@id": `${CANONICAL_ORIGIN}/#org` },
       publisher: { "@id": `${CANONICAL_ORIGIN}/#org` },
       datePublished: "2026-12-11",
-      dateModified: "2026-12-11",
+      dateModified: "2026-12-28",
       about: [
         { "@type": "Thing", "name": "Autonomous drone payments" },
         { "@type": "Thing", "name": "Machine-to-machine payments" },
         { "@type": "Thing", "name": "MFAM, the Machine Financial Authority Module" },
+        { "@type": "Thing", "name": "Smart landing pad payments" },
+        { "@type": "Thing", "name": "Vertiport payments" },
       ],
       inLanguage: "en-US",
     },
@@ -95,6 +131,11 @@ const related = [
   {
     href: "/answers/physical-machine-payments-vs-ai-agent-payments",
     label: "Physical machine payments vs AI agent payments",
+  },
+  { href: "/machines/site-operators", label: "Site operators paid by visiting drones and robots" },
+  {
+    href: "/machines/ev-depot-charging",
+    label: "How can an autonomous EV fleet pay for charging at a shared depot?",
   },
 ] as const;
 
@@ -117,7 +158,7 @@ export default function DroneChargingPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">The scene</h2>
             <p className="p">
-              A delivery or survey drone is on a route far from its home base. Its battery is low. It lands at a remote charging pad it has never used before. Its owner is not there, and a person approving each charge would defeat the point of an autonomous drone. This is autonomous drone payments, and it is a machine-to-machine payment: the drone pays the pad.
+              A delivery or survey drone is on a route far from its home base. Its battery is low. It lands at a remote charging pad it has never used before. Its owner is not there, and a person approving each charge would defeat the point of an autonomous drone. This is autonomous drone payments, and it is a machine-to-machine payment: the drone pays the pad. The same pattern applies at a smart landing pad or a vertiport, where a drone or electric aircraft is designed to land, charge or swap a battery, and pay for the session without a person at the site.
             </p>
           </div>
 
@@ -189,6 +230,39 @@ export default function DroneChargingPage() {
               </Link>
               .
             </p>
+          </div>
+
+          <div className="sectionBlock">
+            <h2 className="homeSectionTitle" id="smart-landing-pad">
+              How can a drone pay at a smart landing pad or vertiport?
+            </h2>
+            <p className="p">
+              A drone or electric aircraft can pay at a smart landing pad or vertiport when it can prove which machine it is and show that its owner allows the payment. MFAM is designed to check the pad&apos;s or vertiport&apos;s price against the owner&apos;s signed rules, sign the payment when it fits, and refuse it when it does not. The site is designed to start the service after a valid signed payment. Payment is designed to come from the owner&apos;s own account. Licensed partners execute every payment. MPE never takes custody of the money. MFAM works on a drone today.
+            </p>
+            <div className="approachTableWrap layerCompareWrap">
+              <table className="approachTable compareTable layerCompare" aria-labelledby="smart-landing-pad">
+                <thead>
+                  <tr>
+                    <th scope="col">Approach</th>
+                    <th scope="col">Who approves each session</th>
+                    <th scope="col">How the payer is identified</th>
+                    <th scope="col">Where limits are set</th>
+                    <th scope="col">Where the money comes from</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {padApproaches.map((row) => (
+                    <tr key={row.approach}>
+                      <th scope="row">{row.approach}</th>
+                      <td data-label="Who approves each session">{row.approves}</td>
+                      <td data-label="How the payer is identified">{row.identified}</td>
+                      <td data-label="Where limits are set">{row.limits}</td>
+                      <td data-label="Where the money comes from">{row.money}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <p className="p machineBack">

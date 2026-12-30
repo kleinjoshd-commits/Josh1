@@ -23,7 +23,7 @@ export const pageSeo = {
   "/machines/ships-and-satellites": {
     title: "How can a ship or satellite pay for services? | MFAM by Modern Pay Engine",
     description:
-      "A ship or satellite can pay for services when it has a hardware identity and authority its owner sets. MFAM (Machine Financial Authority Module) by Modern Pay Engine is designed to do both.",
+      "How a ship, satellite or orbital system is designed to pay for port services or ground station time, within rules its owner sets. MFAM by MPE.",
   },
   "/machines/hardware-identity": {
     title: "Hardware identity for machine payments | MFAM by Modern Pay Engine",
@@ -35,10 +35,15 @@ export const pageSeo = {
     description:
       "An EV, robot or drone can pay for its own charging with a hardware identity and owner-set authority. MFAM by Modern Pay Engine is designed to give it both.",
   },
+  "/machines/ev-depot-charging": {
+    title: "EV Depot and Fleet Charging Payments | MFAM by MPE",
+    description:
+      "How an autonomous EV fleet or yard tractor is designed to pay for charging at a shared depot, within its owner's rules, from the owner's own account.",
+  },
   "/machines/drone-charging": {
     title: "How a Drone Pays for Charging on Its Own | MFAM by MPE",
     description:
-      "A drone lands at a remote charging pad and pays within its owner's rules, with no person approving each charge. How MFAM by MPE is designed to work.",
+      "A drone lands at a charging pad or vertiport and pays within its owner's rules, with no person approving each charge. How MFAM by MPE is designed to work.",
   },
   "/machines/mfam": {
     title: "What is MFAM? Machine Financial Authority Module by Modern Pay Engine",
@@ -58,7 +63,7 @@ export const pageSeo = {
   "/machines/site-operators": {
     title: "Site Operators Paid by Visiting Drones and Robots | MPE",
     description:
-      "How a charging pad, dock, or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules.",
+      "How a charging pad, smart landing pad, vertiport, dock or pickup point can get paid by visiting drones and robots, under the machine owner's signed rules.",
   },
   "/solutions": {
     title: "Solutions for platforms, fintechs, businesses and machines",
@@ -122,26 +127,33 @@ export const pageSeo = {
   "/answers/physical-machine-payments-vs-ai-agent-payments": {
     title: "Physical Machine Payments vs AI Agent Payments | MPE",
     description:
-      "Why drones, robots and vehicles need machine identity and owner-set limits to pay, and how that differs from software-only AI agent payments. MFAM by MPE.",
+      "How physical machines get payment authority and pay from the owner's existing account, compared with x402, MPP and network agent programs by layer.",
+  },
+  "/answers/x402-physical-machine-payments": {
+    title: "x402 and Physical Machine Payments at the Edge | MPE",
+    description:
+      "x402 lets software pay for APIs over HTTP. Physical machines also need hardware identity and owner-set spending authority at the edge. How the layers fit.",
   },
 } as const;
 
 /** Real lastmod for pages this release changes. Other URLs keep the build date. */
 export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/": "2026-12-11",
-  "/machines": "2026-12-26",
-  "/machines/ships-and-satellites": "2026-12-11",
+  "/machines": "2026-12-28",
+  "/machines/ships-and-satellites": "2026-12-28",
   "/machines/hardware-identity": "2026-12-11",
   "/machines/charging": "2026-12-11",
-  "/machines/drone-charging": "2026-12-11",
-  "/machines/mfam": "2026-12-11",
+  "/machines/ev-depot-charging": "2026-12-28",
+  "/machines/drone-charging": "2026-12-28",
+  "/machines/mfam": "2026-12-28",
   "/machines/mfam/status": "2026-12-11",
   "/machines/payments": "2026-12-11",
-  "/machines/site-operators": "2026-12-26",
+  "/machines/site-operators": "2026-12-28",
   "/company": "2026-12-26",
   "/answers": "2026-12-11",
   "/answers/fleet-platform-payouts": "2026-12-26",
-  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-11",
+  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-28",
+  "/answers/x402-physical-machine-payments": "2026-12-28",
   "/solutions/platforms": "2026-12-26",
   "/solutions/platforms/aggregate-hauling": "2026-12-26",
   "/solutions/platforms/construction-crews": "2026-12-26",

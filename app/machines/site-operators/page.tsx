@@ -44,6 +44,9 @@ export default function SiteOperatorsPage() {
           <p className="p">
             You run the pad, dock, or pickup point. The drone or robot belongs to someone else. Payment is designed to happen when that visiting machine connects, so the session can be paid without a person at the site approving it.
           </p>
+          <p className="p">
+            This applies to smart landing pads and vertiports as well as charging pads, docks and pickup points. A site that serves many different visiting machines is designed to get paid by each one when it connects, without keeping an account on file for every visiting operator.
+          </p>
 
           <h2 className="homeSectionTitle">The machine owner sets the rules</h2>
           <p className="p">
@@ -81,6 +84,10 @@ export default function SiteOperatorsPage() {
             {" · "}
             <Link className="quietLink" href="/machines/charging">
               How an EV, robot or drone pays for charging
+            </Link>
+            {" · "}
+            <Link className="quietLink" href="/machines/ev-depot-charging">
+              How an autonomous EV fleet pays for charging at a shared depot
             </Link>
           </p>
 

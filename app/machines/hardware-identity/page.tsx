@@ -91,6 +91,12 @@ export default function HardwareIdentityPage() {
                 Physical machine payments vs AI agent payments
               </Link>
             </p>
+            <p className="p">
+              How x402 relates to payments by physical machines at the edge:{" "}
+              <Link className="quietLink" href="/answers/x402-physical-machine-payments">
+                x402 and physical machine payments
+              </Link>
+            </p>
           </div>
 
           <div className="sectionBlock">
