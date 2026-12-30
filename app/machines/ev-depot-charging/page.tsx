@@ -45,7 +45,7 @@ const approaches = [
   {
     approach: "Independent owner-set authority (MFAM)",
     approves: "No person; MPE independently checks the fleet owner's signed rules",
-    identified: "ISO 15118 Plug & Charge certificate or signed fleet dispatch request (depot mode), or hardware-held identity (machine mode)",
+    identified: "ISO 15118 Plug & Charge certificate or signed fleet dispatch request (depot mode), or identity bound to secure hardware the machine already carries (machine mode)",
     limits: "The fleet owner, in signed rules held independently by MPE (depot mode) or stored on the machine (machine mode)",
     settlement: "Designed to be paid per session from the owner's own account. Licensed partners execute every payment.",
     fit: "Autonomous fleets, shared EV depots, yard tractors and robots that charge unattended",
@@ -66,7 +66,7 @@ const faq = [
   {
     question: "How does a depot know which fleet to charge?",
     answer:
-      "In depot mode, the depot identifies arriving vehicles through ISO 15118 Plug & Charge credentials or a signed fleet dispatch request matched to the charger session, without installing new hardware on the vehicle or charger. In machine-side mode, identity is designed to be held in hardware on the machine itself. Either way, payment is designed to come from that vehicle owner's own account.",
+      "In depot mode, the depot identifies arriving vehicles through ISO 15118 Plug & Charge credentials or a signed fleet dispatch request matched to the charger session, without installing new hardware on the vehicle or charger. In machine-side mode, identity is designed to use the secure hardware the machine already carries, with no custom hardware to add. Either way, payment is designed to come from that vehicle owner's own account.",
   },
   {
     question: "Who controls how much a fleet vehicle can spend at a depot?",
@@ -92,7 +92,7 @@ const articleSchema = {
       author: { "@id": `${CANONICAL_ORIGIN}/#org` },
       publisher: { "@id": `${CANONICAL_ORIGIN}/#org` },
       datePublished: "2026-12-28",
-      dateModified: "2026-12-28",
+      dateModified: "2026-12-30",
       about: [
         { "@type": "Thing", name: "EV depot charging settlement" },
         { "@type": "Thing", name: "Autonomous fleet charging payments" },

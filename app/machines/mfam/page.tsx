@@ -15,6 +15,7 @@ import {
   mfamLead,
   mfamQrLead,
   mfamLimitsLine,
+  mfamSoftwareFirstLine,
   patentCitation,
 } from "@/content/mfam";
 import { mfamEntity } from "@/content/schema";
@@ -23,7 +24,7 @@ import { pageMeta } from "@/lib/pageMeta";
 export const metadata = pageMeta("/machines/mfam");
 
 const designedToDo = [
-  "MFAM is designed to keep the identity and signing key on a chip, so they never leave the hardware.",
+  "MFAM is designed to keep the identity and signing key with the machine through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add.",
   "MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.",
   "Record: each payment is designed to be kept in one tamper-evident record.",
   "Money: MFAM is designed to pay from the owner's own account.",
@@ -32,7 +33,7 @@ const designedToDo = [
 const nameParts = [
   "Machine: ships, trucks, drones and satellites.",
   "Financial Authority: the right to pay, within limits the owner sets.",
-  "Module: a hardware module (chip) that is designed to hold the machine's identity and signing key.",
+  "Module: software designed to hold the machine's identity and signing authority, using existing operations control, telematics, and back-office software, or the secure hardware a machine already carries where present.",
 ] as const;
 
 export default function MfamPage() {
@@ -50,6 +51,7 @@ export default function MfamPage() {
           <p className="ebSub">{patentCitation}</p>
           <p className="ebSub">{mfamLead}</p>
           <p className="ebSub">{mfamLimitsLine}</p>
+          <p className="ebSub">{mfamSoftwareFirstLine}</p>
         </div>
       </section>
 
@@ -134,7 +136,7 @@ export default function MfamPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Where machine financial authority applies</h2>
             <p className="p">
-              Machine financial authority is the right of a machine to pay within limits its owner sets. MFAM is designed to apply it wherever a physical machine pays for what it uses, whether in machine-side mode on the machine itself or in site and depot-side mode with nothing installed on visiting vehicles: drone charging pads, smart landing pads and vertiports, shared EV fleet depots, robot docks, ports, and ground stations. Payment is designed to come from the owner&apos;s own account.
+              Machine financial authority is the right of a machine to pay within limits its owner sets. MFAM is designed to apply it wherever a physical machine pays for what it uses, whether in site and depot-side mode with nothing installed on visiting vehicles, or in machine-side mode on existing onboard hardware: drone charging pads, smart landing pads and vertiports, shared EV fleet depots, robot docks, ports, and ground stations. Payment is designed to come from the owner&apos;s own account.
             </p>
             <ul className="trustList">
               <li>

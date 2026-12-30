@@ -4,7 +4,7 @@ import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
 import RequestAccess from "@/components/RequestAccess";
 import { faqPageSchema, hardwareFaq } from "@/content/faq";
-import { hardwareLead, mfamDroneLine, mfamStatusLine } from "@/content/mfam";
+import { hardwareLead, mfamDroneLine, mfamSoftwareFirstLine, mfamStatusLine } from "@/content/mfam";
 import { pageMeta } from "@/lib/pageMeta";
 
 export const metadata = pageMeta("/machines/hardware-identity");
@@ -25,13 +25,13 @@ const approaches = [
   {
     approach: "Blockchain device identities",
     copied:
-      "A key held in software can be copied. Recording an identity on a chain does not keep that key inside a chip.",
+      "A key held in software can be copied. Recording an identity on a chain does not by itself bind that key to the machine or to the owner's signed rules.",
     limits: "The holder of the key, unless a separate rule set is enforced.",
     money: "The wallet or account the key can spend from.",
   },
   {
-    approach: "Secure-element hardware identity with owner rules (MFAM)",
-    copied: "The key is designed to never leave the hardware.",
+    approach: "Machine identity with owner rules, using existing site software or onboard secure hardware (MFAM)",
+    copied: "Identity is designed to stay with the exact machine through existing site software, or on existing onboard secure hardware where present, with no custom hardware to add.",
     limits: "Designed so the owner signs the rules.",
     money: "Designed to be paid from the owner's own account. MPE never holds funds.",
   },
@@ -48,6 +48,7 @@ export default function HardwareIdentityPage() {
           <div className="ebTag">MFAM</div>
           <h1>Hardware identity for machine payments</h1>
           <p className="ebSub">{hardwareLead}</p>
+          <p className="ebSub">{mfamSoftwareFirstLine}</p>
         </div>
       </section>
 
@@ -86,7 +87,7 @@ export default function HardwareIdentityPage() {
               </table>
             </div>
             <p className="p">
-              How machine identity differs from software-only agent payments:{" "}
+              How machine identity differs from agent wallet payments:{" "}
               <Link className="quietLink" href="/answers/physical-machine-payments-vs-ai-agent-payments">
                 Physical machine payments vs AI agent payments
               </Link>

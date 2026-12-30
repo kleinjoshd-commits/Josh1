@@ -13,13 +13,13 @@ const pageUrl = `${CANONICAL_ORIGIN}${path}`;
 export const metadata = pageMeta(path);
 
 const intro =
-  "A drone can pay for charging on its own when it has a hardware identity and signed rules from its owner. MFAM, the Machine Financial Authority Module by Modern Pay Engine (MPE), is designed to check the charge against those rules, sign it only if it fits, and keep a record, so no person has to approve each charge. MFAM works on a drone today.";
+  "A drone can pay for charging on its own when it can prove which machine it is and has signed rules from its owner. MFAM, the Machine Financial Authority Module by Modern Pay Engine (MPE), is designed to check the charge against those rules, sign it only if it fits, and keep a record, so no person has to approve each charge. MFAM works on a drone today.";
 
 const steps = [
   "The drone arrives at the charging pad. The pad states its price for the session.",
   "The drone's systems ask MFAM to pay.",
   "MFAM checks the request against the owner's signed rules. Is the price within the per-payment limit? Is there room left under the total limit? Is this a payee and category the owner allows? Is the money going to the right account?",
-  "If the payment fits, MFAM signs it with the key held on the chip. If it does not fit, it is refused and never paid.",
+  "If the payment fits, MFAM signs it for that drone. If it does not fit, it is refused and never paid.",
   "The pad powers on only after a valid signed payment.",
   "Payment is designed to come from the owner's own account. Licensed partners execute every payment. MPE never takes custody of the money.",
   "The payment is kept in one tamper-evident record.",
@@ -89,7 +89,7 @@ const padApproaches = [
   {
     approach: "Machine identity and owner-set authority (MFAM)",
     approves: "No person; the owner's signed rules decide",
-    identified: "The exact machine, with identity designed to be held in hardware",
+    identified: "The exact machine, using existing site software, or existing onboard secure hardware where present",
     limits: "The owner, in signed rules",
     money: "The owner's own account; licensed partners execute every payment",
   },
@@ -107,7 +107,7 @@ const articleSchema = {
       author: { "@id": `${CANONICAL_ORIGIN}/#org` },
       publisher: { "@id": `${CANONICAL_ORIGIN}/#org` },
       datePublished: "2026-12-11",
-      dateModified: "2026-12-28",
+      dateModified: "2026-12-30",
       about: [
         { "@type": "Thing", "name": "Autonomous drone payments" },
         { "@type": "Thing", "name": "Machine-to-machine payments" },
@@ -187,7 +187,7 @@ export default function DroneChargingPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">What stops a bad charge</h2>
             <p className="p">
-              MFAM is designed to refuse a payment, and never sign it, when it is over the limit, comes from a fake charging pad, or is sent to the wrong account. A drone with a copied identity is the reason the identity and signing key are designed to be held on a chip and never leave it.
+              MFAM is designed to refuse a payment, and never sign it, when it is over the limit, comes from a fake charging pad, or is sent to the wrong account. A drone with a copied identity is the reason MFAM is designed to keep the identity and signing key with that exact drone through the charging site&apos;s existing software, or on existing onboard secure hardware where present, with no custom hardware to add.
             </p>
           </div>
 

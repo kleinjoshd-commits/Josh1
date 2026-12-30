@@ -16,7 +16,7 @@ const sections = [
   },
   {
     title: "Identity: the machine proves who it is",
-    body: "The machine's identity and signing key are designed to live on the MFAM chip and are designed never to leave the hardware. A charger can check that the request comes from that exact machine, not a copy.",
+    body: "The machine's identity and signing key are designed to stay with that exact machine through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add. A charger can check that the request comes from that exact machine, not a copy.",
   },
   {
     title: "Authority: the owner sets the limits",

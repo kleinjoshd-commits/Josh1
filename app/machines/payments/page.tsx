@@ -14,18 +14,19 @@ const howItPays = [
   "The owner signs the rules, including limits, payees and what the machine may pay for.",
   "The machine's systems request the payment.",
   "MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.",
-  "The signing key sits in a locked secure chip.",
+  "MFAM is designed to keep the signing key with the machine through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add.",
   "Payment is designed to be made from the owner's own account. MPE never holds funds.",
 ] as const;
 
 const workingToday = [
-  "The signing key sits in a locked secure chip.",
+  "MFAM gives our drone its own identity.",
   "MFAM checks each payment against the owner's signed rules, then signs it for the machine.",
   "Payments over the limit are refused and never signed.",
   mfamDroneLine,
 ] as const;
 
 const designedFor = [
+  "MFAM is designed to give machines their own identity through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add.",
   "Real money settlement is designed to run through our payment partners, from the owner's own account.",
   "Satellites are next. MFAM is designed to let a satellite pay for ground station passes and data relay, within its owner's limits.",
   "Ships are next. MFAM is designed to let a ship pay for port services within its owner's limits.",

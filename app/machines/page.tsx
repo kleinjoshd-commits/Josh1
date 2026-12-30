@@ -22,17 +22,17 @@ const machineGuides = [
   {
     href: "/machines/ships-and-satellites",
     title: "How can a ship or satellite pay for services?",
-    body: "A ship or satellite needs a hardware identity and authority its owner sets.",
+    body: "A ship or satellite needs its own identity and authority its owner sets, with no custom hardware to add.",
   },
   {
     href: "/machines/hardware-identity",
     title: "Hardware identity for machine payments",
-    body: "Why the identity and signing key are designed to live in the chip.",
+    body: "How a paying machine can prove which machine it is, with no custom hardware to add.",
   },
   {
     href: "/machines/charging",
     title: "How can an EV, robot or drone pay for charging?",
-    body: "A machine needs a hardware identity and authority its owner sets to pay for its own charging.",
+    body: "A machine needs its own identity and authority its owner sets to pay for its own charging.",
   },
   {
     href: "/machines/ev-depot-charging",
@@ -42,7 +42,7 @@ const machineGuides = [
   {
     href: "/answers/x402-physical-machine-payments",
     title: "How does x402 relate to payments by physical machines at the edge?",
-    body: "x402 covers HTTP payment requests. Physical machines also need hardware identity and owner-set spending authority at the edge.",
+    body: "x402 covers HTTP payment requests. Physical machines also need their own identity and owner-set spending authority at the edge.",
   },
   {
     href: "/machines/site-operators",
@@ -71,7 +71,7 @@ export default function MachinesPage() {
           <p className="ebSub">{physicalMachinesIntro}</p>
           <p className="ebSub">{mfamVisibleLine}</p>
           <p className="ebSub">
-            Each payment is designed to be signed by the machine&apos;s chip and kept in one tamper-evident record.
+            Each payment is designed to be signed for the machine and kept in one tamper-evident record.
           </p>
         </div>
       </section>

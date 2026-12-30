@@ -206,5 +206,5 @@ export const machinePaymentsArticle = {
   author: { "@id": organizationId },
   publisher: { "@id": organizationId },
   datePublished: "2026-11-04",
-  dateModified: "2026-11-04",
+  dateModified: "2026-12-30",
 } as const;
