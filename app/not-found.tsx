@@ -5,7 +5,7 @@ import Nav from "@/components/Nav";
 export const metadata: Metadata = {
   title: "Page not found | MPE",
   description:
-    "That page is not on modernpayengine.com. One integration for every way money moves.",
+    "That page is not on modernpayengine.com. The payment layer for B2B platforms and autonomous machines.",
   alternates: { canonical: null },
 };
 

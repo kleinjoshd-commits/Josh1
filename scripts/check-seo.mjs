@@ -176,7 +176,7 @@ const VERBATIM = [
   ],
   [
     "/company",
-    "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.",
+    "Machines never receive account or routing numbers. Licensed financial partners handle settlement.",
   ],
   [
     "/machines/mfam/status",
@@ -188,7 +188,7 @@ const VERBATIM = [
   ],
   [
     "/",
-    "One integration for every way money moves. For people today, for machines tomorrow.",
+    "The payment layer for B2B platforms and autonomous machines.",
   ],
   [
     "/answers/physical-machine-payments-vs-ai-agent-payments",
@@ -211,9 +211,22 @@ const VERBATIM = [
     "Working today means MFAM does it now. Designed to means the design covers it and it is not working yet. Patent pending means a patent application has been filed.",
   ],
 ];
-const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
+const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status"]);
 const MEMBERSHIP_SENTENCE = "MPE is an NVIDIA Inception member.";
 const MEMBERSHIP_URL = "https://www.nvidia.com/en-us/startups/";
+const SITE_TAGLINE = "The payment layer for B2B platforms and autonomous machines.";
+const SITE_OPENING =
+  "Modern Pay Engine (MPE) is the payment layer for B2B platforms and autonomous machines. MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically.";
+const MARKETING_SETTLEMENT =
+  "Machines never receive account or routing numbers. Licensed financial partners handle settlement.";
+const NON_BANK_DISCLOSURE =
+  "MPE Solutions, Inc. is a technology company, not a bank, and does not hold customer funds. Licensed financial partners handle settlement.";
+const JPMORGAN_PROOF =
+  "MPE is an NVIDIA Inception member and is in JPMorgan's start-up banking program.";
+const B2B_BRIDGE =
+  "MPE is one software-first orchestration, spend-control, and tamper-evident audit system: B2B platforms use it for embedded commercial payments, and autonomous fleets are designed to use it for verified-work billing and settlement.";
+const HOMEPAGE_HERO_LEAD =
+  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. Launch without building your own payments stack.";
 const CUSTODY_LINE =
   "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.";
 const MFAM_DEFINITION =
@@ -314,7 +327,9 @@ const SITEMAP_LASTMOD_REQUIRED = {
   "/machines/mfam": "2026-12-30",
   "/machines/mfam/status": "2026-12-30",
   "/machines/payments": "2026-12-30",
-  "/company": "2026-12-26",
+  "/company": "2026-12-30",
+  "/answers/branded-worker-wallet": "2026-12-30",
+  "/answers/fleet-platform-payouts": "2026-12-30",
 };
 
 // Copy-check allowlist only. Do not render this address on the site.
@@ -565,6 +580,7 @@ function copyViolations(html, urlPath) {
     ["vercel.app", /vercel\.app/i],
     ["transmit", /transmit/i],
     ["No new licenses needed", /no new licenses needed/i],
+    ["No new licenses.", /no new licenses\./i],
     ["signed webhooks", /signed webhooks/i],
     ["in each market", /in each market/i],
     ["X-MPE-Signature", /X-MPE-Signature/],
@@ -640,6 +656,16 @@ function copyViolations(html, urlPath) {
     const match = pattern.exec(withoutJsonLd);
     if (match) hits.push(`${name}: ${snippet(withoutJsonLd, match.index)}`);
   }
+  const nameScanHtml =
+    urlPath === "/company"
+      ? decodeEntities(html)
+          .split(JPMORGAN_PROOF)
+          .join("")
+          .split(JPMORGAN_PROOF.replace(/'/g, "&#x27;"))
+          .join("")
+          .split(JPMORGAN_PROOF.replace(/'/g, "&apos;"))
+          .join("")
+      : html;
   const bannedNames = [
     ["J.P. Morgan", /J\.?\s*P\.?\s*Morgan|JPMorgan|JP Morgan/i],
     ["Kinexys", /Kinexys/i],
@@ -650,8 +676,14 @@ function copyViolations(html, urlPath) {
     ["Slava", /\bSlava\b/i],
   ];
   for (const [name, pattern] of bannedNames) {
-    const match = pattern.exec(html);
-    if (match) hits.push(`${name}: ${snippet(html, match.index)}`);
+    const match = pattern.exec(nameScanHtml);
+    if (match) hits.push(`${name}: ${snippet(nameScanHtml, match.index)}`);
+  }
+  const jsonLdText = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
+    .map((match) => match[1])
+    .join("\n");
+  if (/J\.?\s*P\.?\s*Morgan|JPMorgan|JP Morgan/i.test(jsonLdText)) {
+    hits.push("JPMorgan in JSON-LD");
   }
   if (/spacechain/i.test(html) && /\b(formerly|currently)\b/i.test(html)) {
     hits.push("SpaceChain alongside formerly or currently");
@@ -699,14 +731,13 @@ const ORG_ALTERNATE_NAMES = [
 ];
 const COMPANY_TITLE = "About Modern Pay Engine (MPE Solutions, Inc)";
 const COMPANY_DESCRIPTION =
-  "Modern Pay Engine is MPE Solutions, Inc. (Washington, DC), with Singapore affiliate MPE Solutions Pte. Ltd. MPE never takes custody of the money.";
+  "Modern Pay Engine is MPE Solutions, Inc. (Washington, DC), with Singapore affiliate MPE Solutions Pte. Ltd. Payment layer for B2B platforms.";
 const COMPANY_H1 = "MPE builds the software and never holds funds.";
 const COMPANY_CORPORATE_LINE =
   "Modern Pay Engine (MPE) is operated by MPE Solutions, Inc. (Washington, DC) and its Singapore affiliate, MPE Solutions Pte. Ltd.";
 const COMPANY_AFFILIATION_NOTE =
   "MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions.";
-const COMPANY_CUSTODY_NOTE =
-  "MPE never takes custody of the money. Licensed partners execute every payment. MPE is not a bank.";
+const COMPANY_CUSTODY_NOTE = NON_BANK_DISCLOSURE;
 const COMPANY_LEGAL_LINE =
   "MPE Solutions, Inc. is a Delaware corporation formed November 4, 2025. D-U-N-S Number 150001614. MPE Solutions Pte. Ltd. was incorporated in Singapore on September 15, 2026.";
 const COMPANY_FAQ = [
@@ -764,7 +795,7 @@ function assertPrimaryOrganization(urlPath, blocks) {
   }
   if (org.foundingDate !== "2025-11-04") fail(`${urlPath} Organization foundingDate mismatch`);
   if (org.logo?.url !== `${ORIGIN}/mpe-logo.png`) fail(`${urlPath} Organization logo mismatch`);
-  if (typeof org.slogan !== "string" || !org.slogan) fail(`${urlPath} Organization slogan missing`);
+  if (org.slogan !== SITE_TAGLINE) fail(`${urlPath} Organization slogan mismatch`);
   if (org.address?.addressLocality !== "Washington" || org.address?.addressRegion !== "DC") {
     fail(`${urlPath} Organization address mismatch`);
   }
@@ -794,14 +825,20 @@ function assertPrimaryOrganization(urlPath, blocks) {
   if (/jetson|isaac/i.test(identityFields)) {
     fail(`${urlPath} Organization memberOf or sameAs names Jetson or Isaac`);
   }
-  if (typeof org.description !== "string" || org.description.split(CUSTODY_LINE).length - 1 !== 1) {
-    fail(`${urlPath} Organization description must contain the custody line once`);
+  if (typeof org.description !== "string" || !org.description.startsWith(SITE_TAGLINE)) {
+    fail(`${urlPath} Organization description must start with the canonical tagline`);
   }
-  if (typeof org.description !== "string" || org.description.split("MPE never holds funds.").length - 1 !== 1) {
-    fail(`${urlPath} Organization description repeats the funds sentence`);
+  if (typeof org.description !== "string" || org.description.split(SITE_OPENING).length - 1 !== 1) {
+    fail(`${urlPath} Organization description must contain the canonical opening once`);
   }
   if (typeof org.description !== "string" || org.description.split(MEMBERSHIP_SENTENCE).length - 1 !== 1) {
     fail(`${urlPath} Organization description must keep the membership sentence once`);
+  }
+  if (typeof org.description === "string" && /J\.?\s*P\.?\s*Morgan|JPMorgan|JP Morgan/i.test(org.description)) {
+    fail(`${urlPath} Organization description must not name JPMorgan`);
+  }
+  if (org.partner || org.sponsor) {
+    fail(`${urlPath} Organization must not name a partner or sponsor`);
   }
   const subsidiary = orgs.filter((item) => item.name === "MPE Solutions Pte. Ltd.");
   if (subsidiary.length !== 1) fail(`${urlPath} missing MPE Solutions Pte. Ltd. organization`);
@@ -835,7 +872,7 @@ function assertCompanyPage(urlPath, html, decoded, types, blocks, title, descrip
   if (description !== COMPANY_DESCRIPTION) {
     fail(`${urlPath} description ${description} != ${COMPANY_DESCRIPTION}`);
   }
-  if (description.length !== 145) fail(`${urlPath} meta description is ${description.length} characters`);
+  if (description.length > 155) fail(`${urlPath} meta description is ${description.length} characters`);
 
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
     decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
@@ -860,6 +897,15 @@ function assertCompanyPage(urlPath, html, decoded, types, blocks, title, descrip
   }
   if (!decoded.includes(COMPANY_CUSTODY_NOTE)) {
     fail(`${urlPath} missing the custody and bank note`);
+  }
+  if (!decoded.includes(SITE_TAGLINE) || !decoded.includes(SITE_OPENING) || !decoded.includes(B2B_BRIDGE)) {
+    fail(`${urlPath} missing the Stage 2 tagline, opening, or B2B-to-MFAM bridge`);
+  }
+  if (!decoded.includes(JPMORGAN_PROOF)) {
+    fail(`${urlPath} missing the company background proof-point line`);
+  }
+  if (!decoded.includes(MARKETING_SETTLEMENT)) {
+    fail(`${urlPath} missing the marketing settlement line`);
   }
   if (!decoded.includes(COMPANY_LEGAL_LINE)) {
     fail(`${urlPath} missing the muted legal formation line`);
@@ -1416,6 +1462,10 @@ function checkPage(urlPath, html) {
   for (const image of socialImages) {
     if (!image.startsWith(`${ORIGIN}/`)) fail(`${urlPath} social image is not on the canonical origin: ${image}`);
   }
+  const ogImageAlts = metaBy(html, "property", "og:image:alt").map((tag) => attr(tag, "content"));
+  if (ogImageAlts.length !== 1 || ogImageAlts[0] !== SITE_TAGLINE) {
+    fail(`${urlPath} og:image:alt ${ogImageAlts.join(" | ")} != ${SITE_TAGLINE}`);
+  }
 
   const ogTitles = metaBy(html, "property", "og:title").map((tag) => attr(tag, "content"));
   const twitterTitles = metaBy(html, "name", "twitter:title").map((tag) => attr(tag, "content"));
@@ -1463,6 +1513,40 @@ function checkPage(urlPath, html) {
     fail(`${urlPath} FAQ text is missing from raw HTML`);
   }
   const decoded = decodeAttr(html);
+  if (urlPath === "/") {
+    if (!decoded.includes(SITE_TAGLINE) || !decoded.includes(SITE_OPENING) || !decoded.includes(B2B_BRIDGE)) {
+      fail(`${urlPath} missing the Stage 2 tagline, opening, or B2B-to-MFAM bridge`);
+    }
+    if (!decoded.includes(HOMEPAGE_HERO_LEAD)) {
+      fail(`${urlPath} missing the deduplicated homepage hero paragraph`);
+    }
+    const hero = html.match(/<section\b[^>]*class="[^"]*\bcineHero\b[^"]*"[\s\S]*?<\/section>/i);
+    const heroText = hero ? decodeAttr(hero[0].replace(/<[^>]+>/g, " ")) : "";
+    if (heroText.includes(SITE_OPENING)) {
+      fail(`${urlPath} hero still repeats the canonical opening sentence after the H1`);
+    }
+    if (!decoded.includes("financial authority layer")) {
+      fail(`${urlPath} missing financial authority layer`);
+    }
+    if (!decoded.includes("charging, landing and site fees")) {
+      fail(`${urlPath} missing charging, landing and site fees`);
+    }
+    if (!decoded.includes("Launch without building your own payments stack.")) {
+      fail(`${urlPath} missing the launch without building your own payments stack line`);
+    }
+    if (!decoded.includes("No. MPE Solutions, Inc. does not hold customer funds. Licensed financial partners handle settlement.")) {
+      fail(`${urlPath} missing the direct no-hold-funds FAQ answer`);
+    }
+    if (!decoded.includes("Talk to us")) fail(`${urlPath} missing Talk to us`);
+  }
+  if (urlPath === "/machines/mfam") {
+    if (!decoded.includes(`MPE's positioning: "${SITE_TAGLINE}"`)) {
+      fail(`${urlPath} missing the updated positioning line`);
+    }
+  }
+  if (!decoded.includes(NON_BANK_DISCLOSURE)) {
+    fail(`${urlPath} missing the sitewide non-bank disclosure`);
+  }
   if (urlPath === "/tools/card-revenue-calculator") {
     if (!types.includes("WebApplication")) fail(`${urlPath} JSON-LD missing WebApplication`);
     if (!types.includes("BreadcrumbList")) fail(`${urlPath} JSON-LD missing BreadcrumbList`);
@@ -1664,6 +1748,8 @@ function stripApprovedLicensed(text) {
     .split("exact program terms set with licensed partners")
     .join("")
     .split("The owner's own account; licensed partners execute every payment")
+    .join("")
+    .split("Licensed financial partners handle settlement.")
     .join("");
   return withoutApproved.replace(/<[^>]*>/g, "");
 }
@@ -1690,6 +1776,12 @@ function assertLicensedAllowlist() {
   }
   if (licensedRemains(`<meta name="description" content="${CUSTODY_LINE}">`)) {
     fail("licensed allow blocked line 6 inside a meta description");
+  }
+  if (licensedRemains(MARKETING_SETTLEMENT)) {
+    fail("licensed allow blocked the marketing settlement line");
+  }
+  if (licensedRemains(NON_BANK_DISCLOSURE)) {
+    fail("licensed allow blocked the non-bank disclosure");
   }
   const blocked = [
     "MPE is Licensed partners execute",
@@ -1979,16 +2071,19 @@ try {
   if (!llmsType.includes("text/plain")) fail(`llms.txt content-type ${llmsType}`);
   if (!llms.body.includes("https://modernpayengine.com")) fail("llms.txt missing canonical origin");
   if (!llms.body.includes("Patent pending, working today.")) fail("llms.txt missing MFAM status line");
-  if (!llms.body.includes("MPE never holds funds")) fail("llms.txt missing the funds line");
-  if (!llms.body.includes("MPE is not a bank.")) fail("llms.txt missing the bank line");
+  if (!llms.body.includes(MARKETING_SETTLEMENT)) fail("llms.txt missing the marketing settlement line");
+  if (!llms.body.includes(SITE_OPENING)) fail("llms.txt missing the canonical opening");
+  if (!llms.body.includes("with no custom hardware to manufacture or add")) {
+    fail("llms.txt missing the software-first no-custom-hardware line");
+  }
   const llmsRequired = [
     "MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/",
     `${MFAM_DEFINITION} The drone pays a charging pad when it lands, and the pad powers on only after a valid signed payment.`,
     `${JETSON_LINE} ${JETSON_NEXT}`,
-    CUSTODY_LINE,
+    MARKETING_SETTLEMENT,
     "Machines never receive account or routing numbers.",
     "U.S. Patent Application No. 64/096,334, assigned to MPE Solutions, Inc.",
-    "One integration for every way money moves. For people today, for machines tomorrow.",
+    SITE_TAGLINE,
   ];
   for (const line of llmsRequired) {
     if (!llms.body.includes(line)) fail(`llms.txt missing ${line}`);
@@ -2039,7 +2134,7 @@ try {
   if (llms.body.split(`${JETSON_LINE} ${JETSON_NEXT}`).length - 1 !== 1) {
     fail("llms.txt does not contain the Jetson honesty line once");
   }
-  if (llms.body.split(CUSTODY_LINE).length - 1 !== 1) fail("llms.txt does not contain line 6 once");
+  if (llms.body.split(MARKETING_SETTLEMENT).length - 1 !== 1) fail("llms.txt does not contain the settlement line once");
   if (llms.body.includes("MFAM is designed to let ships, satellites and trucks pay within the owner's rules.")) {
     fail("llms.txt still repeats the designed-for line as a second sentence");
   }
@@ -2049,6 +2144,7 @@ try {
   const llmsVisible = llms.body.replace(/modernpayengine\.com/gi, "");
   const llmsBanned = [
     [/\bprototype\b/i, "prototype"],
+    [/J\.?\s*P\.?\s*Morgan|JPMorgan|JP Morgan/i, "JPMorgan"],
     [/payengine/i, "PayEngine"],
     [/modernpay/i, "ModernPay"],
     [/\bMPE Inc\b/i, "MPE Inc"],
@@ -2080,6 +2176,7 @@ try {
     [/\bsandbox\b/i, "sandbox"],
     [/has flown/i, "has flown"],
     [/Request access/i, "Request access"],
+    [/no new licenses\./i, "No new licenses."],
   ];
   for (const [pattern, name] of llmsBanned) {
     if (name === "licensed") {

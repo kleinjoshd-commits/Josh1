@@ -17,6 +17,7 @@ export default function HeroFilm() {
             <p className="hpHeroKicker">{homepageCopy.heroKicker}</p>
             <h1>{claims.hero.headline}</h1>
             <p className="cineSub">{claims.hero.subheadline}</p>
+            <p className="cineSub">{homepageCopy.heroBridge}</p>
             <div className="btnRow">
               <a className="btnPrimary" href="#kyc">
                 {homepageCopy.bookCta}

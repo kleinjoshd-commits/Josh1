@@ -96,6 +96,8 @@ export default function Home() {
           <h2 id="mfam-title">{mfam.heading}</h2>
           <p className="hpLede">{mfam.category}</p>
           <p className="hpLede">{mfam.lede}</p>
+          <p className="hpLede">{mfam.independence}</p>
+          <p className="hpLede">{mfam.designedTo}</p>
           <p className="hpLede">{mfam.status}</p>
           <p className="hpLede">{mfam.drone}</p>
           <NvidiaInceptionLine className="hpLede" />

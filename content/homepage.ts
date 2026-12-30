@@ -2,17 +2,21 @@
  * Homepage copy. Short on purpose.
  */
 
-import { earnOnSpendLine } from "@/content/faq";
-import { mfamByMpe, mfamDroneLine, mfamStatusLine } from "@/content/mfam";
+import {
+  b2bMfamBridge,
+  b2bOutcomes,
+  marketingSettlementLine,
+} from "@/content/claims";
+import { mfamDroneLine, mfamStatusLine } from "@/content/mfam";
 
 export const homepageCopy = {
-  heroKicker:
-    "One integration for every way money moves. For people today, for machines tomorrow.",
-  bookCta: "Book a call",
+  heroKicker: "Modern Pay Engine (MPE)",
+  bookCta: "Talk to us",
   filmHeading: "Watch the film",
   playCta: "Play film",
   closeCta: "Close",
-  heroFine: "MPE never holds funds.",
+  heroFine: marketingSettlementLine,
+  heroBridge: b2bMfamBridge,
 
   capabilities: {
     heading: "What MPE does",
@@ -25,17 +29,17 @@ export const homepageCopy = {
       {
         icon: "payout",
         title: "Payouts",
-        body: "Bank, card, wallet, or cross-border.",
+        body: "Automated B2B payouts inside the platform.",
       },
       {
         icon: "wallet",
         title: "Wallets",
-        body: `Your branded wallet and card for the people you pay. ${earnOnSpendLine} MPE never holds the balances.`,
+        body: `Branded wallets for the people you pay. ${b2bOutcomes}`,
       },
       {
         icon: "card",
         title: "Cards",
-        body: `Your branded card, with spend controls. ${earnOnSpendLine}`,
+        body: "Virtual commercial cards with spend controls. Platforms can turn worker and contractor spend into a new revenue line. Launch without building your own payments stack.",
       },
       {
         icon: "identity",
@@ -45,7 +49,7 @@ export const homepageCopy = {
       {
         icon: "machine",
         title: "Machine payments",
-        body: "MFAM is identity and authority.",
+        body: "MFAM is MPE's financial authority layer for autonomous machines.",
       },
     ],
   },
@@ -58,7 +62,11 @@ export const homepageCopy = {
     eyebrow: "Machines",
     heading: "When the payer is a machine.",
     category: "Payments for physical autonomous machines.",
-    lede: `${mfamByMpe} is designed to give each machine its own identity, with no custom hardware to add. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Payment is designed to be made from the owner's own account.`,
+    lede: "MFAM (Machine Financial Authority Module) is MPE's financial authority layer for autonomous vehicles, drones, vessels, depots and connected fleets. MFAM is designed to run through existing operations control, telematics, and back-office software, or on the hardware a machine already carries, with no custom hardware to manufacture or add. MFAM is designed to turn verified flights, deliveries, charging, landing and site fees, and completed work into automated billing and payments.",
+    independence:
+      "MFAM is designed so that the owner sets and signs spending limits once, MPE independently verifies each job or session so the payee never approves its own charges, and both sides receive the same tamper-evident record.",
+    designedTo:
+      "MFAM is designed to let depots, vehicles, vessels and satellites pay within the owner's signed rules. Payment is designed to come from the owner's own account.",
     status: mfamStatusLine,
     drone: mfamDroneLine,
     points: [

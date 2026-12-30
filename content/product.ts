@@ -83,9 +83,9 @@ Response 201: { "transferId": "trf_...", "state": "Sent", ... }`,
 export const segments = [
   {
     title: "Platforms",
-    body: "Pay people from your app. Give them your branded card and earn a share of their card spend.",
+    body: "Bring commercial payments into your B2B platform. Branded wallets, virtual commercial cards, and automated B2B payouts. Launch without building your own payments stack.",
     detail:
-      "Pay people from your app. Give them your branded card and earn a share of their card spend.",
+      "Bring commercial payments into your B2B platform. Branded wallets, virtual commercial cards, and automated B2B payouts. Launch without building your own payments stack.",
     href: "/solutions/platforms",
   },
   {

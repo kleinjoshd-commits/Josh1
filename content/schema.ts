@@ -1,3 +1,4 @@
+import { siteOpening, siteTagline } from "@/content/claims";
 import {
   cliffLinkedIn,
   coleLinkedIn,
@@ -68,10 +69,8 @@ export const organizationGraph = {
         url: `${CANONICAL_ORIGIN}/mpe-logo.png`,
       },
       image: `${CANONICAL_ORIGIN}/og.png`,
-      slogan:
-        "One integration for every way money moves. For people today, for machines tomorrow.",
-      description:
-        `One integration for every way money moves. For people today, for machines tomorrow. MPE is orchestration and control software for payouts, branded wallets and cards, identity and machine payments. ${machineCustodyLine} ${nvidiaInceptionSentence}`,
+      slogan: siteTagline,
+      description: `${siteTagline} ${siteOpening} ${nvidiaInceptionSentence}`,
       address: {
         "@type": "PostalAddress",
         streetAddress: "14 Ridge Square NW, 3rd Floor",

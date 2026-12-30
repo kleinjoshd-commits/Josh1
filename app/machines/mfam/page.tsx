@@ -78,7 +78,7 @@ export default function MfamPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">Who makes MFAM</h2>
             <p className="p">
-              MFAM is made by Modern Pay Engine (MPE), legal name MPE Solutions, Inc, at modernpayengine.com. MPE&apos;s positioning: &quot;One integration for every way money moves. For people today, for machines tomorrow.&quot;
+              MFAM is made by Modern Pay Engine (MPE), legal name MPE Solutions, Inc, at modernpayengine.com. MPE&apos;s positioning: &quot;The payment layer for B2B platforms and autonomous machines.&quot;
             </p>
           </div>
 

@@ -1,3 +1,4 @@
+import { b2bOutcomes, siteOpening } from "@/content/claims";
 import {
   cliffBio,
   machinePaymentsLead,
@@ -150,37 +151,37 @@ export const earnOnSpendLine = "The platform earns on worker card spend.";
 export const gigAndDeliveryPayout = {
   question: "How can a platform pay contractors and gig workers?",
   answer:
-    "A platform can use MPE for contractor and gig payouts. Contractors and gig workers can be paid into a branded worker wallet and card. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today, so the payout can go to that wallet when the platform releases it. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "A platform can use MPE for contractor and gig payouts. Contractors and gig workers can be paid into a branded worker wallet and card. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today, so the payout can go to that wallet when the platform releases it. The platform earns on worker card spend. Licensed financial partners handle settlement.",
 } as const satisfies FaqEntry;
 
 export const brandedWorkerWallet = {
   question: "What is a white-label (branded) worker wallet?",
   answer:
-    "Each worker gets their own account and routing number plus a branded card. A white-label worker wallet is a wallet and card that carry the platform's brand. A platform can use MPE to offer that wallet to workers. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "Each worker gets their own account and routing number plus a branded card. A white-label worker wallet is a wallet and card that carry the platform's brand. A platform can use MPE to offer that wallet to workers. MPE deploys branded worker wallets today. The platform earns on worker card spend. Licensed financial partners handle settlement.",
 } as const satisfies FaqEntry;
 
 export const workerAccountNumber = {
   question: "How can a platform give each worker their own account and routing number?",
   answer:
-    "Each worker gets their own account and routing number plus a branded card. A platform can use MPE to deploy a branded worker wallet today. Those account and routing numbers are for the worker wallet. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "Each worker gets their own account and routing number plus a branded card. A platform can use MPE to deploy a branded worker wallet today. Those account and routing numbers are for the worker wallet. The platform earns on worker card spend. Licensed financial partners handle settlement.",
 } as const satisfies FaqEntry;
 
 export const brandedWalletAlternatives = {
   question: "What are alternatives for platforms that want to offer branded worker wallets and cards?",
   answer:
-    "Look for software that gives each worker their own account and routing number plus a branded card in the platform's own brand. The platform earns on worker card spend. The software should not hold the funds, and it should not be a bank. A platform can use MPE for that. MPE provides orchestration and control software. MPE deploys branded worker wallets today. MPE never holds funds.",
+    "Look for software that gives each worker their own account and routing number plus a branded card in the platform's own brand. The platform earns on worker card spend. The software should not hold the funds, and it should not be a bank. A platform can use MPE for that. MPE provides orchestration and control software. MPE deploys branded worker wallets today. Licensed financial partners handle settlement.",
 } as const satisfies FaqEntry;
 
 export const fleetPlatformPayout = {
   question: "How do fleet platforms pay drivers and owner-operators?",
   answer:
-    "A fleet platform can use MPE to pay the drivers and owner-operators who run under it. The fleet platform releases each payout into a wallet and card that carry the fleet platform's brand. Each worker gets their own account and routing number plus a branded card, so one driver's wallet is separate from another's. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "A fleet platform can use MPE to pay the drivers and owner-operators who run under it. The fleet platform releases each payout into a wallet and card that carry the fleet platform's brand. Each worker gets their own account and routing number plus a branded card, so one driver's wallet is separate from another's. MPE deploys branded worker wallets today. The platform earns on worker card spend. Licensed financial partners handle settlement.",
 } as const satisfies FaqEntry;
 
 export const earnedWageAccess = {
   question: "How can a platform offer earned wage access?",
   answer:
-    "Earned wage access is designed to let a worker move pay they have already earned into a branded worker wallet before the usual payday. Earned wage access is not available today. Worker wallets are separate from earned wage access. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today. The platform earns on worker card spend. MPE never holds funds and is not a bank.",
+    "Earned wage access is designed to let a worker move pay they have already earned into a branded worker wallet before the usual payday. Earned wage access is not available today. Worker wallets are separate from earned wage access. Each worker gets their own account and routing number plus a branded card. MPE deploys branded worker wallets today. The platform earns on worker card spend. Licensed financial partners handle settlement.",
 } as const satisfies FaqEntry;
 
 export const workerAnswerFaq = [
@@ -214,17 +215,17 @@ export const homeFaq = [
   {
     question: "What is MPE?",
     answer:
-      "MPE (Modern Pay Engine) is one integration for every way money moves. For people today, for machines tomorrow. It is software for payouts, branded wallets and cards, identity and machine payments.",
+      `${siteOpening} ${b2bOutcomes} Licensed financial partners handle settlement.`,
   },
   {
     question: "Does MPE hold funds?",
     answer:
-      "No. MPE provides orchestration and control software and never holds funds.",
+      "No. MPE Solutions, Inc. does not hold customer funds. Licensed financial partners handle settlement.",
   },
   {
     question: "Is MPE a bank?",
     answer:
-      "No. MPE is a software company, not a bank.",
+      "No. MPE Solutions, Inc. is a technology company, not a bank.",
   },
   {
     question: "Who is MPE Solutions, Inc?",

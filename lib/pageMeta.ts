@@ -20,7 +20,7 @@ export function pageMeta(path: SeoPath): Metadata {
           url: "/og.png",
           width: 1200,
           height: 630,
-          alt: "One integration for every way money moves.",
+          alt: "The payment layer for B2B platforms and autonomous machines.",
         },
       ],
     },

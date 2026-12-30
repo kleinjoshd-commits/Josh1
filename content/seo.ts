@@ -6,9 +6,9 @@ export const CANONICAL_ORIGIN = `https://${siteConfig.domain}`;
 
 export const pageSeo = {
   "/": {
-    title: "Modern Pay Engine (MPE) - One integration for every way money moves",
+    title: "The payment layer for B2B platforms and autonomous machines | MPE",
     description:
-      "One integration for every way money moves. For people today, for machines tomorrow. Payouts, branded wallets and cards. MPE never holds funds.",
+      "The payment layer for B2B platforms and autonomous machines. Branded wallets, virtual commercial cards, and automated B2B payouts.",
   },
   "/platform": {
     title: "Platform: payouts, wallets, cards and identity in one API",
@@ -121,7 +121,7 @@ export const pageSeo = {
   "/company": {
     title: "About Modern Pay Engine (MPE Solutions, Inc)",
     description:
-      "Modern Pay Engine is MPE Solutions, Inc. (Washington, DC), with Singapore affiliate MPE Solutions Pte. Ltd. MPE never takes custody of the money.",
+      "Modern Pay Engine is MPE Solutions, Inc. (Washington, DC), with Singapore affiliate MPE Solutions Pte. Ltd. Payment layer for B2B platforms.",
   },
   ...answerPageSeo,
   "/answers/physical-machine-payments-vs-ai-agent-payments": {
@@ -149,9 +149,9 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/machines/mfam/status": "2026-12-30",
   "/machines/payments": "2026-12-30",
   "/machines/site-operators": "2026-12-30",
-  "/company": "2026-12-26",
+  "/company": "2026-12-30",
   "/answers": "2026-12-30",
-  "/answers/fleet-platform-payouts": "2026-12-26",
+  "/answers/fleet-platform-payouts": "2026-12-30",
   "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-30",
   "/answers/x402-physical-machine-payments": "2026-12-30",
   "/solutions/platforms": "2026-12-26",
@@ -160,8 +160,11 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/solutions/platforms/auto-transport": "2026-12-26",
   "/solutions/platforms/payroll-cards": "2026-12-26",
   "/tools/card-revenue-calculator": "2026-12-26",
-  "/answers/branded-worker-wallet": "2026-12-26",
-  "/answers/worker-account-and-routing-number": "2026-12-26",
+  "/answers/branded-worker-wallet": "2026-12-30",
+  "/answers/gig-and-delivery-payouts": "2026-12-30",
+  "/answers/worker-account-and-routing-number": "2026-12-30",
+  "/answers/branded-wallet-alternatives": "2026-12-30",
+  "/answers/earned-wage-access": "2026-12-30",
   "/llms.txt": "2026-12-30",
 };
 
