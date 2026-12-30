@@ -96,6 +96,7 @@ const FAQ_PATHS = new Set([
   "/answers/earned-wage-access",
   "/answers/physical-machine-payments-vs-ai-agent-payments",
   "/answers/x402-physical-machine-payments",
+  "/company",
 ]);
 // Approved spec descriptions are longer than the usual snippet cap.
 const LONG_META_OK = new Set([
@@ -313,6 +314,7 @@ const SITEMAP_LASTMOD_REQUIRED = {
   "/machines/mfam": "2026-12-30",
   "/machines/mfam/status": "2026-12-30",
   "/machines/payments": "2026-12-30",
+  "/company": "2026-12-26",
 };
 
 // Copy-check allowlist only. Do not render this address on the site.
@@ -683,8 +685,37 @@ function assertPhysicalMachineRolloutPage(urlPath, html, decoded, title, descrip
 }
 
 const ORG_DISAMBIGUATION =
-  "MPE Solutions, Inc (Delaware, modernpayengine.com) is not affiliated with other companies named MPE Solutions, and MPE Solutions Pte Ltd (Singapore) is its affiliate. MPE (Modern Pay Engine), by MPE Solutions, Inc, a Delaware corporation, is not affiliated with PayEngine, ModernPay, MPE Inc (medical devices) or MPE Services (HVAC).";
-const ORG_SAME_AS = ["https://www.linkedin.com/company/mpesolutions"];
+  "Modern Pay Engine is the name used by MPE Solutions, Inc., a Delaware corporation formed November 4, 2025, based in Washington, DC, at modernpayengine.com. MPE Solutions Pte. Ltd. (Singapore, incorporated September 15, 2026) is the Singapore affiliate of MPE Solutions, Inc. MPE Solutions, Inc. is not affiliated with other companies named MPE Solutions.";
+const ORG_SAME_AS = [
+  "https://www.linkedin.com/company/mpesolutions",
+  "https://www.crunchbase.com/organization/mpe-4ff4",
+];
+const ORG_ALTERNATE_NAMES = [
+  "MPE",
+  "MPE Solutions, Inc",
+  "MPE Solutions, Inc.",
+  "MPE Solutions",
+  "Modern Pay Engine (MPE)",
+];
+const COMPANY_TITLE = "About Modern Pay Engine (MPE Solutions, Inc)";
+const COMPANY_DESCRIPTION =
+  "Modern Pay Engine is MPE Solutions, Inc. (Washington, DC), with Singapore affiliate MPE Solutions Pte. Ltd. MPE never takes custody of the money.";
+const COMPANY_H1 = "MPE builds the software and never holds funds.";
+const COMPANY_CORPORATE_LINE =
+  "Modern Pay Engine (MPE) is operated by MPE Solutions, Inc. (Washington, DC) and its Singapore affiliate, MPE Solutions Pte. Ltd.";
+const COMPANY_AFFILIATION_NOTE =
+  "MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions.";
+const COMPANY_CUSTODY_NOTE =
+  "MPE never takes custody of the money. Licensed partners execute every payment. MPE is not a bank.";
+const COMPANY_LEGAL_LINE =
+  "MPE Solutions, Inc. is a Delaware corporation formed November 4, 2025. D-U-N-S Number 150001614. MPE Solutions Pte. Ltd. was incorporated in Singapore on September 15, 2026.";
+const COMPANY_FAQ = [
+  {
+    question: "Is MPE Solutions the same company as Modern Pay Engine?",
+    answer:
+      "Yes. Modern Pay Engine (MPE) is operated by MPE Solutions, Inc. (Washington, DC) at modernpayengine.com, alongside its Singapore affiliate, MPE Solutions Pte. Ltd. MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions.",
+  },
+];
 
 function collectOrganizations(node, found = []) {
   if (!node || typeof node !== "object") return found;
@@ -719,12 +750,29 @@ function assertPrimaryOrganization(urlPath, blocks) {
   if (sameAs.length !== ORG_SAME_AS.length || ORG_SAME_AS.some((url, index) => sameAs[index] !== url)) {
     fail(`${urlPath} Organization sameAs must be only ${ORG_SAME_AS.join(", ")}`);
   }
-  if (org.alternateName?.join("|") !== "MPE|MPE Solutions, Inc") {
+  if (JSON.stringify(org.alternateName) !== JSON.stringify(ORG_ALTERNATE_NAMES)) {
     fail(`${urlPath} Organization alternateName mismatch`);
   }
   if (org.duns !== "150001614") fail(`${urlPath} Organization duns mismatch`);
-  if (org.identifier?.value !== "150001614" || org.identifier?.name !== "D-U-N-S Number") {
+  if (
+    org.identifier?.["@type"] !== "PropertyValue" ||
+    org.identifier?.propertyID !== "DUNS" ||
+    org.identifier?.value !== "150001614" ||
+    org.identifier?.name !== "D-U-N-S Number"
+  ) {
     fail(`${urlPath} Organization D-U-N-S identifier mismatch`);
+  }
+  if (org.foundingDate !== "2025-11-04") fail(`${urlPath} Organization foundingDate mismatch`);
+  if (org.logo?.url !== `${ORIGIN}/mpe-logo.png`) fail(`${urlPath} Organization logo mismatch`);
+  if (typeof org.slogan !== "string" || !org.slogan) fail(`${urlPath} Organization slogan missing`);
+  if (org.address?.addressLocality !== "Washington" || org.address?.addressRegion !== "DC") {
+    fail(`${urlPath} Organization address mismatch`);
+  }
+  if (!Array.isArray(org.founder) || org.founder.length < 2) fail(`${urlPath} Organization founders missing`);
+  if (!Array.isArray(org.employee) || org.employee.length < 1) fail(`${urlPath} Organization employees missing`);
+  if (!org.subjectOf) fail(`${urlPath} Organization subjectOf missing`);
+  if (JSON.stringify(org.sameAs).toLowerCase().includes("dnb")) {
+    fail(`${urlPath} Organization sameAs must not include a D&B URL`);
   }
   if (org.url !== ORIGIN) fail(`${urlPath} Organization url ${org.url}`);
   const memberOf = org.memberOf;
@@ -755,12 +803,79 @@ function assertPrimaryOrganization(urlPath, blocks) {
   if (typeof org.description !== "string" || org.description.split(MEMBERSHIP_SENTENCE).length - 1 !== 1) {
     fail(`${urlPath} Organization description must keep the membership sentence once`);
   }
-  const subsidiary = orgs.filter((item) => item.name === "MPE Solutions Pte Ltd");
-  if (subsidiary.length !== 1) fail(`${urlPath} missing MPE Solutions Pte Ltd organization`);
+  const subsidiary = orgs.filter((item) => item.name === "MPE Solutions Pte. Ltd.");
+  if (subsidiary.length !== 1) fail(`${urlPath} missing MPE Solutions Pte. Ltd. organization`);
   for (const item of subsidiary) {
-    if (item.disambiguatingDescription || item.sameAs || item.alternateName) {
+    if (item.disambiguatingDescription || item.sameAs) {
       fail(`${urlPath} Singapore organization reuses the parent identity fields`);
     }
+    if (item.legalName !== "MPE Solutions Pte Ltd") {
+      fail(`${urlPath} Singapore organization legalName mismatch`);
+    }
+    if (JSON.stringify(item.alternateName) !== JSON.stringify(["MPE Solutions Pte Ltd", "MPE Solutions Pte. Ltd."])) {
+      fail(`${urlPath} Singapore organization alternateName mismatch`);
+    }
+    if (item.foundingDate !== "2026-09-15") {
+      fail(`${urlPath} Singapore organization foundingDate mismatch`);
+    }
+    if (item.description !== "Singapore affiliate of MPE Solutions, Inc., the company behind Modern Pay Engine.") {
+      fail(`${urlPath} Singapore organization description mismatch`);
+    }
+    if (item.parentOrganization?.["@id"] !== `${ORIGIN}/#org`) {
+      fail(`${urlPath} Singapore organization parentOrganization mismatch`);
+    }
+    if (item.address?.addressCountry !== "SG") {
+      fail(`${urlPath} Singapore organization address mismatch`);
+    }
+  }
+}
+
+function assertCompanyPage(urlPath, html, decoded, types, blocks, title, description) {
+  if (title !== COMPANY_TITLE) fail(`${urlPath} title ${title} != ${COMPANY_TITLE}`);
+  if (description !== COMPANY_DESCRIPTION) {
+    fail(`${urlPath} description ${description} != ${COMPANY_DESCRIPTION}`);
+  }
+  if (description.length !== 145) fail(`${urlPath} meta description is ${description.length} characters`);
+
+  const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
+    decodeAttr(match[1].replace(/<[^>]+>/g, "").trim()),
+  );
+  if (h1s.length !== 1) fail(`${urlPath} has ${h1s.length} H1 elements`);
+  if (h1s[0] !== COMPANY_H1) fail(`${urlPath} H1 ${h1s[0]} != ${COMPANY_H1}`);
+  if (!decoded.includes("The people building MPE.")) {
+    fail(`${urlPath} missing the team section heading`);
+  }
+
+  const hero = html.match(/<section\b[^>]*class="[^"]*\bemeraldBand\b[^"]*"[\s\S]*?<\/section>/i);
+  const heroText = hero ? decodeAttr(hero[0].replace(/<[^>]+>/g, " ")) : "";
+  if (/150001614|D-U-N-S|November 4, 2025|September 15, 2026/i.test(heroText)) {
+    fail(`${urlPath} hero copy leads with formation details or the D-U-N-S number`);
+  }
+
+  if (!decoded.includes(COMPANY_CORPORATE_LINE)) {
+    fail(`${urlPath} missing the corporate identity line`);
+  }
+  if (!decoded.includes(COMPANY_AFFILIATION_NOTE)) {
+    fail(`${urlPath} missing the unaffiliated-name note`);
+  }
+  if (!decoded.includes(COMPANY_CUSTODY_NOTE)) {
+    fail(`${urlPath} missing the custody and bank note`);
+  }
+  if (!decoded.includes(COMPANY_LEGAL_LINE)) {
+    fail(`${urlPath} missing the muted legal formation line`);
+  }
+  if (!html.includes('class="companyEntityLegal"') && !html.includes("class='companyEntityLegal'")) {
+    fail(`${urlPath} legal formation line is not in the muted footer text`);
+  }
+
+  if (!types.includes("FAQPage")) fail(`${urlPath} JSON-LD missing FAQPage`);
+  const visible = visibleFaq(html);
+  const fromSchema = schemaFaq(blocks);
+  if (JSON.stringify(visible) !== JSON.stringify(COMPANY_FAQ)) {
+    fail(`${urlPath} visible FAQ mismatch`);
+  }
+  if (JSON.stringify(fromSchema) !== JSON.stringify(COMPANY_FAQ)) {
+    fail(`${urlPath} FAQPage questions or answers mismatch`);
   }
 }
 
@@ -1433,6 +1548,9 @@ function checkPage(urlPath, html) {
   }
   if (urlPath === "/solutions/platforms/payroll-cards") {
     assertPayrollCardsPage(urlPath, html, decoded, types, blocks, title, description);
+  }
+  if (urlPath === "/company") {
+    assertCompanyPage(urlPath, html, decoded, types, blocks, title, description);
   }
   if (urlPath === "/machines/site-operators") {
     assertSiteOperatorsPage(urlPath, html, decoded, types, blocks, title, description);

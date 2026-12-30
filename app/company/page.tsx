@@ -1,7 +1,10 @@
 import Image from "next/image";
+import HomeFaq from "@/components/HomeFaq";
+import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
 import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
 import RequestAccess from "@/components/RequestAccess";
+import { companyFaq, faqPageSchema } from "@/content/faq";
 import {
   cliffBio,
   cliffLinkedIn,
@@ -65,6 +68,7 @@ const team: TeamMember[] = [
 export default function CompanyPage() {
   return (
     <main className="sitePage">
+      <JsonLd data={faqPageSchema(companyFaq)} />
       <Nav />
 
       <section className="emeraldBand">
@@ -126,7 +130,23 @@ export default function CompanyPage() {
         </div>
       </section>
 
+      <HomeFaq items={companyFaq} />
+
       <RequestAccess />
+
+      <section className="companyEntity" aria-label="Company identity">
+        <div className="container">
+          <p className="companyEntityLine">
+            Modern Pay Engine (MPE) is operated by MPE Solutions, Inc. (Washington, DC) and its Singapore affiliate, MPE Solutions Pte. Ltd.
+          </p>
+          <p className="companyEntityNote">
+            MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions. MPE never takes custody of the money. Licensed partners execute every payment. MPE is not a bank.
+          </p>
+          <p className="companyEntityLegal">
+            MPE Solutions, Inc. is a Delaware corporation formed November 4, 2025. D-U-N-S Number 150001614. MPE Solutions Pte. Ltd. was incorporated in Singapore on September 15, 2026.
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
