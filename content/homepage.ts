@@ -39,7 +39,7 @@ export const homepageCopy = {
       {
         icon: "card",
         title: "Cards",
-        body: "Virtual commercial cards with spend controls. Platforms can turn worker and contractor spend into a new revenue line. No new licenses.",
+        body: "Virtual commercial cards with spend controls. Platforms can turn worker and contractor spend into a new revenue line. Launch without building your own payments stack.",
       },
       {
         icon: "identity",
@@ -64,7 +64,7 @@ export const homepageCopy = {
     category: "Payments for physical autonomous machines.",
     lede: "MFAM (Machine Financial Authority Module) is MPE's financial authority layer for autonomous vehicles, drones, vessels, depots and connected fleets. MFAM is designed to run through existing operations control, telematics, and back-office software, or on the hardware a machine already carries, with no custom hardware to manufacture or add. MFAM is designed to turn verified flights, deliveries, charging, landing and site fees, and completed work into automated billing and payments.",
     independence:
-      "The owner sets and signs spending limits once, MPE independently verifies each job or session so the payee never approves its own charges, and both sides receive the same tamper-evident record.",
+      "MFAM is designed so that the owner sets and signs spending limits once, MPE independently verifies each job or session so the payee never approves its own charges, and both sides receive the same tamper-evident record.",
     designedTo:
       "MFAM is designed to let depots, vehicles, vessels and satellites pay within the owner's signed rules. Payment is designed to come from the owner's own account.",
     status: mfamStatusLine,

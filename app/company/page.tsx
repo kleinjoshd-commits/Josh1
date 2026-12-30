@@ -2,7 +2,6 @@ import Image from "next/image";
 import HomeFaq from "@/components/HomeFaq";
 import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
-import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
 import RequestAccess from "@/components/RequestAccess";
 import {
   b2bMfamBridge,
@@ -87,7 +86,6 @@ export default function CompanyPage() {
             {b2bOutcomes} {b2bMfamBridge}
           </p>
           <p className="ebSub">{marketingSettlementLine}</p>
-          <NvidiaInceptionLine className="ebSub" />
         </div>
       </section>
 

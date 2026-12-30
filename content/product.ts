@@ -83,9 +83,9 @@ Response 201: { "transferId": "trf_...", "state": "Sent", ... }`,
 export const segments = [
   {
     title: "Platforms",
-    body: "Bring commercial payments into your B2B platform. Branded wallets, virtual commercial cards, and automated B2B payouts. No new licenses.",
+    body: "Bring commercial payments into your B2B platform. Branded wallets, virtual commercial cards, and automated B2B payouts. Launch without building your own payments stack.",
     detail:
-      "Bring commercial payments into your B2B platform. Branded wallets, virtual commercial cards, and automated B2B payouts. No new licenses.",
+      "Bring commercial payments into your B2B platform. Branded wallets, virtual commercial cards, and automated B2B payouts. Launch without building your own payments stack.",
     href: "/solutions/platforms",
   },
   {

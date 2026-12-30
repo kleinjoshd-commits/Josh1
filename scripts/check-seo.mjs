@@ -211,7 +211,7 @@ const VERBATIM = [
     "Working today means MFAM does it now. Designed to means the design covers it and it is not working yet. Patent pending means a patent application has been filed.",
   ],
 ];
-const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status", "/company"]);
+const MEMBERSHIP_LINK_PATHS = new Set(["/", "/machines/mfam", "/machines/mfam/status"]);
 const MEMBERSHIP_SENTENCE = "MPE is an NVIDIA Inception member.";
 const MEMBERSHIP_URL = "https://www.nvidia.com/en-us/startups/";
 const SITE_TAGLINE = "The payment layer for B2B platforms and autonomous machines.";
@@ -226,7 +226,7 @@ const JPMORGAN_PROOF =
 const B2B_BRIDGE =
   "MPE is one software-first orchestration, spend-control, and tamper-evident audit system: B2B platforms use it for embedded commercial payments, and autonomous fleets are designed to use it for verified-work billing and settlement.";
 const HOMEPAGE_HERO_LEAD =
-  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. No new licenses.";
+  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. Launch without building your own payments stack.";
 const CUSTODY_LINE =
   "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.";
 const MFAM_DEFINITION =
@@ -580,6 +580,7 @@ function copyViolations(html, urlPath) {
     ["vercel.app", /vercel\.app/i],
     ["transmit", /transmit/i],
     ["No new licenses needed", /no new licenses needed/i],
+    ["No new licenses.", /no new licenses\./i],
     ["signed webhooks", /signed webhooks/i],
     ["in each market", /in each market/i],
     ["X-MPE-Signature", /X-MPE-Signature/],
@@ -1530,8 +1531,11 @@ function checkPage(urlPath, html) {
     if (!decoded.includes("charging, landing and site fees")) {
       fail(`${urlPath} missing charging, landing and site fees`);
     }
-    if (!decoded.includes("No new licenses.")) {
-      fail(`${urlPath} missing No new licenses.`);
+    if (!decoded.includes("Launch without building your own payments stack.")) {
+      fail(`${urlPath} missing the launch without building your own payments stack line`);
+    }
+    if (!decoded.includes("No. MPE Solutions, Inc. does not hold customer funds. Licensed financial partners handle settlement.")) {
+      fail(`${urlPath} missing the direct no-hold-funds FAQ answer`);
     }
     if (!decoded.includes("Talk to us")) fail(`${urlPath} missing Talk to us`);
   }
@@ -2172,6 +2176,7 @@ try {
     [/\bsandbox\b/i, "sandbox"],
     [/has flown/i, "has flown"],
     [/Request access/i, "Request access"],
+    [/no new licenses\./i, "No new licenses."],
   ];
   for (const [pattern, name] of llmsBanned) {
     if (name === "licensed") {

@@ -26,11 +26,11 @@ export const siteOpening =
 
 /** B2B-first outcomes. No percentage claims or invented numbers. */
 export const b2bOutcomes =
-  "MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces. Platforms can turn worker and contractor spend into a new revenue line. No new licenses.";
+  "MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces. Platforms can turn worker and contractor spend into a new revenue line. Launch without building your own payments stack.";
 
 /** Homepage hero paragraph after the H1. Does not repeat the canonical opening sentence. */
 export const homepageHeroLead =
-  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. No new licenses.";
+  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. Launch without building your own payments stack.";
 
 /** One-sentence B2B-to-MFAM bridge. */
 export const b2bMfamBridge =

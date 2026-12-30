@@ -220,7 +220,7 @@ export const homeFaq = [
   {
     question: "Does MPE hold funds?",
     answer:
-      "Licensed financial partners handle settlement.",
+      "No. MPE Solutions, Inc. does not hold customer funds. Licensed financial partners handle settlement.",
   },
   {
     question: "Is MPE a bank?",
