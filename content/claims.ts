@@ -28,6 +28,10 @@ export const siteOpening =
 export const b2bOutcomes =
   "MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces. Platforms can turn worker and contractor spend into a new revenue line. No new licenses.";
 
+/** Homepage hero paragraph after the H1. Does not repeat the canonical opening sentence. */
+export const homepageHeroLead =
+  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. No new licenses.";
+
 /** One-sentence B2B-to-MFAM bridge. */
 export const b2bMfamBridge =
   "MPE is one software-first orchestration, spend-control, and tamper-evident audit system: B2B platforms use it for embedded commercial payments, and autonomous fleets are designed to use it for verified-work billing and settlement.";
@@ -65,7 +69,7 @@ export const claims = {
   /** Homepage hero. Kicker lives in content/homepage.ts. */
   hero: {
     headline: siteTagline,
-    subheadline: `${siteOpening} ${b2bOutcomes}`,
+    subheadline: homepageHeroLead,
   },
 
   /** Hero strip. Same figures as the network map. Not market-size claims. */

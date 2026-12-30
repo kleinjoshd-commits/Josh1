@@ -1,3 +1,4 @@
+import { b2bOutcomes, siteOpening } from "@/content/claims";
 import {
   cliffBio,
   machinePaymentsLead,
@@ -214,7 +215,7 @@ export const homeFaq = [
   {
     question: "What is MPE?",
     answer:
-      "The payment layer for B2B platforms and autonomous machines. Modern Pay Engine (MPE) brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces. Platforms can turn worker and contractor spend into a new revenue line. No new licenses. Licensed financial partners handle settlement.",
+      `${siteOpening} ${b2bOutcomes} Licensed financial partners handle settlement.`,
   },
   {
     question: "Does MPE hold funds?",

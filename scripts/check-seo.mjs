@@ -225,6 +225,8 @@ const JPMORGAN_PROOF =
   "MPE is an NVIDIA Inception member and is in JPMorgan's start-up banking program.";
 const B2B_BRIDGE =
   "MPE is one software-first orchestration, spend-control, and tamper-evident audit system: B2B platforms use it for embedded commercial payments, and autonomous fleets are designed to use it for verified-work billing and settlement.";
+const HOMEPAGE_HERO_LEAD =
+  "MPE brings commercial payments directly into B2B software platforms and lets autonomous machines pay and get paid automatically. MPE powers branded wallets, virtual commercial cards, and automated B2B payouts directly inside B2B platforms and marketplaces, turning worker and contractor spend into a new revenue line. No new licenses.";
 const CUSTODY_LINE =
   "Machines never receive account or routing numbers. MPE never holds funds. Licensed partners execute every payment.";
 const MFAM_DEFINITION =
@@ -1514,6 +1516,14 @@ function checkPage(urlPath, html) {
     if (!decoded.includes(SITE_TAGLINE) || !decoded.includes(SITE_OPENING) || !decoded.includes(B2B_BRIDGE)) {
       fail(`${urlPath} missing the Stage 2 tagline, opening, or B2B-to-MFAM bridge`);
     }
+    if (!decoded.includes(HOMEPAGE_HERO_LEAD)) {
+      fail(`${urlPath} missing the deduplicated homepage hero paragraph`);
+    }
+    const hero = html.match(/<section\b[^>]*class="[^"]*\bcineHero\b[^"]*"[\s\S]*?<\/section>/i);
+    const heroText = hero ? decodeAttr(hero[0].replace(/<[^>]+>/g, " ")) : "";
+    if (heroText.includes(SITE_OPENING)) {
+      fail(`${urlPath} hero still repeats the canonical opening sentence after the H1`);
+    }
     if (!decoded.includes("financial authority layer")) {
       fail(`${urlPath} missing financial authority layer`);
     }
@@ -2059,6 +2069,9 @@ try {
   if (!llms.body.includes("Patent pending, working today.")) fail("llms.txt missing MFAM status line");
   if (!llms.body.includes(MARKETING_SETTLEMENT)) fail("llms.txt missing the marketing settlement line");
   if (!llms.body.includes(SITE_OPENING)) fail("llms.txt missing the canonical opening");
+  if (!llms.body.includes("with no custom hardware to manufacture or add")) {
+    fail("llms.txt missing the software-first no-custom-hardware line");
+  }
   const llmsRequired = [
     "MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/",
     `${MFAM_DEFINITION} The drone pays a charging pad when it lands, and the pad powers on only after a valid signed payment.`,
