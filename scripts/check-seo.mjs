@@ -591,6 +591,7 @@ function copyViolations(html, urlPath) {
     ["best price", /best price/i],
     ["coming soon", /coming soon/i],
     ["sandbox", /\bsandbox\b/i],
+    ["has flown", /has flown/i],
     ["Request access", /Request access/i],
   ];
   for (const [name, pattern] of checks) {
@@ -1864,7 +1865,7 @@ try {
   if (!llms.body.includes("MPE is not a bank.")) fail("llms.txt missing the bank line");
   const llmsRequired = [
     "MPE is an NVIDIA Inception member. https://www.nvidia.com/en-us/startups/",
-    `${MFAM_DEFINITION} ${DRONE_DEMO}`,
+    `${MFAM_DEFINITION} The drone pays a charging pad when it lands, and the pad powers on only after a valid signed payment.`,
     `${JETSON_LINE} ${JETSON_NEXT}`,
     CUSTODY_LINE,
     "Machines never receive account or routing numbers.",
@@ -1959,6 +1960,7 @@ try {
     [/best price/i, "best price"],
     [/coming soon/i, "coming soon"],
     [/\bsandbox\b/i, "sandbox"],
+    [/has flown/i, "has flown"],
     [/Request access/i, "Request access"],
   ];
   for (const [pattern, name] of llmsBanned) {

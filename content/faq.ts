@@ -94,12 +94,12 @@ export const mfamStatusFaq = [
   {
     question: "What does MFAM do today?",
     answer:
-      "It gives each machine its own identity through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add. The owner sets signed spending rules. MFAM checks every payment against those rules and signs only the ones that fit, then records every step in a signed, tamper-evident log.",
+      "It gives our drone its own MFAM identity. The owner sets signed spending rules. MFAM checks every payment against those rules and signs only the ones that fit, then records every step in a signed, tamper-evident log.",
   },
   {
     question: "What is designed but not working yet?",
     answer:
-      "Offline use with queued payments replayed in order, and the uses for ships, trucks and satellites. Real settlement through payment partners, from the owner's own funded account, is next.",
+      "MFAM is designed to give machines their own identity through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add. Offline use with queued payments replayed in order, and the uses for ships, trucks and satellites. Real settlement through payment partners, from the owner's own funded account, is next.",
   },
   {
     question: "Which machines is MFAM designed for?",
