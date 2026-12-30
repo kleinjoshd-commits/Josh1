@@ -8,7 +8,7 @@ import {
 } from "@/content/faq";
 
 export const answerIndexIntro =
-  "A platform can use MPE for a branded worker wallet and card, and for international payouts. Each worker gets their own account and routing number plus a branded card. The platform earns on worker card spend. MPE deploys branded worker wallets today. MPE never holds funds and is not a bank.";
+  "A platform can use MPE for a branded worker wallet and card, and for international payouts. Each worker gets their own account and routing number plus a branded card. The platform earns on worker card spend. MPE deploys branded worker wallets today. Licensed financial partners handle settlement.";
 
 export const answerIndexSeo = {
   title: "Worker payout answers | Modern Pay Engine",
@@ -97,7 +97,7 @@ export const answerPages = [
       "Each worker gets their own account and routing number plus a branded card.",
       "The wallet and card carry the fleet platform's brand.",
       "The platform earns on worker card spend.",
-      "MPE deploys branded worker wallets today. MPE never holds funds and is not a bank.",
+      "MPE deploys branded worker wallets today. Licensed financial partners handle settlement.",
     ] as const,
     closing: {
       lead: "For machines that pay: ",
@@ -130,7 +130,7 @@ export const answerPages = [
       "Earned wage access is not available today.",
       "Worker wallets are separate. Each worker gets their own account and routing number plus a branded card.",
       "The platform earns on worker card spend.",
-      "MPE never holds funds and is not a bank.",
+      "Licensed financial partners handle settlement.",
     ] as const,
   },
 ] as const;

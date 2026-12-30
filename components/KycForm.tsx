@@ -191,7 +191,7 @@ export default function KycForm({
               </button>
               <p className="kycFine">
                 No obligation. A person replies, and nothing is shared beyond
-                MPE. MPE never holds funds.
+                MPE. Licensed financial partners handle settlement.
               </p>
             </div>
           </form>

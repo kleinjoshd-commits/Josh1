@@ -4,6 +4,14 @@ import JsonLd from "@/components/JsonLd";
 import Nav from "@/components/Nav";
 import NvidiaInceptionLine from "@/components/NvidiaInceptionLine";
 import RequestAccess from "@/components/RequestAccess";
+import {
+  b2bMfamBridge,
+  b2bOutcomes,
+  jpmorganProofPoint,
+  marketingSettlementLine,
+  nonBankDisclosure,
+  siteOpening,
+} from "@/content/claims";
 import { companyFaq, faqPageSchema } from "@/content/faq";
 import {
   cliffBio,
@@ -14,7 +22,6 @@ import {
   joshLinkedIn,
   kokRieBio,
   kokRieLinkedIn,
-  machineCustodyLine,
 } from "@/content/mfam";
 import { pageMeta } from "@/lib/pageMeta";
 
@@ -75,12 +82,11 @@ export default function CompanyPage() {
         <div className="ebWrap">
           <div className="ebTag">Company</div>
           <h1>MPE builds the software and never holds funds.</h1>
+          <p className="ebSub">{siteOpening}</p>
           <p className="ebSub">
-            Orchestration for platforms, fintechs, businesses without an app, and operators of machines. {machineCustodyLine}
+            {b2bOutcomes} {b2bMfamBridge}
           </p>
-          <p className="ebSub">
-            MPE builds machine identity and delegated payment authority for physical autonomous machines, and orchestration for people and platforms.
-          </p>
+          <p className="ebSub">{marketingSettlementLine}</p>
           <NvidiaInceptionLine className="ebSub" />
         </div>
       </section>
@@ -130,6 +136,13 @@ export default function CompanyPage() {
         </div>
       </section>
 
+      <section className="deckLight">
+        <div className="container deckInner">
+          <h2 className="homeSectionTitle">Company background</h2>
+          <p className="p">{jpmorganProofPoint}</p>
+        </div>
+      </section>
+
       <HomeFaq items={companyFaq} />
 
       <RequestAccess />
@@ -140,7 +153,7 @@ export default function CompanyPage() {
             Modern Pay Engine (MPE) is operated by MPE Solutions, Inc. (Washington, DC) and its Singapore affiliate, MPE Solutions Pte. Ltd.
           </p>
           <p className="companyEntityNote">
-            MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions. MPE never takes custody of the money. Licensed partners execute every payment. MPE is not a bank.
+            MPE Solutions, Inc. is not affiliated with other companies that use the name MPE Solutions. {nonBankDisclosure}
           </p>
           <p className="companyEntityLegal">
             MPE Solutions, Inc. is a Delaware corporation formed November 4, 2025. D-U-N-S Number 150001614. MPE Solutions Pte. Ltd. was incorporated in Singapore on September 15, 2026.
