@@ -79,8 +79,8 @@ const layerComparison = [
   },
   {
     layer: "MFAM, Machine Financial Authority Module (Modern Pay Engine)",
-    designed: "Designed to give each physical machine its own hardware identity and to sign a payment when it fits the owner's signed rules",
-    identifies: "The exact physical machine, with identity designed to be held in hardware",
+    designed: "Designed to give each physical machine its own identity and to sign a payment when it fits the owner's signed rules, with no custom hardware to add",
+    identifies: "The exact physical machine, using secure hardware it already carries or existing site software",
     limits: "The owner, in signed rules on the machine",
     money: "The owner's existing account. Licensed partners execute every payment. MPE never takes custody of the money.",
     fit: "Physical machines such as drones, robots, vehicles, ships and satellites that pay at chargers, pads, ports and sites",
@@ -91,7 +91,7 @@ const layerNote =
   "Descriptions of x402, MPP and Mastercard Agent Pay for Machines summarize their public documentation and announcements as of December 2026. Modern Pay Engine is not affiliated with, endorsed by, or partnered with the organizations behind them. MFAM is designed to sit beside payment protocols and networks as the identity and authority layer on the machine, not to replace them.";
 
 const needs = [
-  "Machine identity. The machine has its own identity, and the signing key is designed to be held on a chip and never leave it. A software key can be copied or moved. A key held in a chip is designed not to be.",
+  "Machine identity. The machine has its own identity, and the signing key is designed to stay with that exact machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add. A software key can be copied or moved.",
   "Delegated payment authority. The owner signs the rules: a per-payment limit, a total limit, an offline budget, and which payees and categories the machine may pay.",
   "A check on every payment. Each payment is checked against the owner's rules before it is signed. Anything over the limit, from a fake charging pad, or sent to the wrong account is refused and never signed.",
   "A record. Each step is kept in a signed, tamper-evident log the owner can review.",
@@ -102,12 +102,12 @@ const faq = [
   {
     question: "How are payments for physical autonomous machines different from AI agent payments?",
     answer:
-      "AI agent payments are about software buying software, inside accounts a person already controls. Payments for physical autonomous machines add a machine that acts in the real world, may be offline, and must prove it is the exact machine its owner authorized. MFAM is designed to give a machine its own hardware identity and the authority to pay within its owner's rules.",
+      "AI agent payments are about software buying software, inside accounts a person already controls. Payments for physical autonomous machines add a machine that acts in the real world, may be offline, and must prove it is the exact machine its owner authorized. MFAM is designed to give a machine its own identity and the authority to pay within its owner's rules, with no custom hardware to add.",
   },
   {
     question: "Why does a drone or robot need its own identity to pay?",
     answer:
-      "A software key or credential can be copied or moved, so it does not prove which machine is asking. MFAM is designed to keep the machine's identity and signing key on a chip so they never leave the hardware. A charger can then check that the request comes from that exact machine, not a copy.",
+      "A software key or credential can be copied or moved, so it does not prove which machine is asking. MFAM is designed to keep the machine's identity and signing key with that exact machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add. A charger can then check that the request comes from that exact machine, not a copy.",
   },
   {
     question: "How does an owner limit what an autonomous machine can spend?",
@@ -137,7 +137,7 @@ const faq = [
   {
     question: "Does MFAM replace x402 or the Machine Payments Protocol?",
     answer:
-      "No. x402 and MPP define how a payment request and proof travel between a client and a service. MFAM is designed to handle a different layer: the machine's hardware identity and the owner's spending authority. They can work together.",
+      "No. x402 and MPP define how a payment request and proof travel between a client and a service. MFAM is designed to handle a different layer: the machine's identity and the owner's spending authority, using existing onboard secure hardware or existing site and back-office software, with no custom hardware to add. They can work together.",
   },
   {
     question: "Can a machine pay from its owner's existing account instead of a balance held for the machine?",
@@ -158,7 +158,7 @@ const articleSchema = {
       author: { "@id": `${CANONICAL_ORIGIN}/#org` },
       publisher: { "@id": `${CANONICAL_ORIGIN}/#org` },
       datePublished: "2026-12-11",
-      dateModified: "2026-12-28",
+      dateModified: "2026-12-30",
       about: [
         { "@type": "Thing", "name": "Payments for physical autonomous machines" },
         { "@type": "Thing", "name": "Machine identity and delegated payment authority" },
@@ -290,7 +290,7 @@ export default function PhysicalMachinePaymentsPage() {
           </div>
 
           <div className="sectionBlock">
-            <h2 className="homeSectionTitle">Why a software-only tool does not cover this</h2>
+            <h2 className="homeSectionTitle">Why an agent wallet alone does not cover physical machines</h2>
             <p className="p">
               Tools built for software agents often start from a credential or a card issued to the agent. A credential can be copied or shared, and it does not say which physical machine is asking or where it is. For a drone at a remote charging pad, the other side needs to know it is that exact machine, acting inside limits its owner set. That is a machine identity and delegated payment authority problem, and it sits beside the payment itself.
             </p>

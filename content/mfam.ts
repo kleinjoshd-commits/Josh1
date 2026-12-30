@@ -12,7 +12,11 @@ export const mfamDesignedForLine =
 
 /** The only machine described as running today. Does not repeat "It works on a drone today." */
 export const mfamDroneLine =
-  "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.";
+  "MFAM works on a drone today, paying a charging pad when it lands, and the pad powers on only after a valid signed payment.";
+
+/** Software-first MFAM. No custom hardware to manufacture or add. */
+export const mfamSoftwareFirstLine =
+  "MFAM is designed to run through existing operations control, telematics, and back-office software, or on the secure hardware a machine already carries where present. There is no custom hardware to manufacture or add to a vehicle, aircraft, or vessel.";
 
 /** Opening definition on /machines/mfam. Approved four sentences, replacing the old definition. */
 export const mfamDefinition =
@@ -51,7 +55,7 @@ export const patentCitation =
 
 /** First half of the shared machines paragraph. It does not include the designed-for line. */
 export const mfamLimitsLine =
-  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account.";
+  "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own identity and the authority to pay within its owner's rules, from the owner's own account, with no custom hardware to manufacture or add.";
 
 /** Shared machines paragraph. The designed-for sentence is inside it, so a page that prints this line should not print mfamDesignedForLine again. */
 export const mfamVisibleLine = `${mfamLimitsLine} ${mfamDesignedForLine} ${mfamStatusLine}`;
@@ -86,13 +90,13 @@ export const coleBio =
 export const coleLinkedIn = "https://www.linkedin.com/in/cole-mahoney-67978b144/";
 
 export const shipsLead =
-  "A ship or satellite can pay for services on its own when two things are true: it has a hardware identity, and it has authority from its owner to pay within set rules. MFAM (Machine Financial Authority Module) by Modern Pay Engine is designed to give a machine both. The machine's systems ask. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules, and payment is designed to be made from the owner's own funded account. MPE never holds funds.";
+  "A ship or satellite can pay for services on its own when two things are true: it can prove which machine it is, and it has authority from its owner to pay within set rules. MFAM (Machine Financial Authority Module) by Modern Pay Engine is designed to give a machine both, with no custom hardware to manufacture or add. MFAM is designed to run through existing operations control, telematics, and back-office software, or on the secure hardware a machine already carries where present. The machine's systems ask. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules, and payment is designed to be made from the owner's own funded account. MPE never holds funds.";
 
 export const hardwareLead =
-  "A machine that pays needs a hardware identity. A software key can be copied or moved; a key held in a chip is designed never to leave it. MFAM (Machine Financial Authority Module) by Modern Pay Engine is designed to put the machine's identity and signing key on the chip. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.";
+  "A machine that pays needs an identity a charger, pad, or site can trust. MFAM (Machine Financial Authority Module) by Modern Pay Engine is designed to give a machine that identity and to initiate and sign only the payments that fit the owner's signed rules. There is no custom hardware to manufacture or add to a vehicle, aircraft, or vessel. MFAM is designed to bind identity to the secure hardware a machine already carries where present, or to run through existing site, operations control, telematics, and back-office software.";
 
 export const chargingLead =
-  "An electric vehicle, robot or drone can pay for its own charging when it has a hardware identity and authority from its owner to pay within set rules. MFAM (Machine Financial Authority Module) by Modern Pay Engine (MPE) is designed to give a machine both, with every payment designed to be made from the owner's own account.";
+  "An electric vehicle, robot or drone can pay for its own charging when it can prove which machine it is and has authority from its owner to pay within set rules. MFAM (Machine Financial Authority Module) by Modern Pay Engine (MPE) is designed to give a machine both, with every payment designed to be made from the owner's own account. There is no custom hardware to manufacture or add. For vehicles and robots, MFAM is designed to run through existing operations control, telematics, and back-office software, or on the secure hardware a machine already carries where present.";
 
 export const mfamLead =
   "MFAM is the Machine Financial Authority Module, made by Modern Pay Engine (MPE): identity and authority for machines. MFAM is designed to initiate and sign only the payments that fit the owner's signed rules. Payment is designed to be made from the owner's own account.";
@@ -118,6 +122,6 @@ export const addedMachineGuides = [
   {
     href: "/answers/physical-machine-payments-vs-ai-agent-payments",
     title: "How are payments for physical autonomous machines different from AI agent payments?",
-    body: "Machine identity and owner-set limits, beyond software-only agent payments.",
+    body: "Machine identity and owner-set limits, beyond an agent wallet alone.",
   },
 ] as const;

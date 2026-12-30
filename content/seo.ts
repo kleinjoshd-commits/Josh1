@@ -28,12 +28,12 @@ export const pageSeo = {
   "/machines/hardware-identity": {
     title: "Hardware identity for machine payments | MFAM by Modern Pay Engine",
     description:
-      "Why machine payments need an identity designed to live in hardware, and how MFAM (Machine Financial Authority Module) by Modern Pay Engine is designed to provide it.",
+      "How MFAM is designed to give a paying machine an identity with no custom hardware to add, using existing secure hardware or site software.",
   },
   "/machines/charging": {
     title: "How can an EV, robot or drone pay for charging on its own? | MFAM by Modern Pay Engine",
     description:
-      "An EV, robot or drone can pay for its own charging with a hardware identity and owner-set authority. MFAM by Modern Pay Engine is designed to give it both.",
+      "An EV, robot or drone can pay for its own charging with its own identity and owner-set authority. MFAM by Modern Pay Engine is designed to give it both.",
   },
   "/machines/ev-depot-charging": {
     title: "EV Depot and Fleet Charging Payments | MFAM by MPE",
@@ -132,28 +132,28 @@ export const pageSeo = {
   "/answers/x402-physical-machine-payments": {
     title: "x402 and Physical Machine Payments at the Edge | MPE",
     description:
-      "x402 lets software pay for APIs over HTTP. Physical machines also need hardware identity and owner-set spending authority at the edge. How the layers fit.",
+      "x402 lets software pay for APIs over HTTP. Physical machines also need their own identity and owner-set spending authority at the edge. How the layers fit.",
   },
 } as const;
 
 /** Real lastmod for pages this release changes. Other URLs keep the build date. */
 export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
-  "/": "2026-12-11",
-  "/machines": "2026-12-28",
-  "/machines/ships-and-satellites": "2026-12-28",
-  "/machines/hardware-identity": "2026-12-11",
-  "/machines/charging": "2026-12-11",
-  "/machines/ev-depot-charging": "2026-12-28",
-  "/machines/drone-charging": "2026-12-28",
-  "/machines/mfam": "2026-12-28",
-  "/machines/mfam/status": "2026-12-11",
-  "/machines/payments": "2026-12-11",
-  "/machines/site-operators": "2026-12-28",
+  "/": "2026-12-30",
+  "/machines": "2026-12-30",
+  "/machines/ships-and-satellites": "2026-12-30",
+  "/machines/hardware-identity": "2026-12-30",
+  "/machines/charging": "2026-12-30",
+  "/machines/ev-depot-charging": "2026-12-30",
+  "/machines/drone-charging": "2026-12-30",
+  "/machines/mfam": "2026-12-30",
+  "/machines/mfam/status": "2026-12-30",
+  "/machines/payments": "2026-12-30",
+  "/machines/site-operators": "2026-12-30",
   "/company": "2026-12-11",
-  "/answers": "2026-12-11",
+  "/answers": "2026-12-30",
   "/answers/fleet-platform-payouts": "2026-12-26",
-  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-28",
-  "/answers/x402-physical-machine-payments": "2026-12-28",
+  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-30",
+  "/answers/x402-physical-machine-payments": "2026-12-30",
   "/solutions/platforms": "2026-12-26",
   "/solutions/platforms/aggregate-hauling": "2026-12-26",
   "/solutions/platforms/construction-crews": "2026-12-26",
@@ -162,7 +162,7 @@ export const SITEMAP_LASTMOD: Partial<Record<SeoPath | "/llms.txt", string>> = {
   "/tools/card-revenue-calculator": "2026-12-26",
   "/answers/branded-worker-wallet": "2026-12-26",
   "/answers/worker-account-and-routing-number": "2026-12-26",
-  "/llms.txt": "2026-12-26",
+  "/llms.txt": "2026-12-30",
 };
 
 export type SeoPath = keyof typeof pageSeo;

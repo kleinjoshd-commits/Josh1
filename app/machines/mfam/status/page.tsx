@@ -27,18 +27,18 @@ const statusPage = {
   url: pageUrl,
   name: "MFAM status",
   description: `${mfamStatusLine} ${mfamDesignedForLine} ${patentCitation} ${nvidiaInceptionSentence} ${mfamJetsonLine} ${mfamJetsonNextLine}`,
-  dateModified: "2026-12-11",
+  dateModified: "2026-12-30",
   subjectOf: patentApplication,
 } as const;
 
 const workingToday = [
-  "Gives each machine its own MFAM identity, with a signing key held in a locked secure chip.",
-  "Lets the owner set signed spending rules (a per-payment limit, a total limit and an offline budget) and lower them live.",
+  "Gives each machine its own MFAM identity, using the secure hardware the machine already carries where present, or existing site and back-office software, with no custom hardware to add.",
+  "Lets the owner set signed spending rules (a per-payment limit, a total limit and an offline budget) and lower them right away.",
   "Checks every payment against those rules, then signs it for the machine.",
   "Stops bad payments cold: anything over the limit, from a fake charging pad, or sent to the wrong account is refused and never signed.",
   "Records every step in a signed, tamper-evident log.",
   mfamDroneLine,
-  "Runs on a small computer, with a phone as the screen.",
+  "Works as software on a computer the operator already has, with a phone as the screen.",
 ] as const;
 
 const designedTo = [
@@ -46,7 +46,7 @@ const designedTo = [
 ] as const;
 
 const designedFor = [
-  "Ships: MFAM is designed to bind the vessel's IMO identity to a secure chip on board, so the ship can sign for what it used and pay within the owner's limits.",
+  "Ships: MFAM is designed to bind the vessel's IMO identity to the secure hardware the vessel already carries, or to run through existing operations control and back-office software, with no custom hardware to add, so the ship can sign for what it used and pay within the owner's limits.",
   "Trucks: MFAM is designed to let a truck pay for charging and tolls on its own, within its owner's limits.",
   "Satellites: MFAM is designed to let a satellite pay for ground station passes and data relay, within its owner's limits.",
 ] as const;
@@ -71,7 +71,7 @@ const glance = [
 ] as const;
 
 const claimRows = [
-  ["A machine has its own MFAM identity, with a signing key held in a locked secure chip", "Working today"],
+  ["A machine has its own MFAM identity, using secure hardware it already carries or existing site software", "Working today"],
   ["The owner sets signed spending rules: a per-payment limit, a total limit and an offline budget", "Working today"],
   ["Every payment is checked against those rules, then signed", "Working today"],
   [
@@ -84,7 +84,7 @@ const claimRows = [
     "Working today",
   ],
   ["MFAM keeps working offline, then replays queued payments in order", "Designed to"],
-  ["Ships: the vessel's IMO identity is bound to a secure chip on board", "Designed to"],
+  ["Ships: the vessel's IMO identity is bound to secure hardware it already carries, or handled in existing back-office software", "Designed to"],
   ["Trucks: pay for charging and tolls within the owner's limits", "Designed to"],
   ["Satellites: pay for ground station passes and data relay within the owner's limits", "Designed to"],
   ["Robots and electric vehicles pay for charging", "Designed to"],
@@ -125,7 +125,7 @@ export default function MfamStatusPage() {
           <NvidiaInceptionLine className="ebSub" />
           <p className="ebSub">{mfamJetsonLine}</p>
           <p className="ebSub">{mfamJetsonNextLine}</p>
-          <p className="ebSub">Last updated: December 11, 2026</p>
+          <p className="ebSub">Last updated: December 30, 2026</p>
           {glance.map((item) => (
             <div key={item.title}>
               <h2 className="glanceTitle">{item.title}</h2>

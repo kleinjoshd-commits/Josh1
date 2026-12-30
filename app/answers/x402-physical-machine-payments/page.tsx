@@ -35,10 +35,10 @@ const layerComparison = [
     fit: "Agents paying for APIs and digital services",
   },
   {
-    layer: "Hardware identity and owner-set authority at the edge (MFAM)",
+    layer: "Machine identity and owner-set authority at the edge (MFAM)",
     question: "Is this the exact machine, and does its owner allow this payment?",
     runs: "Designed to run on the machine, at the edge",
-    identity: "The exact physical machine, with identity designed to be held in hardware",
+    identity: "The exact physical machine, using secure hardware it already carries or existing site software",
     authority: "The owner, in signed rules",
     payment: "Designed to be paid from the owner's existing account. Licensed partners execute every payment.",
     fit: "Physical machines paying at chargers, pads, ports, depots and sites",
@@ -62,7 +62,7 @@ const faq = [
   {
     question: "Why does a physical machine need hardware identity to pay?",
     answer:
-      "A software key or credential can be copied or moved. MFAM is designed to keep the machine's identity in hardware, so a charger or site can check that the request comes from that exact machine, not a copy.",
+      "A software key or credential can be copied or moved. MFAM is designed to keep the machine's identity with that exact machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add, so a charger or site can check that the request comes from that exact machine, not a copy.",
   },
   {
     question: "Does MFAM replace x402?",
@@ -88,7 +88,7 @@ const articleSchema = {
       author: { "@id": `${CANONICAL_ORIGIN}/#org` },
       publisher: { "@id": `${CANONICAL_ORIGIN}/#org` },
       datePublished: "2026-12-28",
-      dateModified: "2026-12-28",
+      dateModified: "2026-12-30",
       about: [
         { "@type": "Thing", name: "x402", url: "https://www.x402.org" },
         { "@type": "Thing", name: "Physical machine payments" },

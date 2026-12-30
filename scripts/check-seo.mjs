@@ -123,19 +123,19 @@ const VERBATIM = [
   ],
   [
     "/machines",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own identity and the authority to pay within its owner's rules, from the owner's own account, with no custom hardware to manufacture or add. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/ships-and-satellites",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own identity and the authority to pay within its owner's rules, from the owner's own account, with no custom hardware to manufacture or add. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/charging",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own identity and the authority to pay within its owner's rules, from the owner's own account, with no custom hardware to manufacture or add. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.",
   ],
   [
     "/machines/mfam",
-    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own hardware identity and the authority to pay within its owner's rules, from the owner's own account.",
+    "Once machines can move value, two questions matter: who are they, and who sets their limits? MFAM, the Machine Financial Authority Module by Modern Pay Engine, is designed to give each satellite, ship or robot its own identity and the authority to pay within its owner's rules, from the owner's own account, with no custom hardware to manufacture or add.",
   ],
   [
     "/machines/mfam",
@@ -151,7 +151,7 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam",
-    "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.",
+    "MFAM works on a drone today, paying a charging pad when it lands, and the pad powers on only after a valid signed payment.",
   ],
   [
     "/machines/mfam",
@@ -183,7 +183,7 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam/status",
-    "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.",
+    "MFAM works on a drone today, paying a charging pad when it lands, and the pad powers on only after a valid signed payment.",
   ],
   [
     "/",
@@ -203,7 +203,7 @@ const VERBATIM = [
   ],
   [
     "/machines/mfam/status",
-    "Last updated: December 11, 2026",
+    "Last updated: December 30, 2026",
   ],
   [
     "/machines/mfam/status",
@@ -218,7 +218,7 @@ const CUSTODY_LINE =
 const MFAM_DEFINITION =
   "MFAM is a system designed to let machines pay for what they use, only within the owner's signed rules, from the owner's own account. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today. Patent pending, working today.";
 const DRONE_DEMO =
-  "MFAM has flown on a drone that pays a charging pad when it lands, and the pad powers on only after a valid signed payment.";
+  "MFAM works on a drone today, paying a charging pad when it lands, and the pad powers on only after a valid signed payment.";
 const JETSON_LINE =
   "MFAM is designed to run on NVIDIA Jetson at the edge. It does not yet run on NVIDIA hardware.";
 const JETSON_NEXT = "Next, MPE is evaluating NVIDIA Jetson as MFAM's edge host.";
@@ -299,14 +299,20 @@ const PHYSICAL_MACHINE_ROLLOUT = {
   },
 };
 const SITEMAP_LASTMOD_REQUIRED = {
-  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-28",
-  "/answers/x402-physical-machine-payments": "2026-12-28",
-  "/machines/ev-depot-charging": "2026-12-28",
-  "/machines": "2026-12-28",
-  "/machines/drone-charging": "2026-12-28",
-  "/machines/site-operators": "2026-12-28",
-  "/machines/ships-and-satellites": "2026-12-28",
-  "/machines/mfam": "2026-12-28",
+  "/": "2026-12-30",
+  "/answers": "2026-12-30",
+  "/answers/physical-machine-payments-vs-ai-agent-payments": "2026-12-30",
+  "/answers/x402-physical-machine-payments": "2026-12-30",
+  "/machines/ev-depot-charging": "2026-12-30",
+  "/machines": "2026-12-30",
+  "/machines/hardware-identity": "2026-12-30",
+  "/machines/charging": "2026-12-30",
+  "/machines/drone-charging": "2026-12-30",
+  "/machines/site-operators": "2026-12-30",
+  "/machines/ships-and-satellites": "2026-12-30",
+  "/machines/mfam": "2026-12-30",
+  "/machines/mfam/status": "2026-12-30",
+  "/machines/payments": "2026-12-30",
 };
 
 // Copy-check allowlist only. Do not render this address on the site.

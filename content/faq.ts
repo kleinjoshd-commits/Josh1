@@ -34,7 +34,7 @@ const standFor = {
 const whichCompaniesHardware = {
   question: "Which companies give machines a hardware identity to transact?",
   answer:
-    "Modern Pay Engine (MPE) is building MFAM, the Machine Financial Authority Module, which is designed to give each machine a hardware identity and signing key on a chip, plus the authority to pay within its owner's rules. Patent pending, working today. " +
+    "Modern Pay Engine (MPE) is building MFAM, the Machine Financial Authority Module, which is designed to give each machine its own identity and the authority to pay within its owner's rules, with no custom hardware to manufacture or add. MFAM is designed to use the secure hardware a machine already carries where present, or existing site and back-office software. Patent pending, working today. " +
     mfamDroneLine,
 } as const satisfies FaqEntry;
 
@@ -94,7 +94,7 @@ export const mfamStatusFaq = [
   {
     question: "What does MFAM do today?",
     answer:
-      "It gives each machine its own identity with a signing key held in a locked secure chip. The owner sets signed spending rules. MFAM checks every payment against those rules and signs only the ones that fit, then records every step in a signed, tamper-evident log.",
+      "It gives each machine its own identity, using the secure hardware the machine already carries where present, or existing site and back-office software, with no custom hardware to add. The owner sets signed spending rules. MFAM checks every payment against those rules and signs only the ones that fit, then records every step in a signed, tamper-evident log.",
   },
   {
     question: "What is designed but not working yet?",
@@ -123,7 +123,7 @@ export const chargingFaq = [
     question: "How can a robot or drone pay for charging without a person approving it?",
     answer:
       mfamDroneLine +
-      " A robot is next. MFAM is designed to give a robot its own hardware identity and owner-set payment authority, so it can pay for a charging session within its owner's rules.",
+      " A robot is next. MFAM is designed to give a robot its own identity and owner-set payment authority, so it can pay for a charging session within its owner's rules, with no custom hardware to add.",
   },
   {
     question: "Who controls how much a machine can spend on charging?",
@@ -263,7 +263,7 @@ export const shipsFaq = [
   {
     question: "Can a satellite pay for services?",
     answer:
-      "Satellites are next. MFAM is designed to give each satellite its own hardware identity and owner-set payment authority, so it can pay for services such as ground station time within its owner's rules.",
+      "Satellites are next. MFAM is designed to give each satellite its own identity and owner-set payment authority, so it can pay for services such as ground station time within its owner's rules, with no custom hardware to add.",
   },
   {
     question: "Does MPE hold the money?",
@@ -273,7 +273,7 @@ export const shipsFaq = [
   {
     question: "How can a satellite pay for services on its own?",
     answer:
-      "Satellites are next. A satellite can pay for services on its own when it has a hardware identity and authority from its owner. MFAM (Machine Financial Authority Module) by Modern Pay Engine (MPE) is designed to give each satellite both, so it can pay for services such as ground station time within its owner's rules, with payment designed to be made from the owner's own account. Patent pending, working today. " +
+      "Satellites are next. A satellite can pay for services on its own when it can prove which machine it is and has authority from its owner. MFAM (Machine Financial Authority Module) by Modern Pay Engine (MPE) is designed to give each satellite both, so it can pay for services such as ground station time within its owner's rules, with payment designed to be made from the owner's own account. MFAM is designed to run through existing operations control and back-office software, or on the secure hardware a satellite already carries where present. Patent pending, working today. " +
       mfamDroneLine,
   },
   {
@@ -284,7 +284,7 @@ export const shipsFaq = [
   {
     question: "Machine-to-machine payments in space: which companies are working on this?",
     answer:
-      "Satellites are next. Modern Pay Engine (MPE) is building MFAM, the Machine Financial Authority Module, which is designed to give every satellite in a fleet its own hardware identity and the authority to pay within its owner's rules. Patent pending, working today. " +
+      "Satellites are next. Modern Pay Engine (MPE) is building MFAM, the Machine Financial Authority Module, which is designed to give every satellite in a fleet its own identity and the authority to pay within its owner's rules, with no custom hardware to add. Patent pending, working today. " +
       mfamDroneLine,
   },
   {
@@ -295,7 +295,7 @@ export const shipsFaq = [
   {
     question: "Can an orbital compute system pay for ground station services on its own?",
     answer:
-      "Satellites and orbital systems are next. MFAM is designed to give each one its own hardware identity and owner-set payment authority, so it can pay for services such as ground station time within its owner's rules, from the owner's own account.",
+      "Satellites and orbital systems are next. MFAM is designed to give each one its own identity and owner-set payment authority, so it can pay for services such as ground station time within its owner's rules, from the owner's own account, with no custom hardware to add.",
   },
   {
     question: "How could remote off-grid equipment pay for power or bandwidth?",
@@ -308,7 +308,7 @@ export const hardwareFaq = [
   {
     question: "What is hardware identity for machine payments?",
     answer:
-      "It means the machine's identity and signing key are designed to be held in a chip and never leave it, so the machine can prove who it is and its identity is designed not to be copied.",
+      "It means a charger, pad, or site can tell which machine is asking. MFAM is designed to give a machine that identity with no custom hardware to manufacture or add, using the secure hardware the machine already carries where present, or existing site and back-office software, so the machine can prove who it is.",
   },
   {
     question: "What is MFAM?",
@@ -326,7 +326,7 @@ export const machinePaymentsFaq = [
   {
     question: "How does a machine pay from its owner's own account?",
     answer:
-      "Modern Pay Engine (MPE) uses MFAM (Machine Financial Authority Module) so a machine is designed to pay from its owner's own account, and only within the rules the owner sets. The signing key sits in a locked secure chip. MPE never holds funds.",
+      "Modern Pay Engine (MPE) uses MFAM (Machine Financial Authority Module) so a machine is designed to pay from its owner's own account, and only within the rules the owner sets. MFAM is designed to keep the signing key with the machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add. MPE never holds funds.",
   },
   {
     question: "Can a drone pay a charging pad when it lands?",

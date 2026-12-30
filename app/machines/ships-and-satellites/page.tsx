@@ -15,8 +15,8 @@ export const metadata = pageMeta(path);
 
 const sections = [
   {
-    title: "Why a machine needs a hardware identity",
-    body: "The identity and signing key are designed to live on the MFAM chip and never leave the hardware, so the machine's identity is designed to resist spoofing and copying.",
+    title: "Why a machine needs its own identity",
+    body: "The identity and signing key are designed to stay with that exact machine, using the secure hardware it already carries where present, or existing operations control and back-office software, with no custom hardware to add, so the machine's identity is designed to resist spoofing and copying.",
   },
   {
     title: "How a payment works",
@@ -55,7 +55,7 @@ const passApproaches = [
   {
     approach: "Machine identity and owner-set authority (MFAM, designed to)",
     approves: "No person per pass; the owner's signed rules decide",
-    identified: "The exact satellite or system, with identity designed to be held in hardware",
+    identified: "The exact satellite or system, using secure hardware it already carries or existing back-office software",
     limits: "The owner, in signed rules",
     money: "The owner's own account; licensed partners execute every payment",
   },
@@ -73,7 +73,7 @@ const articleSchema = {
       author: { "@id": `${CANONICAL_ORIGIN}/#org` },
       publisher: { "@id": `${CANONICAL_ORIGIN}/#org` },
       datePublished: "2026-12-11",
-      dateModified: "2026-12-28",
+      dateModified: "2026-12-30",
       about: [
         { "@type": "Thing", name: "Satellite and ground station payments" },
         { "@type": "Thing", name: "Orbital machine payments" },
@@ -127,7 +127,7 @@ export default function ShipsAndSatellitesPage() {
               How could a satellite or orbital system pay for ground station time?
             </h2>
             <p className="p">
-              A satellite or orbital compute system is designed to pay for a ground station pass when it can prove which machine it is and show that its owner allows the payment. MFAM is designed to give each satellite its own hardware identity and to sign a payment for ground station time or data relay when it fits the owner&apos;s signed rules. Payment is designed to come from the owner&apos;s own account. Licensed partners execute every payment. MPE never takes custody of the money. Satellites are next. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.
+              A satellite or orbital compute system is designed to pay for a ground station pass when it can prove which machine it is and show that its owner allows the payment. MFAM is designed to give each satellite its own identity and to sign a payment for ground station time or data relay when it fits the owner&apos;s signed rules, with no custom hardware to add. MFAM is designed to run through existing operations control and back-office software, or on the secure hardware a satellite already carries where present. Payment is designed to come from the owner&apos;s own account. Licensed partners execute every payment. MPE never takes custody of the money. Satellites are next. MFAM is designed for ships, trucks, drones and satellites. It works on a drone today.
             </p>
             <p className="p">
               Remote and off-grid equipment, such as telemetry stations and remote sensors, faces a similar problem: the machine is far from its owner, may be offline for stretches, and still needs to pay for power, bandwidth or access within limits its owner set. MFAM is designed to keep working offline within the owner&apos;s offline budget and sync queued payments when the connection returns.
