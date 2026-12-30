@@ -89,7 +89,7 @@ const padApproaches = [
   {
     approach: "Machine identity and owner-set authority (MFAM)",
     approves: "No person; the owner's signed rules decide",
-    identified: "The exact machine, using secure hardware it already carries or existing site software",
+    identified: "The exact machine, using existing site software, or existing onboard secure hardware where present",
     limits: "The owner, in signed rules",
     money: "The owner's own account; licensed partners execute every payment",
   },
@@ -187,7 +187,7 @@ export default function DroneChargingPage() {
           <div className="sectionBlock">
             <h2 className="homeSectionTitle">What stops a bad charge</h2>
             <p className="p">
-              MFAM is designed to refuse a payment, and never sign it, when it is over the limit, comes from a fake charging pad, or is sent to the wrong account. A drone with a copied identity is the reason MFAM is designed to keep the identity and signing key with that exact drone, using the secure hardware the drone already carries where present, or the charging site&apos;s existing software, with no custom hardware to add.
+              MFAM is designed to refuse a payment, and never sign it, when it is over the limit, comes from a fake charging pad, or is sent to the wrong account. A drone with a copied identity is the reason MFAM is designed to keep the identity and signing key with that exact drone through the charging site&apos;s existing software, or on existing onboard secure hardware where present, with no custom hardware to add.
             </p>
           </div>
 

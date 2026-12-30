@@ -28,7 +28,7 @@ export const pageSeo = {
   "/machines/hardware-identity": {
     title: "Hardware identity for machine payments | MFAM by Modern Pay Engine",
     description:
-      "How MFAM is designed to give a paying machine an identity with no custom hardware to add, using existing secure hardware or site software.",
+      "How MFAM is designed to give a paying machine an identity with no custom hardware to add, using existing site software or onboard secure hardware.",
   },
   "/machines/charging": {
     title: "How can an EV, robot or drone pay for charging on its own? | MFAM by Modern Pay Engine",

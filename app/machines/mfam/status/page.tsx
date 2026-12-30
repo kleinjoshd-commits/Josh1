@@ -32,7 +32,7 @@ const statusPage = {
 } as const;
 
 const workingToday = [
-  "Gives each machine its own MFAM identity, using the secure hardware the machine already carries where present, or existing site and back-office software, with no custom hardware to add.",
+  "Gives each machine its own MFAM identity through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add.",
   "Lets the owner set signed spending rules (a per-payment limit, a total limit and an offline budget) and lower them right away.",
   "Checks every payment against those rules, then signs it for the machine.",
   "Stops bad payments cold: anything over the limit, from a fake charging pad, or sent to the wrong account is refused and never signed.",
@@ -46,7 +46,7 @@ const designedTo = [
 ] as const;
 
 const designedFor = [
-  "Ships: MFAM is designed to bind the vessel's IMO identity to the secure hardware the vessel already carries, or to run through existing operations control and back-office software, with no custom hardware to add, so the ship can sign for what it used and pay within the owner's limits.",
+  "Ships: MFAM is designed to run through existing operations control and back-office software, or to bind the vessel's IMO identity to existing onboard secure hardware where present, with no custom hardware to add, so the ship can sign for what it used and pay within the owner's limits.",
   "Trucks: MFAM is designed to let a truck pay for charging and tolls on its own, within its owner's limits.",
   "Satellites: MFAM is designed to let a satellite pay for ground station passes and data relay, within its owner's limits.",
 ] as const;
@@ -71,7 +71,7 @@ const glance = [
 ] as const;
 
 const claimRows = [
-  ["A machine has its own MFAM identity, using secure hardware it already carries or existing site software", "Working today"],
+  ["A machine has its own MFAM identity through existing site software, or on existing onboard secure hardware where present", "Working today"],
   ["The owner sets signed spending rules: a per-payment limit, a total limit and an offline budget", "Working today"],
   ["Every payment is checked against those rules, then signed", "Working today"],
   [
@@ -84,7 +84,7 @@ const claimRows = [
     "Working today",
   ],
   ["MFAM keeps working offline, then replays queued payments in order", "Designed to"],
-  ["Ships: the vessel's IMO identity is bound to secure hardware it already carries, or handled in existing back-office software", "Designed to"],
+  ["Ships: the vessel's IMO identity is handled in existing back-office software, or bound to existing onboard secure hardware where present", "Designed to"],
   ["Trucks: pay for charging and tolls within the owner's limits", "Designed to"],
   ["Satellites: pay for ground station passes and data relay within the owner's limits", "Designed to"],
   ["Robots and electric vehicles pay for charging", "Designed to"],

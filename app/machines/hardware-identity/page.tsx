@@ -30,8 +30,8 @@ const approaches = [
     money: "The wallet or account the key can spend from.",
   },
   {
-    approach: "Machine identity with owner rules, using existing secure hardware or site software (MFAM)",
-    copied: "Identity is designed to stay with the exact machine, using secure hardware it already carries or existing site software, with no custom hardware to add.",
+    approach: "Machine identity with owner rules, using existing site software or onboard secure hardware (MFAM)",
+    copied: "Identity is designed to stay with the exact machine through existing site software, or on existing onboard secure hardware where present, with no custom hardware to add.",
     limits: "Designed so the owner signs the rules.",
     money: "Designed to be paid from the owner's own account. MPE never holds funds.",
   },

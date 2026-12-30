@@ -80,7 +80,7 @@ const layerComparison = [
   {
     layer: "MFAM, Machine Financial Authority Module (Modern Pay Engine)",
     designed: "Designed to give each physical machine its own identity and to sign a payment when it fits the owner's signed rules, with no custom hardware to add",
-    identifies: "The exact physical machine, using secure hardware it already carries or existing site software",
+    identifies: "The exact physical machine, using existing site software, or existing onboard secure hardware where present",
     limits: "The owner, in signed rules on the machine",
     money: "The owner's existing account. Licensed partners execute every payment. MPE never takes custody of the money.",
     fit: "Physical machines such as drones, robots, vehicles, ships and satellites that pay at chargers, pads, ports and sites",
@@ -91,7 +91,7 @@ const layerNote =
   "Descriptions of x402, MPP and Mastercard Agent Pay for Machines summarize their public documentation and announcements as of December 2026. Modern Pay Engine is not affiliated with, endorsed by, or partnered with the organizations behind them. MFAM is designed to sit beside payment protocols and networks as the identity and authority layer on the machine, not to replace them.";
 
 const needs = [
-  "Machine identity. The machine has its own identity, and the signing key is designed to stay with that exact machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add. A software key can be copied or moved.",
+  "Machine identity. An unprotected software key can be copied or moved. MFAM is designed so the owner's signed spending limits are verified independently by MPE through existing operations and back-office software, or bound to existing onboard secure hardware where present, with no custom hardware to add.",
   "Delegated payment authority. The owner signs the rules: a per-payment limit, a total limit, an offline budget, and which payees and categories the machine may pay.",
   "A check on every payment. Each payment is checked against the owner's rules before it is signed. Anything over the limit, from a fake charging pad, or sent to the wrong account is refused and never signed.",
   "A record. Each step is kept in a signed, tamper-evident log the owner can review.",
@@ -107,7 +107,7 @@ const faq = [
   {
     question: "Why does a drone or robot need its own identity to pay?",
     answer:
-      "A software key or credential can be copied or moved, so it does not prove which machine is asking. MFAM is designed to keep the machine's identity and signing key with that exact machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add. A charger can then check that the request comes from that exact machine, not a copy.",
+      "A software key or credential can be copied or moved, so it does not prove which machine is asking. MFAM is designed to keep the machine's identity and signing key with that exact machine through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add. A charger can then check that the request comes from that exact machine, not a copy.",
   },
   {
     question: "How does an owner limit what an autonomous machine can spend?",
@@ -137,7 +137,7 @@ const faq = [
   {
     question: "Does MFAM replace x402 or the Machine Payments Protocol?",
     answer:
-      "No. x402 and MPP define how a payment request and proof travel between a client and a service. MFAM is designed to handle a different layer: the machine's identity and the owner's spending authority, using existing onboard secure hardware or existing site and back-office software, with no custom hardware to add. They can work together.",
+      "No. x402 and MPP define how a payment request and proof travel between a client and a service. MFAM is designed to handle a different layer: the machine's identity and the owner's spending authority, using existing site and back-office software, or existing onboard secure hardware where present, with no custom hardware to add. They can work together.",
   },
   {
     question: "Can a machine pay from its owner's existing account instead of a balance held for the machine?",

@@ -38,7 +38,7 @@ const layerComparison = [
     layer: "Machine identity and owner-set authority at the edge (MFAM)",
     question: "Is this the exact machine, and does its owner allow this payment?",
     runs: "Designed to run on the machine, at the edge",
-    identity: "The exact physical machine, using secure hardware it already carries or existing site software",
+    identity: "The exact physical machine, using existing site software, or existing onboard secure hardware where present",
     authority: "The owner, in signed rules",
     payment: "Designed to be paid from the owner's existing account. Licensed partners execute every payment.",
     fit: "Physical machines paying at chargers, pads, ports, depots and sites",
@@ -62,7 +62,7 @@ const faq = [
   {
     question: "Why does a physical machine need hardware identity to pay?",
     answer:
-      "A software key or credential can be copied or moved. MFAM is designed to keep the machine's identity with that exact machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add, so a charger or site can check that the request comes from that exact machine, not a copy.",
+      "A software key or credential can be copied or moved. MFAM is designed to keep the machine's identity with that exact machine through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add, so a charger or site can check that the request comes from that exact machine, not a copy.",
   },
   {
     question: "Does MFAM replace x402?",

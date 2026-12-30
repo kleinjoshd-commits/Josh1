@@ -16,7 +16,7 @@ export const metadata = pageMeta(path);
 const sections = [
   {
     title: "Why a machine needs its own identity",
-    body: "The identity and signing key are designed to stay with that exact machine, using the secure hardware it already carries where present, or existing operations control and back-office software, with no custom hardware to add, so the machine's identity is designed to resist spoofing and copying.",
+    body: "The identity and signing key are designed to stay with that exact machine through existing operations control and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add, so the machine's identity is designed to resist spoofing and copying.",
   },
   {
     title: "How a payment works",
@@ -55,7 +55,7 @@ const passApproaches = [
   {
     approach: "Machine identity and owner-set authority (MFAM, designed to)",
     approves: "No person per pass; the owner's signed rules decide",
-    identified: "The exact satellite or system, using secure hardware it already carries or existing back-office software",
+    identified: "The exact satellite or system, using existing back-office software, or existing onboard secure hardware where present",
     limits: "The owner, in signed rules",
     money: "The owner's own account; licensed partners execute every payment",
   },

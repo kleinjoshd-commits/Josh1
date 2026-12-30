@@ -14,12 +14,12 @@ const howItPays = [
   "The owner signs the rules, including limits, payees and what the machine may pay for.",
   "The machine's systems request the payment.",
   "MFAM is designed to initiate and sign only the payments that fit the owner's signed rules.",
-  "MFAM is designed to keep the signing key with the machine, using the secure hardware it already carries where present, or existing site and back-office software, with no custom hardware to add.",
+  "MFAM is designed to keep the signing key with the machine through existing site and back-office software, or on existing onboard secure hardware where present, with no custom hardware to add.",
   "Payment is designed to be made from the owner's own account. MPE never holds funds.",
 ] as const;
 
 const workingToday = [
-  "The machine has its own MFAM identity, using secure hardware it already carries or existing site software, with no custom hardware to add.",
+  "The machine has its own MFAM identity through existing site software, or on existing onboard secure hardware where present, with no custom hardware to add.",
   "MFAM checks each payment against the owner's signed rules, then signs it for the machine.",
   "Payments over the limit are refused and never signed.",
   mfamDroneLine,

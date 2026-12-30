@@ -65,7 +65,7 @@ export default function SiteOperatorsPage() {
 
           <h2 className="homeSectionTitle">The visiting machine proves who it is</h2>
           <p className="p">
-            A charging pad, dock, or pickup point needs to know which machine is connecting. The machine&apos;s identity is designed to be checked against the secure hardware the machine already carries where present, or through the site&apos;s existing software, with no custom hardware to add, so a copied software key is not enough to pay as that machine.
+            A charging pad, dock, or pickup point needs to know which machine is connecting. An unprotected software key can be copied or moved. MFAM is designed so the owner&apos;s signed spending limits are verified independently by MPE through the site&apos;s existing operations and back-office software, or bound to existing onboard secure hardware where present, with no custom hardware to add.
           </p>
           <p className="p">
             <Link className="quietLink" href="/machines/hardware-identity">
